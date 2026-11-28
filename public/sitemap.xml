@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://fabric.dattasable.com</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -52,8 +54,9 @@
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/about</loc>
@@ -202,53 +205,113 @@
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/microsoft-fabric-capacity-planning-workload-first</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/microsoft-fabric-capacity-planning.webp</image:loc>
+      <image:caption>Microsoft Fabric Capacity Planning and F-SKU sizing architecture diagram</image:caption>
+      <image:title>Microsoft Fabric Capacity Planning: A Workload-First Method</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/fabric-throttling-smoothing-carryforward-metrics</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-throttling-smoothing-metrics.webp</image:loc>
+      <image:caption>Microsoft Fabric capacity throttling, smoothing windows, carryforward CUs, and health metrics</image:caption>
+      <image:title>Fabric Throttling Explained: Smoothing, Carryforward, and Diagnosis</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/fabric-lakehouse-vs-warehouse-decision-guide</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-lakehouse-vs-warehouse.webp</image:loc>
+      <image:caption>Microsoft Fabric Lakehouse vs Data Warehouse architectural comparison on OneLake</image:caption>
+      <image:title>Fabric Lakehouse vs. Warehouse: A Practical Decision Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/direct-lake-fabric-query-modes-fallback-capacity</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/direct-lake-fabric-query-modes.webp</image:loc>
+      <image:caption>Microsoft Fabric Direct Lake query architecture with VertiPaq in-memory engine and DirectQuery fallback</image:caption>
+      <image:title>Direct Lake in Fabric: Query Modes, Fallback, and Capacity</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/fabric-data-factory-pipeline-cost-estimation</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-data-factory-pipeline-costs.webp</image:loc>
+      <image:caption>Microsoft Fabric Data Factory pipeline cost estimation and Capacity Units usage framework</image:caption>
+      <image:title>Fabric Pipeline Costs: Estimate Activity and Copy Usage</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/microsoft-fabric-workspace-monitoring-operational-telemetry</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/microsoft-fabric-workspace-monitoring.webp</image:loc>
+      <image:caption>Microsoft Fabric workspace monitoring with Eventhouse KQL telemetry and operational alert routing</image:caption>
+      <image:title>Microsoft Fabric Workspace Monitoring: A Practical Operations Guide</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/fabric-spark-environments-python-library-management</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-spark-environments-libraries.webp</image:loc>
+      <image:caption>Microsoft Fabric Spark environments with Python package management and cluster session startup</image:caption>
+      <image:title>Fabric Spark Environments: Reproducible Libraries and Sessions</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-dataflow-gen2-performance.webp</image:loc>
+      <image:caption>Dataflow Gen2 performance with query folding, Lakehouse staging, and Fast Copy in Microsoft Fabric</image:caption>
+      <image:title>Dataflow Gen2 Performance: Query Folding, Staging, and Fast Copy</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/metadata-driven-fabric-data-factory-pipelines</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/metadata-driven-fabric-pipelines.webp</image:loc>
+      <image:caption>Metadata-driven Microsoft Fabric Data Factory pipelines with control table, Lookup, ForEach, and audit log</image:caption>
+      <image:title>Metadata-Driven Pipelines in Microsoft Fabric: A Reusable ELT Pattern</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://fabric.dattasable.com/blog/fabric-lakehouse-data-quality-gates-schema-validation</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-lakehouse-data-quality-gates.webp</image:loc>
+      <image:caption>Microsoft Fabric Lakehouse Medallion data quality gates across Bronze, Silver, and Gold Delta layers</image:caption>
+      <image:title>Data Quality Gates for Microsoft Fabric Lakehouses</image:title>
+    </image:image>
   </url>
   <url><loc>https://fabric.dattasable.com/es</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://fabric.dattasable.com/ja</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
