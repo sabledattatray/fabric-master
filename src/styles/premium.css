@@ -3335,7 +3335,7 @@ html.light .fabric-blog-card {
 .fabric-blog-post-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 236px;
-  align-items: start;
+  align-items: stretch;
   gap: clamp(28px, 5vw, 60px);
   max-width: 920px;
   margin: 0 auto;
@@ -3426,7 +3426,7 @@ html.light .fabric-blog-card {
 
 .fabric-blog-post-aside {
   position: sticky;
-  top: 28px;
+  top: 24px;
   max-height: calc(100vh - 56px);
   padding: 18px 14px 13px;
   overflow-y: auto;
