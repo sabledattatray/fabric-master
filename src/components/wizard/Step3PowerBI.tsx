@@ -1,11 +1,11 @@
 import React from 'react';
 import { useWizard } from '../../context/WizardContext';
 import { Input } from '../ui/Input';
-import { useTranslation } from 'react-i18next';
+import { useEnglishText } from "../../lib/english";
 
 export function Step3PowerBI() {
   const { data, updateData } = useWizard();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
 
   return (
     <div className="space-y-6">

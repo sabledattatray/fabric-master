@@ -17,7 +17,7 @@ import { FABRIC_SKU_DATA } from "../data/fskus";
 import { COMPARISONS_DATA } from "../data/comparisons";
 import { ARTICLES } from "../data/articles";
 import { LABS_EXPERIMENTS } from "../data/labs";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 interface CommandSearchModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -26,10 +26,10 @@ export function CommandSearchModal({
   isOpen,
   onClose,
 }: CommandSearchModalProps) {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   const dialogRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!isOpen) return;

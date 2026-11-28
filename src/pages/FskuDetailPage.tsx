@@ -17,13 +17,13 @@ import {
   Layers,
   Award,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 export function FskuDetailPage() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const { sku } = useParams<{
     sku: string;
   }>();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   const skuInfo = FABRIC_SKU_DATA.find(
     (s) => s.slug.toLowerCase() === sku?.toLowerCase(),
   );

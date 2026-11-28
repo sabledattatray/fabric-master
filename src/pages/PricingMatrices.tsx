@@ -24,10 +24,9 @@ import {
   Clock,
   Calendar,
 } from "lucide-react";
-import { LanguageSelector } from "../components/LanguageSelector";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 interface SkuData {
   name: string;
   cu: number;
@@ -217,8 +216,8 @@ const FAQ_ITEMS = [
   },
 ];
 export function PricingMatrices() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const navigate = useNavigate();
   // Search & sorting state
   const [searchQuery, setSearchQuery] = useState("");

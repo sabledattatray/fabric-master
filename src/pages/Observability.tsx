@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 /**
  * Fabric Master v4.0 - Capacity Observability & Telemetry Diagnostics Studio
  *
@@ -75,7 +75,7 @@ const CAPACITY_SKUS = [
   { sku: "F2048", cu: 2048 },
 ];
 export function Observability() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   // Initial state loads the Healthy Enterprise Medallion Lakehouse sample
   const [summary, setSummary] = useState<ObservabilitySummary>(() =>
     getSampleMedallionLakehouse(),

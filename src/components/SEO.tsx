@@ -1,14 +1,9 @@
 import React, { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
-import { useTranslation } from "react-i18next";
-import {
-  LANGUAGES,
-  hasLocalizedSearchContent,
-  languageInfo,
-  localizedUrl,
-} from "../lib/localization";
-import { ROUTE_META } from "./LocaleSEO";
+import { useEnglishText } from "../lib/english";
+
+const SITE_ORIGIN = "https://fabric.dattasable.com";
 
 interface SEOProps {
   title?: string;
@@ -41,23 +36,13 @@ export function SEO({
   schema,
   article = false,
 }: SEOProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useEnglishText();
   const location = useLocation();
 
-  const language = languageInfo(i18n.resolvedLanguage || i18n.language);
-  const localized = language.code !== "en";
-  const searchReady = hasLocalizedSearchContent(location.pathname);
-  const routeMeta = ROUTE_META[location.pathname];
-  const localizedTitle =
-    (localized || searchReady) && routeMeta ? t(routeMeta.title) : undefined;
-  const localizedDescription =
-    (localized || searchReady) && routeMeta?.description
-      ? t(routeMeta.description)
-      : undefined;
   const defaultTitle = t(
     "Fabric Master | The Open Source Microsoft Fabric Engineering Platform",
   );
-  const translatedTitle = localizedTitle || (title ? t(title) : "");
+  const translatedTitle = title ? t(title) : "";
   const siteTitle = title
     ? translatedTitle.includes("Fabric Master")
       ? translatedTitle
@@ -66,31 +51,28 @@ export function SEO({
 
   const defaultDescription =
     "Fabric Master by Datta Sable is the complete open-source platform for Microsoft Fabric capacity planning, FinOps, architecture design, pricing estimation, migration planning, and performance optimization.";
-  const finalDescription =
-    localizedDescription ||
-    (description ? t(description) : t(defaultDescription));
+  const finalDescription = description ? t(description) : t(defaultDescription);
 
-  const currentUrl = localizedUrl(
-    location.pathname,
-    localized && searchReady ? language.code : "en",
-  );
+  const currentUrl = url === "https://fabric.dattasable.com"
+    ? new URL(location.pathname, SITE_ORIGIN).href
+    : url;
   const finalImage = image
     ? image.startsWith("http")
       ? image
       : `https://fabric.dattasable.com${image.startsWith("/") ? "" : "/"}${image}`
     : undefined;
 
-  // Keep document.title reactively updated on language or route change
+  // Keep English document metadata in sync with the active route.
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.title = siteTitle;
-      document.documentElement.lang = languageInfo(i18n.language).tag;
+      document.documentElement.lang = "en";
     }
-  }, [siteTitle, i18n.language]);
+  }, [siteTitle]);
 
   // Robots directive calculation
   const finalRobots =
-    noindex || (localized && !searchReady)
+    noindex
       ? "noindex, follow"
       : robots ||
         "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -194,7 +176,7 @@ export function SEO({
       "@type": "WebPage",
       "@id": currentUrl,
       url: currentUrl,
-      inLanguage: language.tag,
+      inLanguage: "en",
       name: siteTitle,
       description: finalDescription,
     },
@@ -219,31 +201,7 @@ export function SEO({
       <meta name="robots" content={finalRobots} />
       <meta name="author" content="Datta Sable" />
       <link rel="canonical" href={currentUrl} />
-      {searchReady &&
-        LANGUAGES.map((item) => (
-          <link
-            key={item.code}
-            rel="alternate"
-            hrefLang={item.tag}
-            href={localizedUrl(location.pathname, item.code)}
-          />
-        ))}
-      {searchReady && (
-        <link
-          rel="alternate"
-          hrefLang="x-default"
-          href={localizedUrl("/", "en")}
-        />
-      )}
-      <meta property="og:locale" content={language.ogLocale} />
-      {searchReady &&
-        LANGUAGES.filter((item) => item.code !== language.code).map((item) => (
-          <meta
-            key={item.code}
-            property="og:locale:alternate"
-            content={item.ogLocale}
-          />
-        ))}
+      <meta property="og:locale" content="en_US" />
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={article ? "article" : type} />

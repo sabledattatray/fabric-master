@@ -313,12 +313,4 @@
       <image:title>Data Quality Gates for Microsoft Fabric Lakehouses</image:title>
     </image:image>
   </url>
-  <url><loc>https://fabric.dattasable.com/es</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/ja</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/pt</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/zh</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/ru</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/fr</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/ko</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://fabric.dattasable.com/de</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>

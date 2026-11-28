@@ -1,11 +1,11 @@
 import React from "react";
 import { SEO } from "../components/SEO";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { Github, ExternalLink, ShieldCheck } from "lucide-react";
 import { upstreamProjects } from "../data/upstreamProjects";
 export function ResourcesOpenSource() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <SEO

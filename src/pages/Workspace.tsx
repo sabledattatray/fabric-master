@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React, { useState, useEffect, useMemo } from "react";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
@@ -90,7 +90,7 @@ type TabId =
   | "architecture"
   | "observability";
 export function Workspace() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [activeId, setActiveId] = useState<string>("");
   const [activeTab, setActiveTab] = useState<TabId>("overview");

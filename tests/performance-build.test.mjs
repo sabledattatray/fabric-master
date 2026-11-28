@@ -13,15 +13,6 @@ test("the application entry stays below the 500 KB uncompressed budget", () => {
   assert.ok(size < 500_000, `entry chunk is ${size} bytes; expected less than 500 KB`);
 });
 
-for (const locale of ["en", "es", "ja", "pt", "zh", "ru", "fr", "ko", "de"]) {
-  test(`locale dictionary is emitted as its own chunk: ${locale}`, () => {
-    assert.ok(
-      assets.some((file) => new RegExp(`^${locale}-[\\w-]+\\.js$`).test(file)),
-      `missing lazy locale chunk for ${locale}`,
-    );
-  });
-}
-
 for (const page of ["Landing", "Workspace", "ArchitecturePlanner", "AIAdvisor"]) {
   test(`heavy route is emitted separately: ${page}`, () => {
     assert.ok(

@@ -12,7 +12,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import {
   Bot,
   ArrowRight,
@@ -50,8 +50,8 @@ import {
 } from "../lib/scenarios";
 import { Scenario } from "../types";
 export function AIAdvisor() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   // Load available scenarios
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("");

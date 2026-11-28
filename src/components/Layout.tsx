@@ -22,11 +22,10 @@ import {
   ShieldCheck,
   FileText,
 } from "lucide-react";
-import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "./ThemeToggle";
 import { FabricMasterLogo } from "./FabricMasterLogo";
 import { CommandSearchModal } from "./CommandSearchModal";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 const navigationGroups = [
   {
     title: "Overview",
@@ -78,9 +77,9 @@ const navigationGroups = [
   },
 ];
 export function Layout({ children }: { children: React.ReactNode }) {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const location = useLocation();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -222,7 +221,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </a>
           <span className="header-divider" />
           <ThemeToggle />
-          <LanguageSelector />
           <button
             className="mobile-search icon-button"
             onClick={() => setIsSearchOpen(true)}

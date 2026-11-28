@@ -11,10 +11,10 @@ import {
 } from "lucide-react";
 import { Footer } from "../components/Footer";
 import { SEO } from "../components/SEO";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 export function About() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   return (
     <div className="h-full overflow-y-auto flex flex-col items-center w-full bg-[#0d1117] custom-scrollbar">
       <SEO

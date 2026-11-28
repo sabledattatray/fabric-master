@@ -12,14 +12,14 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 import { FABRIC_SKU_DATA } from "../data/fskus";
 export function CostCalculator() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const [selectedSkuSlug, setSelectedSkuSlug] = useState("f64");
   const selectedSku =
     FABRIC_SKU_DATA.find((s) => s.slug === selectedSkuSlug) ||

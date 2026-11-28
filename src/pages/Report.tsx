@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 /**
  * Fabric Master v4.0 - Enterprise Decision Report Viewer
  *
@@ -41,7 +41,7 @@ import {
   REGIONAL_PRICING_CATALOG,
 } from "../lib/pricing";
 export function Report() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [searchParams, setSearchParams] = useSearchParams();
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [selectedId, setSelectedId] = useState<string>("");

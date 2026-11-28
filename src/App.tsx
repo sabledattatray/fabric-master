@@ -2,7 +2,7 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  */
-import React, { lazy, Suspense, useEffect } from "react";
+import React, { lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   MemoryRouter,
@@ -10,10 +10,6 @@ import {
   Route,
 } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
-import { I18nextProvider, useTranslation } from "react-i18next";
-import type { i18n as I18nInstance } from "i18next";
-import { languageInfo, parseLocalizedPath } from "./lib/localization";
-import { LocaleSEO } from "./components/LocaleSEO";
 import { WizardProvider } from "./context/WizardContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { Layout } from "./components/Layout";
@@ -60,38 +56,23 @@ function RouteContainer({
   initialPath?: string;
   children: React.ReactNode;
 }) {
-  const path =
-    initialPath ||
-    (typeof window === "undefined" ? "/" : window.location.pathname);
-  const { basename } = parseLocalizedPath(path);
   return initialPath ? (
-    <MemoryRouter basename={basename || "/"} initialEntries={[initialPath]}>
+    <MemoryRouter initialEntries={[initialPath]}>
       {children}
     </MemoryRouter>
   ) : (
-    <Router basename={basename || "/"}>{children}</Router>
+    <Router>{children}</Router>
   );
 }
 
 interface AppProps {
   initialPath?: string;
   helmetContext?: any;
-  translationInstance: I18nInstance;
 }
 export default function App(props: AppProps) {
-  return (
-    <I18nextProvider i18n={props.translationInstance}>
-      <Application {...props} />
-    </I18nextProvider>
-  );
+  return <Application {...props} />;
 }
 function Application({ initialPath, helmetContext }: AppProps) {
-  const { i18n } = useTranslation();
-
-  useEffect(() => {
-    document.documentElement.lang = languageInfo(i18n.language).tag;
-  }, [i18n.language]);
-
   return (
     <HelmetProvider context={helmetContext}>
       <ThemeProvider>
@@ -129,7 +110,6 @@ function Application({ initialPath, helmetContext }: AppProps) {
                 </Routes>
               </Suspense>
             </Layout>
-            <LocaleSEO />
           </RouteContainer>
         </WizardProvider>
       </ThemeProvider>

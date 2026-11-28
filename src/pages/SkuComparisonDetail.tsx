@@ -16,13 +16,13 @@ import {
   Award,
   Sparkles,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 export function SkuComparisonDetail() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const { pair } = useParams<{
     pair: string;
   }>();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   const comparison = COMPARISONS_DATA.find(
     (c) => c.slug.toLowerCase() === pair?.toLowerCase(),
   );

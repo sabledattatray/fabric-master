@@ -7,18 +7,17 @@ import { Step4Existing } from "../components/wizard/Step4Existing";
 import { useWizard } from "../context/WizardContext";
 import { Button } from "../components/ui/Button";
 import { ArrowRight, ArrowLeft, Loader2, Database } from "lucide-react";
-import { LanguageSelector } from "../components/LanguageSelector";
 import { Footer } from "../components/Footer";
 import { SEO } from "../components/SEO";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { calculateCapacity } from "../lib/calculator";
 export function Wizard() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { data } = useWizard();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   const STEPS = [
     { id: "data-factory", title: t("Data Factory") },
     { id: "spark", title: t("Spark") },

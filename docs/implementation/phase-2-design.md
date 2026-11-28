@@ -41,7 +41,7 @@ Phase 2 transforms the visual aesthetic of Fabric Master into a premier, technic
 ## 3. UI Component Enhancements
 
 1. **Application Shell (`Layout.tsx`):**
-   - Refined TopNavigation with Fabric Master logo, `v4.0` pill badge, command search trigger (Ctrl+K), Labs badge, ThemeToggle, and LanguageSelector.
+   - Refined TopNavigation with Fabric Master logo, `v4.0` pill badge, command search trigger (Ctrl+K), Labs badge, and ThemeToggle.
    - Polished Sidebar navigation with category headers (Fabric Master, Planning, Architecture, FinOps, Operations, Knowledge) and smooth hover transitions.
 2. **Buttons & Inputs (`src/components/ui/`):**
    - `Button.tsx` and `Input.tsx` dynamically adapt to active theme tokens with high-contrast text and accessible `:focus-visible` outlines.

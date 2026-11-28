@@ -222,10 +222,9 @@ Fabric Master is designed for:
 
 * Zod
 
-## Internationalization
+## Content language
 
-* i18next
-* react-i18next
+* English-only interface and content
 
 ## Deployment
 

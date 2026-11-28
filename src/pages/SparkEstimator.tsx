@@ -12,13 +12,13 @@ import {
   Layers,
   ExternalLink,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 export function SparkEstimator() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const [nodes, setNodes] = useState(4);
   const [vCores, setVCores] = useState(8);
   const [hours, setHours] = useState(4);

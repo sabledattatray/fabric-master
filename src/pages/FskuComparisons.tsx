@@ -12,15 +12,15 @@ import {
   Sparkles,
   ExternalLink,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 import { COMPARISONS_DATA } from "../data/comparisons";
 import { FABRIC_SKU_DATA } from "../data/fskus";
 export function FskuComparisons() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const comparisonFaqs = [
     {
       q: "Why compare Microsoft Fabric SKUs before purchasing?",

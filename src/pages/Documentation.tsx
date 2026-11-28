@@ -17,7 +17,7 @@ import type { LucideIcon } from "lucide-react";
 import { ARTICLES } from "../data/articles";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 const categories = [
   "All guides",
   ...new Set(ARTICLES.map((article) => article.category)),
@@ -36,8 +36,8 @@ const categoryIcons: Record<string, LucideIcon> = {
   Comparisons: GitCompare,
 };
 export function Documentation() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All guides");
   const visibleArticles = ARTICLES.filter(

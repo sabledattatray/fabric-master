@@ -1,8 +1,8 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React from "react";
 import { ChevronDown, ShieldCheck } from "lucide-react";
 export function PlanningAssumptions() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   return (
     <aside
       className="planning-provenance"

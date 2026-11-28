@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -97,7 +97,7 @@ const money = (value: number) =>
     maximumFractionDigits: 0,
   });
 export function Landing() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [selectedSku, setSelectedSku] = useState("f64");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const sku = FABRIC_SKU_DATA.find((item) => item.slug === selectedSku)!;

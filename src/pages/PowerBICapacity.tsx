@@ -12,13 +12,13 @@ import {
   Layers,
   ExternalLink,
 } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 export function PowerBICapacity() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const [concurrentUsers, setConcurrentUsers] = useState(50);
   const [complexity, setComplexity] = useState(2);
   // Power BI CU Formula: Peak Users * (Complexity * 0.2)

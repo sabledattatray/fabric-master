@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React from "react";
 import { Link } from "react-router-dom";
 import {
@@ -25,7 +25,7 @@ export function KnowledgeGraphLinks({
   currentComparison,
   className = "",
 }: KnowledgeGraphLinksProps) {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   // Related SKUs (exclude current if provided)
   const relatedSkus = FABRIC_SKU_DATA.filter(
     (s) => s.slug !== currentSku,

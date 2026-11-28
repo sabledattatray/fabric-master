@@ -20,7 +20,6 @@ import {
   Twitter,
   BarChart as BarChartIcon,
 } from "lucide-react";
-import { LanguageSelector } from "../components/LanguageSelector";
 import { SEO } from "../components/SEO";
 import {
   BarChart,
@@ -35,9 +34,9 @@ import {
   PieChart,
   Pie,
 } from "recharts";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 export function Dashboard() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const location = useLocation();
   const navigate = useNavigate();
   // Try state first, then fallback to localStorage
@@ -67,7 +66,7 @@ export function Dashboard() {
     environment: "",
     consultantName: "",
   });
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   if (!evaluation) {
     return (
       <div className="min-h-screen bg-[#F8F9FA] flex flex-col items-center justify-center font-sans">

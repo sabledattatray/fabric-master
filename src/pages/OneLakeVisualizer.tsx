@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import {
   Activity,
   ArrowDown,
@@ -133,8 +133,8 @@ function NodeIcon({ node, size = 19 }: { node: LakeNode; size?: number }) {
   return <Icon size={size} strokeWidth={1.6} />;
 }
 export function OneLakeVisualizer() {
-  const tx = useTranslation().t;
-  const { t } = useTranslation();
+  const tx = useEnglishText().t;
+  const { t } = useEnglishText();
   const [selectedId, setSelectedId] = useState("silver");
   const [view, setView] = useState<"diagram" | "inventory">("diagram");
   const [showRelationships, setShowRelationships] = useState(true);

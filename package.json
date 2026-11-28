@@ -5,15 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "build": "node scripts/build-translations.mjs && node download.js && node generate-sitemap.js && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs && node scripts/prerender.mjs",
+    "build": "node download.js && node generate-sitemap.js && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs && node scripts/prerender.mjs",
     "start": "node dist/server.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:readiness": "node scripts/test-readiness.mjs",
     "test:seo": "node --test tests/seo-build.test.mjs",
-    "test:performance": "node --test tests/performance-build.test.mjs",
-    "test:i18n": "node scripts/test-i18n.mjs"
+    "test:performance": "node --test tests/performance-build.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -22,13 +21,11 @@
     "clsx": "^2.1.1",
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
-    "i18next": "^26.3.3",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-helmet-async": "^3.0.0",
-    "react-i18next": "^17.0.8",
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.0",
     "recharts": "^3.9.0",

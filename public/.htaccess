@@ -11,9 +11,9 @@
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # 2. Canonical redirect: Remove /en prefix (preserving localized paths for other languages)
-  RewriteRule ^en$ / [R=308,L]
-  RewriteRule ^en/(.*)$ /$1 [R=308,L]
+  # 2. Redirect legacy localized URLs to the English-only site
+  RewriteRule ^(en|es|ja|pt|zh|ru|fr|ko|de)/?$ / [R=308,L]
+  RewriteRule ^(en|es|ja|pt|zh|ru|fr|ko|de)/(.*)$ /$2 [R=308,L]
 
   # 3. Route API endpoints to PHP handler if running on static/PHP hosting
   RewriteRule ^api/v1/capacity-evaluation/?$ /api/v1/capacity-evaluation.php [L]

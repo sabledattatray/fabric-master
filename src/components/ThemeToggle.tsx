@@ -1,5 +1,5 @@
 import React from "react";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 
@@ -9,7 +9,7 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   const { resolvedTheme, toggleTheme } = useTheme();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
 
   return (
     <button

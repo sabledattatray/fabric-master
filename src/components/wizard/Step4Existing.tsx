@@ -1,10 +1,10 @@
 import React from "react";
 import { useWizard } from "../../context/WizardContext";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../../lib/english";
 export function Step4Existing() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const { data, updateData } = useWizard();
-  const { t } = useTranslation();
+  const { t } = useEnglishText();
   const skus = [
     { name: t("None (New Deployment)"), cu: null },
     { name: "F2 (2 CU)", cu: 2 },

@@ -11,10 +11,10 @@ async function startServer() {
 
   app.use(express.json());
 
-  // English has one canonical route shape; localized URLs retain their prefix.
-  app.get(/^\/en(?:\/.*)?$/, (req, res) => {
-    const target = req.originalUrl.slice(3);
-    res.redirect(308, target.startsWith('/') ? target : '/' + target);
+  // Keep old language-prefixed URLs working, but serve the English site only.
+  app.get(/^\/(?:en|es|ja|pt|zh|ru|fr|ko|de)(?:\/|$)/, (req, res) => {
+    const target = req.originalUrl.replace(/^\/(?:en|es|ja|pt|zh|ru|fr|ko|de)(?=\/|$)/, "") || "/";
+    res.redirect(308, target.startsWith("/") ? target : `/${target}`);
   });
 
   // API Route: Calculate Capacity

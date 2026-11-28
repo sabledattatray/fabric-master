@@ -20,7 +20,7 @@
 | **CSS & Design** | Tailwind CSS | ^4.1.14 | Tailwind v4 with `@theme` block in `src/index.css`. |
 | **Icons** | Lucide React | ^0.546.0 | Comprehensive icon set. |
 | **Data Visualization** | Recharts | ^3.9.0 | Responsive bar, pie, and metric charts. |
-| **Internationalization**| i18next + react-i18next| ^26.3.3 / ^17.0.8 | Multilingual translation engine (`i18n.ts`, `i18n-extra.ts`). |
+| **Content language** | English-only | Current | Language switching and localized route support have been removed. |
 | **Validation** | Zod | ^4.4.3 | WorkloadCalculationSchema runtime enforcement. |
 | **SEO & Head** | react-helmet-async | ^3.0.0 | Canonical tags, Open Graph, meta descriptions, schema markup. |
 | **Pre-rendering** | Custom esbuild runner | scripts/prerender.mjs | Pre-renders 53 HTML entry points for zero-JS crawlability. |

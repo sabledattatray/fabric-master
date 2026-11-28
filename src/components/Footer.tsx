@@ -1,10 +1,10 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FabricMasterLogo } from "./FabricMasterLogo";
 export function Footer() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   return (
     <footer className="product-footer">
       <div className="footer-top">

@@ -1,8 +1,6 @@
 import React from "react";
 import { prerenderToNodeStream } from "react-dom/static";
 import App from "../src/App";
-import { createTranslationInstance } from "../src/i18n";
-import { languageInfo, parseLocalizedPath } from "../src/lib/localization";
 import { ARTICLES } from "../src/data/articles";
 import { BLOG_POSTS } from "../src/data/blog-posts";
 export const extraPaths = ARTICLES.map(
@@ -22,14 +20,11 @@ export const extraPaths = ARTICLES.map(
   "/labs",
 ]);
 export async function renderPage(route: string) {
-  const language = parseLocalizedPath(route).language;
-  const translationInstance = await createTranslationInstance(language);
   const context: any = {};
   const { prelude } = await prerenderToNodeStream(
     <App
       initialPath={route}
       helmetContext={context}
-      translationInstance={translationInstance}
     />,
   );
   const htmlChunks: Buffer[] = [];
@@ -50,10 +45,9 @@ export async function renderPage(route: string) {
     /<title\b[^>]*>[\s\S]*?<\/title>|<meta\b[^>]*\/?\s*>|<link\b[^>]*\/?\s*>|<script\b[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/gi,
     (tag) => {
       head += tag
-        .replace(/hrefLang=/g, "hreflang=")
         .replace(/^<(title|meta|link|script)\b/i, '<$1 data-app-seo=""');
       return "";
     },
   );
-  return { html, language: languageInfo(language).tag, head };
+  return { html, language: "en", head };
 }

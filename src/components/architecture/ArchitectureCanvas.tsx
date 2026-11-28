@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../../lib/english";
 import React, { useEffect, useId, useRef, useState } from "react";
 import {
   Activity,
@@ -89,7 +89,7 @@ export function ArchitectureCanvas({
   onSelect,
   onAdd,
 }: CanvasProps) {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const boardRef = useRef<HTMLDivElement>(null);
   const nodeRefs = useRef(new Map<string, HTMLButtonElement>());
   const markerId = useId().replace(/:/g, "");

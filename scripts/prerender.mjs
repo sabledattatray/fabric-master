@@ -8,9 +8,6 @@ const { renderPage, extraPaths = [] } = await import(pathToFileURL(path.resolve(
 const base = await fs.readFile('dist/index.html', 'utf8');
 const xml = await fs.readFile('public/sitemap.xml', 'utf8');
 const paths = [...new Set([...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname).concat(extraPaths))];
-const languageCodes = ['es','ja','pt','zh','ru','fr','ko','de'];
-const baseRoutes = paths.filter(route => !/^\/(es|ja|pt|zh|ru|fr|ko|de)(?:\/|$)/.test(route));
-for (const language of languageCodes) { for (const route of baseRoutes) paths.push(route === "/" ? `/${language}` : `/${language}${route}`); }
 const uniquePaths = [...new Set(paths)];
 for (const route of uniquePaths) {
   const { html, head = '', language = 'en' } = await renderPage(route);

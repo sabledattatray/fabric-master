@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
@@ -52,7 +52,7 @@ const VIEW_OPTIONS = [
   { id: "connections", label: "Connections", icon: GitBranch },
 ] as const;
 export function ArchitecturePlanner() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [selectedTemplateKey, setSelectedTemplateKey] =
     useState(DEFAULT_TEMPLATE);
   const [currentDiagram, setCurrentDiagram] = useState<ArchitectureDiagram>(

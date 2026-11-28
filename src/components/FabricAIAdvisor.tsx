@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 import React, { useState } from "react";
 import {
   Sparkles,
@@ -22,7 +22,7 @@ interface Message {
   }[];
 }
 export function FabricAIAdvisor() {
-  const tx = useTranslation().t;
+  const tx = useEnglishText().t;
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",

@@ -5,11 +5,11 @@ import { ArrowLeft } from "lucide-react";
 import { ARTICLES } from "../data/articles";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
-import { useTranslation } from "react-i18next";
+import { useEnglishText } from "../lib/english";
 
 export function ArticlePage() {
   const { articleId } = useParams();
-  const { t, i18n } = useTranslation();
+  const { t } = useEnglishText();
 
   const article = useMemo(() => {
     return ARTICLES.find((a) => a.id === articleId);
@@ -79,11 +79,6 @@ export function ArticlePage() {
           </p>
         </div>
 
-        {i18n.language !== "en" && (
-          <p className="mb-5 text-sm text-[#8b949e]">
-            {t("Reference article in English")}
-          </p>
-        )}
         <div lang="en" className="prose prose-invert prose-blue max-w-none">
           <div className="markdown-body text-[#c9d1d9] leading-relaxed space-y-6">
             <Markdown
