@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Markdown from "react-markdown";
 import { ArrowLeft, ArrowUpRight, ChevronDown, Clock3 } from "lucide-react";
@@ -42,12 +42,14 @@ export function BlogPostPage() {
     title: match[1].trim(),
     id: headingSlug(match[1].trim()),
   }));
+  const mobileTocRef = useRef<HTMLDetailsElement>(null);
 
   const renderTableOfContents = (isMobileToc: boolean) => (
     <aside className="fabric-blog-post-aside" aria-label="Article contents">
       <details
         className="fabric-blog-toc-disclosure"
         open={!isMobileToc}
+        ref={isMobileToc ? mobileTocRef : undefined}
       >
         <summary className="fabric-blog-toc-heading">
           <span>ON THIS PAGE</span>
@@ -62,7 +64,12 @@ export function BlogPostPage() {
           <ol>
             {tocItems.map((item, index) => (
               <li key={item.id}>
-                <a href={`#${item.id}`}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={isMobileToc ? () => {
+                    if (mobileTocRef.current) mobileTocRef.current.open = false;
+                  } : undefined}
+                >
                   <span className="fabric-blog-toc-index">
                     {String(index + 1).padStart(2, "0")}
                   </span>
