@@ -29,6 +29,7 @@ export function Footer() {
           <div>
             <strong>{tx("Resources")}</strong>
             <Link to="/docs">{tx("Documentation")}</Link>
+            <Link to="/blog">{tx("Engineering blog")}</Link>
             <Link to="/pricing">{tx("Pricing sources")}</Link>
             <Link to="/about">{tx("About & methodology")}</Link>
           </div>

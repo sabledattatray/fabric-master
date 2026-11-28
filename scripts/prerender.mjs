@@ -37,6 +37,12 @@ for (const route of uniquePaths) {
 console.log('Rendered public page content for ' + uniquePaths.length + ' routes.');
 
 // Generated routes are served before the existing application fallback.
+try {
+  await fs.copyFile('public/.htaccess', 'dist/.htaccess');
+  console.log('Synchronized .htaccess to dist/.htaccess');
+} catch (e) {
+  // ignore
+}
 const routing = JSON.parse(await fs.readFile('vercel.json', 'utf8'));
 const existing = routing.rewrites || [];
 const exact = uniquePaths.filter(route => route !== '/').map(route => ({ source: route, destination: route + '/index.html' }));

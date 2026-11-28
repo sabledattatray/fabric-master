@@ -1,12 +1,14 @@
 import React from "react";
-import { renderToString } from "react-dom/server";
+import { prerenderToNodeStream } from "react-dom/static";
 import App from "../src/App";
 import { createTranslationInstance } from "../src/i18n";
 import { languageInfo, parseLocalizedPath } from "../src/lib/localization";
 import { ARTICLES } from "../src/data/articles";
+import { BLOG_POSTS } from "../src/data/blog-posts";
 export const extraPaths = ARTICLES.map(
   (article) => "/docs/" + article.id,
-).concat([
+).concat(BLOG_POSTS.map((post) => "/blog/" + post.slug), [
+  "/blog",
   "/privacy",
   "/terms",
   "/observability",
@@ -23,13 +25,18 @@ export async function renderPage(route: string) {
   const language = parseLocalizedPath(route).language;
   const translationInstance = await createTranslationInstance(language);
   const context: any = {};
-  let html = renderToString(
+  const { prelude } = await prerenderToNodeStream(
     <App
       initialPath={route}
       helmetContext={context}
       translationInstance={translationInstance}
     />,
   );
+  const htmlChunks: Buffer[] = [];
+  for await (const chunk of prelude) {
+    htmlChunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  let html = Buffer.concat(htmlChunks).toString("utf8");
   const helmet = context.helmet;
   let head = helmet
     ? helmet.title.toString() +

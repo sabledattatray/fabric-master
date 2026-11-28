@@ -51,6 +51,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fabric.dattasable.com/blog</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fabric.dattasable.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -194,6 +199,56 @@
     <loc>https://fabric.dattasable.com/docs/sku-selection-guide</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/microsoft-fabric-capacity-planning-workload-first</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/fabric-throttling-smoothing-carryforward-metrics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/fabric-lakehouse-vs-warehouse-decision-guide</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/direct-lake-fabric-query-modes-fallback-capacity</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/fabric-data-factory-pipeline-cost-estimation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/microsoft-fabric-workspace-monitoring-operational-telemetry</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/fabric-spark-environments-python-library-management</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/metadata-driven-fabric-data-factory-pipelines</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/fabric-lakehouse-data-quality-gates-schema-validation</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url><loc>https://fabric.dattasable.com/es</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://fabric.dattasable.com/ja</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>

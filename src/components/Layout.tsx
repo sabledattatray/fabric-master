@@ -71,6 +71,7 @@ const navigationGroups = [
       { name: "AI Advisor", href: "/ai-advisor", icon: Bot },
       { name: "Labs & Experiments", href: "/labs", icon: Beaker },
       { name: "Documentation Hub", href: "/docs", icon: BookOpen },
+      { name: "Engineering Blog", href: "/blog", icon: BookOpen },
       { name: "Open Source", href: "/resources/open-source", icon: Github },
     ],
   },

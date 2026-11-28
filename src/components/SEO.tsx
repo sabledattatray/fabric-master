@@ -16,7 +16,10 @@ interface SEOProps {
   keywords?: string;
   type?: string;
   url?: string;
-  image?: string;
+  image?: string | null;
+  imageAlt?: string;
+  publishedAt?: string;
+  modifiedAt?: string;
   robots?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
@@ -30,6 +33,9 @@ export function SEO({
   type = "website",
   url = "https://fabric.dattasable.com",
   image = "https://fabric.dattasable.com/og-image.jpg",
+  imageAlt,
+  publishedAt,
+  modifiedAt,
   robots,
   noindex = false,
   schema,
@@ -68,9 +74,11 @@ export function SEO({
     location.pathname,
     localized && searchReady ? language.code : "en",
   );
-  const finalImage = image.startsWith("http")
-    ? image
-    : `https://fabric.dattasable.com${image.startsWith("/") ? "" : "/"}${image}`;
+  const finalImage = image
+    ? image.startsWith("http")
+      ? image
+      : `https://fabric.dattasable.com${image.startsWith("/") ? "" : "/"}${image}`
+    : undefined;
 
   // Keep document.title reactively updated on language or route change
   useEffect(() => {
@@ -242,7 +250,15 @@ export function SEO({
       <meta property="og:url" content={currentUrl} />
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={finalDescription} />
-      <meta property="og:image" content={finalImage} />
+      {finalImage && <meta property="og:image" content={finalImage} />}
+      {finalImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      {article && publishedAt && (
+        <meta property="article:published_time" content={publishedAt} />
+      )}
+      {article && modifiedAt && (
+        <meta property="article:modified_time" content={modifiedAt} />
+      )}
+      {article && <meta property="article:author" content="Datta Sable" />}
       <meta property="og:site_name" content="Fabric Master" />
 
       {/* Twitter */}
@@ -250,7 +266,10 @@ export function SEO({
       <meta property="twitter:url" content={currentUrl} />
       <meta property="twitter:title" content={siteTitle} />
       <meta property="twitter:description" content={finalDescription} />
-      <meta property="twitter:image" content={finalImage} />
+      {finalImage && <meta property="twitter:image" content={finalImage} />}
+      {finalImage && imageAlt && (
+        <meta name="twitter:image:alt" content={imageAlt} />
+      )}
 
       {/* Structured Data (JSON-LD) */}
       <script type="application/ld+json">

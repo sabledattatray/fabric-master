@@ -53,6 +53,10 @@
       "destination": "/docs/index.html"
     },
     {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },
@@ -167,6 +171,46 @@
     {
       "source": "/docs/sku-selection-guide",
       "destination": "/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/blog/fabric-spark-environments-python-library-management",
+      "destination": "/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/es",
@@ -329,6 +373,10 @@
       "destination": "/es/docs/index.html"
     },
     {
+      "source": "/es/blog",
+      "destination": "/es/blog/index.html"
+    },
+    {
       "source": "/es/about",
       "destination": "/es/about/index.html"
     },
@@ -443,6 +491,46 @@
     {
       "source": "/es/docs/sku-selection-guide",
       "destination": "/es/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/es/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/es/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/es/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/es/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/es/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/es/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/es/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/es/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/es/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/es/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/es/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/es/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/es/blog/fabric-spark-environments-python-library-management",
+      "destination": "/es/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/es/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/es/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/es/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/es/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/es/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/es/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/es/docs/what-is-microsoft-fabric-capacity",
@@ -573,6 +661,10 @@
       "destination": "/ja/docs/index.html"
     },
     {
+      "source": "/ja/blog",
+      "destination": "/ja/blog/index.html"
+    },
+    {
       "source": "/ja/about",
       "destination": "/ja/about/index.html"
     },
@@ -687,6 +779,46 @@
     {
       "source": "/ja/docs/sku-selection-guide",
       "destination": "/ja/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/ja/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/ja/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/ja/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/ja/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/ja/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/ja/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/ja/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/ja/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/ja/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/ja/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/ja/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/ja/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/ja/blog/fabric-spark-environments-python-library-management",
+      "destination": "/ja/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/ja/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/ja/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/ja/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/ja/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/ja/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/ja/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/ja/docs/what-is-microsoft-fabric-capacity",
@@ -817,6 +949,10 @@
       "destination": "/pt/docs/index.html"
     },
     {
+      "source": "/pt/blog",
+      "destination": "/pt/blog/index.html"
+    },
+    {
       "source": "/pt/about",
       "destination": "/pt/about/index.html"
     },
@@ -931,6 +1067,46 @@
     {
       "source": "/pt/docs/sku-selection-guide",
       "destination": "/pt/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/pt/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/pt/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/pt/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/pt/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/pt/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/pt/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/pt/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/pt/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/pt/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/pt/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/pt/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/pt/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/pt/blog/fabric-spark-environments-python-library-management",
+      "destination": "/pt/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/pt/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/pt/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/pt/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/pt/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/pt/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/pt/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/pt/docs/what-is-microsoft-fabric-capacity",
@@ -1061,6 +1237,10 @@
       "destination": "/zh/docs/index.html"
     },
     {
+      "source": "/zh/blog",
+      "destination": "/zh/blog/index.html"
+    },
+    {
       "source": "/zh/about",
       "destination": "/zh/about/index.html"
     },
@@ -1175,6 +1355,46 @@
     {
       "source": "/zh/docs/sku-selection-guide",
       "destination": "/zh/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/zh/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/zh/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/zh/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/zh/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/zh/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/zh/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/zh/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/zh/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/zh/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/zh/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/zh/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/zh/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/zh/blog/fabric-spark-environments-python-library-management",
+      "destination": "/zh/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/zh/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/zh/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/zh/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/zh/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/zh/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/zh/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/zh/docs/what-is-microsoft-fabric-capacity",
@@ -1305,6 +1525,10 @@
       "destination": "/ru/docs/index.html"
     },
     {
+      "source": "/ru/blog",
+      "destination": "/ru/blog/index.html"
+    },
+    {
       "source": "/ru/about",
       "destination": "/ru/about/index.html"
     },
@@ -1419,6 +1643,46 @@
     {
       "source": "/ru/docs/sku-selection-guide",
       "destination": "/ru/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/ru/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/ru/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/ru/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/ru/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/ru/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/ru/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/ru/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/ru/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/ru/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/ru/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/ru/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/ru/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/ru/blog/fabric-spark-environments-python-library-management",
+      "destination": "/ru/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/ru/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/ru/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/ru/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/ru/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/ru/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/ru/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/ru/docs/what-is-microsoft-fabric-capacity",
@@ -1549,6 +1813,10 @@
       "destination": "/fr/docs/index.html"
     },
     {
+      "source": "/fr/blog",
+      "destination": "/fr/blog/index.html"
+    },
+    {
       "source": "/fr/about",
       "destination": "/fr/about/index.html"
     },
@@ -1663,6 +1931,46 @@
     {
       "source": "/fr/docs/sku-selection-guide",
       "destination": "/fr/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/fr/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/fr/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/fr/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/fr/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/fr/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/fr/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/fr/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/fr/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/fr/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/fr/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/fr/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/fr/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/fr/blog/fabric-spark-environments-python-library-management",
+      "destination": "/fr/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/fr/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/fr/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/fr/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/fr/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/fr/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/fr/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/fr/docs/what-is-microsoft-fabric-capacity",
@@ -1793,6 +2101,10 @@
       "destination": "/ko/docs/index.html"
     },
     {
+      "source": "/ko/blog",
+      "destination": "/ko/blog/index.html"
+    },
+    {
       "source": "/ko/about",
       "destination": "/ko/about/index.html"
     },
@@ -1907,6 +2219,46 @@
     {
       "source": "/ko/docs/sku-selection-guide",
       "destination": "/ko/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/ko/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/ko/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/ko/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/ko/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/ko/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/ko/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/ko/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/ko/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/ko/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/ko/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/ko/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/ko/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/ko/blog/fabric-spark-environments-python-library-management",
+      "destination": "/ko/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/ko/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/ko/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/ko/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/ko/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/ko/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/ko/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/ko/docs/what-is-microsoft-fabric-capacity",
@@ -2037,6 +2389,10 @@
       "destination": "/de/docs/index.html"
     },
     {
+      "source": "/de/blog",
+      "destination": "/de/blog/index.html"
+    },
+    {
       "source": "/de/about",
       "destination": "/de/about/index.html"
     },
@@ -2151,6 +2507,46 @@
     {
       "source": "/de/docs/sku-selection-guide",
       "destination": "/de/docs/sku-selection-guide/index.html"
+    },
+    {
+      "source": "/de/blog/microsoft-fabric-capacity-planning-workload-first",
+      "destination": "/de/blog/microsoft-fabric-capacity-planning-workload-first/index.html"
+    },
+    {
+      "source": "/de/blog/fabric-throttling-smoothing-carryforward-metrics",
+      "destination": "/de/blog/fabric-throttling-smoothing-carryforward-metrics/index.html"
+    },
+    {
+      "source": "/de/blog/fabric-lakehouse-vs-warehouse-decision-guide",
+      "destination": "/de/blog/fabric-lakehouse-vs-warehouse-decision-guide/index.html"
+    },
+    {
+      "source": "/de/blog/direct-lake-fabric-query-modes-fallback-capacity",
+      "destination": "/de/blog/direct-lake-fabric-query-modes-fallback-capacity/index.html"
+    },
+    {
+      "source": "/de/blog/fabric-data-factory-pipeline-cost-estimation",
+      "destination": "/de/blog/fabric-data-factory-pipeline-cost-estimation/index.html"
+    },
+    {
+      "source": "/de/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",
+      "destination": "/de/blog/microsoft-fabric-workspace-monitoring-operational-telemetry/index.html"
+    },
+    {
+      "source": "/de/blog/fabric-spark-environments-python-library-management",
+      "destination": "/de/blog/fabric-spark-environments-python-library-management/index.html"
+    },
+    {
+      "source": "/de/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",
+      "destination": "/de/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy/index.html"
+    },
+    {
+      "source": "/de/blog/metadata-driven-fabric-data-factory-pipelines",
+      "destination": "/de/blog/metadata-driven-fabric-data-factory-pipelines/index.html"
+    },
+    {
+      "source": "/de/blog/fabric-lakehouse-data-quality-gates-schema-validation",
+      "destination": "/de/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
       "source": "/de/docs/what-is-microsoft-fabric-capacity",

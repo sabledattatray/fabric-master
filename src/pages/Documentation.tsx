@@ -1,12 +1,19 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  Activity,
   Search,
   ArrowUpRight,
   BookOpen,
   ArrowRight,
+  Code2,
+  DollarSign,
+  GitCompare,
   Layers,
+  ShieldCheck,
+  Workflow,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { ARTICLES } from "../data/articles";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
@@ -15,6 +22,19 @@ const categories = [
   "All guides",
   ...new Set(ARTICLES.map((article) => article.category)),
 ];
+const categoryIcons: Record<string, LucideIcon> = {
+  "Get started": BookOpen,
+  "Data Engineering": Activity,
+  "Power BI": Activity,
+  Architecture: Layers,
+  "Data Integration": Workflow,
+  Developers: Code2,
+  Enterprise: ShieldCheck,
+  FinOps: DollarSign,
+  Migrations: GitCompare,
+  Guides: BookOpen,
+  Comparisons: GitCompare,
+};
 export function Documentation() {
   const tx = useTranslation().t;
   const { t } = useTranslation();
@@ -105,24 +125,34 @@ export function Documentation() {
           {query && " " + tx("matching “{{query}}”", { query })}
         </div>
         <div className="library-grid">
-          {visibleArticles.map((article, index) => (
-            <Link
-              key={article.id}
-              to={`/docs/${article.id}`}
-              className="library-card"
-            >
-              <div className="library-card-top">
-                <span>{t(article.category)}</span>
-                <ArrowUpRight size={16} />
-              </div>
-              <h2>{t(article.title)}</h2>
-              <p>{t(article.description)}</p>
-              <span className="library-card-bottom">
-                {tx("Read guide") + " "}
-                <ArrowRight size={14} />
-              </span>
-            </Link>
-          ))}
+          {visibleArticles.map((article) => {
+            const CategoryIcon = categoryIcons[article.category] || BookOpen;
+            return (
+              <Link
+                key={article.id}
+                to={`/docs/${article.id}`}
+                className="library-card"
+              >
+                <div className="library-card-top">
+                  <div className="library-card-kicker">
+                    <span className="library-card-icon" aria-hidden="true">
+                      <CategoryIcon size={17} strokeWidth={1.7} />
+                    </span>
+                    <span className="library-card-category">
+                      {t(article.category)}
+                    </span>
+                  </div>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </div>
+                <h2>{t(article.title)}</h2>
+                <p>{t(article.description)}</p>
+                <span className="library-card-bottom">
+                  {tx("Read guide") + " "}
+                  <ArrowRight size={14} />
+                </span>
+              </Link>
+            );
+          })}
         </div>
         {visibleArticles.length === 0 && (
           <div className="library-empty">

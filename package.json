@@ -11,6 +11,8 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:readiness": "node scripts/test-readiness.mjs",
+    "test:seo": "node --test tests/seo-build.test.mjs",
+    "test:performance": "node --test tests/performance-build.test.mjs",
     "test:i18n": "node scripts/test-i18n.mjs"
   },
   "dependencies": {

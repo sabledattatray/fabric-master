@@ -1,5 +1,6 @@
 import express from "express";
 import path from "path";
+import { existsSync } from "node:fs";
 import { access } from "node:fs/promises";
 import { createServer as createViteServer } from "vite";
 import { calculateCapacity } from "./src/lib/calculator";
@@ -34,8 +35,20 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath, { redirect: false }));
+    const distPath = existsSync(path.join(process.cwd(), 'dist'))
+      ? path.join(process.cwd(), 'dist')
+      : path.resolve(__dirname, path.basename(__dirname) === 'dist' ? '.' : 'dist');
+
+    app.use(express.static(distPath, {
+      redirect: false,
+      maxAge: '1y',
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith('.html') || filePath.endsWith('.xml') || filePath.endsWith('.txt')) {
+          res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
+        }
+      }
+    }));
+
     app.get('*', async (req, res) => {
       const page = path.resolve(distPath, '.' + req.path, 'index.html');
       if (page.startsWith(distPath + path.sep)) {

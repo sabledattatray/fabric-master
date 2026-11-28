@@ -1,6 +1,6 @@
 # Interface translations
 
-`interface.tsv` is the editable UTF-8 source for English keys and eight translations. Keep columns and interpolation placeholders unchanged. Run `node scripts/build-translations.mjs` after editing it; the production build also validates and regenerates `translations.ts` automatically. Run `npm run test:i18n` for routing, dictionary parity, interpolation, SSR isolation and metadata checks.
+`interface.tsv` is the editable UTF-8 source for shared interface keys and eight translations. Keep columns and interpolation placeholders unchanged. `base/<language>.json` contains the rest of each locale's copy. Run `node scripts/build-translations.mjs` after editing either source; it validates the TSV and generates `translations.ts` plus one runtime dictionary module per language. The browser loads only English fallback text and the active locale. Run `npm run test:i18n` for routing, dictionary parity, interpolation, SSR isolation and metadata checks.
 
 The URL is the language source of truth: English uses `/`, Spanish uses `/es`, and tools retain the prefix (for example `/es/architecture/planner`). The selector preserves the current route, query and fragment. Explicit URLs work independently of browser storage. Microsoft product names, identifiers, user inputs and saved scenario data retain their original values.
 

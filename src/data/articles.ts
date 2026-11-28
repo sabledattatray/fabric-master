@@ -1,4 +1,5 @@
 import { ARTICLE_REVISIONS } from './article-revisions';
+import { ARTICLE_CONTENT_EXTENSIONS } from './article-content-extensions';
 
 export interface Article {
   id: string;
@@ -189,5 +190,9 @@ const SOURCE_ARTICLES: Article[] = [
 
 export const ARTICLES: Article[] = SOURCE_ARTICLES.map(article => {
   const revision = ARTICLE_REVISIONS[article.id];
-  return revision && article.content === revision.original ? { ...article, title: revision.title, description: revision.description, content: revision.content, referenceOnly: revision.referenceOnly ?? false } : article;
+  const revisedArticle = revision
+    ? { ...article, title: revision.title, description: revision.description, content: revision.content, referenceOnly: revision.referenceOnly ?? false }
+    : article;
+  const extension = ARTICLE_CONTENT_EXTENSIONS[article.id];
+  return extension ? { ...revisedArticle, content: `${revisedArticle.content}${extension}` } : revisedArticle;
 });
