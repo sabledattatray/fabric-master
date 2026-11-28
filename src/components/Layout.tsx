@@ -20,6 +20,7 @@ import {
   ChevronRight,
   Command,
   ShieldCheck,
+  FileText,
 } from "lucide-react";
 import { LanguageSelector } from "./LanguageSelector";
 import { ThemeToggle } from "./ThemeToggle";
@@ -32,6 +33,7 @@ const navigationGroups = [
     items: [
       { name: "Home", href: "/", icon: Home },
       { name: "Engineering Workspace", href: "/workspace", icon: Layers },
+      { name: "Blog", href: "/blog", icon: FileText },
     ],
   },
   {
@@ -71,7 +73,6 @@ const navigationGroups = [
       { name: "AI Advisor", href: "/ai-advisor", icon: Bot },
       { name: "Labs & Experiments", href: "/labs", icon: Beaker },
       { name: "Documentation Hub", href: "/docs", icon: BookOpen },
-      { name: "Engineering Blog", href: "/blog", icon: BookOpen },
       { name: "Open Source", href: "/resources/open-source", icon: Github },
     ],
   },
@@ -88,8 +89,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const currentPage =
     navigationGroups
       .flatMap((group) => group.items)
-      .find((item) => item.href === location.pathname)?.name ||
-    "Knowledge & resources";
+      .find(
+        (item) =>
+          item.href === location.pathname ||
+          (item.href === "/blog" && location.pathname.startsWith("/blog/")) ||
+          (item.href === "/docs" && location.pathname.startsWith("/docs/")),
+      )?.name || "Knowledge & resources";
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -145,7 +150,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {group.items.map((item) => {
             const active =
               location.pathname === item.href ||
-              (item.href === "/docs" && location.pathname.startsWith("/docs/"));
+              (item.href === "/docs" && location.pathname.startsWith("/docs/")) ||
+              (item.href === "/blog" && (location.pathname === "/blog" || location.pathname.startsWith("/blog/")));
             const Icon = item.icon;
             return (
               <Link
@@ -158,6 +164,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <span>{t(item.name)}</span>
                 {item.href === "/ai-advisor" && (
                   <span className="nav-mini-badge">AI</span>
+                )}
+                {item.href === "/blog" && (
+                  <span className="nav-mini-badge">10</span>
                 )}
                 {active && <span className="nav-active-dot" />}
               </Link>
