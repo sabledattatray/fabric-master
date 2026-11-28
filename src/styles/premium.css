@@ -3451,6 +3451,10 @@ html.light .fabric-blog-card {
   list-style: none;
 }
 
+.fabric-blog-desktop-toc .fabric-blog-toc-heading {
+  pointer-events: none;
+}
+
 .fabric-blog-toc-disclosure > summary::-webkit-details-marker {
   display: none;
 }

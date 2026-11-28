@@ -45,7 +45,7 @@ export function BlogPostPage() {
 
   const tableOfContents = (
     <aside className="fabric-blog-post-aside" aria-label="Article contents">
-      <details className="fabric-blog-toc-disclosure">
+      <details className="fabric-blog-toc-disclosure" open>
         <summary className="fabric-blog-toc-heading">
           <span>ON THIS PAGE</span>
           <span className="fabric-blog-toc-summary-end">
