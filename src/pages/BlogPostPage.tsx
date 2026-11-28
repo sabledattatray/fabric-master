@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Markdown from "react-markdown";
-import { ArrowLeft, ArrowUpRight, Clock3 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ChevronDown, Clock3 } from "lucide-react";
 import { BLOG_POSTS, getBlogPostReadMinutes, getBlogPostWordCount } from "../data/blog-posts";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
@@ -42,6 +42,44 @@ export function BlogPostPage() {
     title: match[1].trim(),
     id: headingSlug(match[1].trim()),
   }));
+
+  const tableOfContents = (
+    <aside className="fabric-blog-post-aside" aria-label="Article contents">
+      <details className="fabric-blog-toc-disclosure">
+        <summary className="fabric-blog-toc-heading">
+          <span>ON THIS PAGE</span>
+          <span className="fabric-blog-toc-summary-end">
+            <span className="fabric-blog-toc-count">
+              {String(tocItems.length).padStart(2, "0")} SECTIONS
+            </span>
+            <ChevronDown size={16} aria-hidden="true" className="fabric-blog-toc-chevron" />
+          </span>
+        </summary>
+        <nav aria-label="Table of contents" className="fabric-blog-toc-nav">
+          <ol>
+            {tocItems.map((item, index) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`}>
+                  <span className="fabric-blog-toc-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="fabric-blog-toc-footer">
+          <span>
+            {getBlogPostWordCount(post).toLocaleString()} words · {getBlogPostReadMinutes(post)} min read
+          </span>
+          <Link to="/docs">
+            Fabric documentation <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
+      </details>
+    </aside>
+  );
 
   const postUrl = `https://fabric.dattasable.com/blog/${post.slug}`;
   const imageUrl = post.featuredImage
@@ -117,6 +155,8 @@ export function BlogPostPage() {
             </div>
           </header>
 
+          <div className="fabric-blog-mobile-toc">{tableOfContents}</div>
+
           {post.featuredImage && (
             <figure className="fabric-blog-post-figure">
               <img
@@ -158,36 +198,7 @@ export function BlogPostPage() {
                 {post.content}
               </Markdown>
             </div>
-            <aside className="fabric-blog-post-aside" aria-label="Article contents">
-              <div className="fabric-blog-toc-heading">
-                <span>ON THIS PAGE</span>
-                <span className="fabric-blog-toc-count">
-                  {String(tocItems.length).padStart(2, "0")} SECTIONS
-                </span>
-              </div>
-              <nav aria-label="Table of contents" className="fabric-blog-toc-nav">
-                <ol>
-                  {tocItems.map((item, index) => (
-                    <li key={item.id}>
-                      <a href={`#${item.id}`}>
-                        <span className="fabric-blog-toc-index">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span>{item.title}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-              <div className="fabric-blog-toc-footer">
-                <span>
-                  {getBlogPostWordCount(post).toLocaleString()} words · {getBlogPostReadMinutes(post)} min read
-                </span>
-                <Link to="/docs">
-                  Fabric documentation <ArrowUpRight size={13} aria-hidden="true" />
-                </Link>
-              </div>
-            </aside>
+            <div className="fabric-blog-desktop-toc">{tableOfContents}</div>
           </div>
           <footer className="fabric-blog-post-footer">
             <div>
