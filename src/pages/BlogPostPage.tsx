@@ -43,6 +43,8 @@ export function BlogPostPage() {
     id: headingSlug(match[1].trim()),
   }));
   const mobileTocRef = useRef<HTMLDetailsElement>(null);
+  const headingIndex = useRef(0);
+  headingIndex.current = 0;
 
   const renderTableOfContents = (isMobileToc: boolean) => (
     <aside className="fabric-blog-post-aside" aria-label="Article contents">
@@ -186,11 +188,10 @@ export function BlogPostPage() {
             <div className="fabric-blog-content">
               <Markdown
                 components={{
-                  h2: ({ node: _node, children, ...props }) => (
-                    <h2 id={headingSlug(plainText(children))} {...props}>
-                      {children}
-                    </h2>
-                  ),
+                  h2: ({ node: _node, children, ...props }) => {
+                    const headingId = tocItems[headingIndex.current++]?.id ?? headingSlug(plainText(children));
+                    return <h2 id={headingId} {...props}>{children}</h2>;
+                  },
                   h3: ({ node, ...props }) => <h3 {...props} />,
                   p: ({ node, ...props }) => <p {...props} />,
                   ul: ({ node, ...props }) => <ul {...props} />,

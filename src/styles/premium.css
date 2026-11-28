@@ -3635,6 +3635,10 @@ html.light .fabric-blog-card {
     padding: 0 15px;
   }
 
+  .fabric-blog-content h2 {
+    scroll-margin-top: 84px;
+  }
+
   .fabric-blog-mobile-toc .fabric-blog-toc-disclosure > summary {
     min-height: 52px;
     margin: 0;
