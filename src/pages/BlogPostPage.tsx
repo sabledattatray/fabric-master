@@ -43,9 +43,12 @@ export function BlogPostPage() {
     id: headingSlug(match[1].trim()),
   }));
 
-  const tableOfContents = (
+  const renderTableOfContents = (isMobileToc: boolean) => (
     <aside className="fabric-blog-post-aside" aria-label="Article contents">
-      <details className="fabric-blog-toc-disclosure" open>
+      <details
+        className="fabric-blog-toc-disclosure"
+        open={!isMobileToc}
+      >
         <summary className="fabric-blog-toc-heading">
           <span>ON THIS PAGE</span>
           <span className="fabric-blog-toc-summary-end">
@@ -155,7 +158,7 @@ export function BlogPostPage() {
             </div>
           </header>
 
-          <div className="fabric-blog-mobile-toc">{tableOfContents}</div>
+  <div className="fabric-blog-mobile-toc">{renderTableOfContents(true)}</div>
 
           {post.featuredImage && (
             <figure className="fabric-blog-post-figure">
@@ -198,7 +201,7 @@ export function BlogPostPage() {
                 {post.content}
               </Markdown>
             </div>
-            <div className="fabric-blog-desktop-toc">{tableOfContents}</div>
+            <div className="fabric-blog-desktop-toc">{renderTableOfContents(false)}</div>
           </div>
           <footer className="fabric-blog-post-footer">
             <div>
