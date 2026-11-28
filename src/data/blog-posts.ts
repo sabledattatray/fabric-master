@@ -14,8 +14,6 @@ export interface BlogPost {
   content: string;
 }
 
-const featuredImage = "/images/blog/fabric-master-cover.webp";
-
 const ORIGINAL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "microsoft-fabric-capacity-planning-workload-first",
@@ -33,8 +31,8 @@ const ORIGINAL_BLOG_POSTS: BlogPost[] = [
     category: "Capacity planning",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master overview artwork for the capacity planning article",
+    featuredImage: "/images/blog/microsoft-fabric-capacity-planning.webp",
+    imageAlt: "Microsoft Fabric Capacity Planning and F-SKU sizing architecture diagram",
     content: `## Capacity planning starts with work, not a SKU
 
 Choosing a Microsoft Fabric F SKU from a single user count, data volume, or rule of thumb is a weak starting point. A capacity is shared by the Fabric workloads assigned to it, and those workloads have different patterns: report queries arrive interactively, a Data Factory pipeline may run on a schedule, and a Spark notebook may consume resources for a longer batch operation. The useful planning question is therefore: **what work must run, when does it overlap, and what evidence shows that it meets the business requirement?**
@@ -112,8 +110,8 @@ The decision record should state the chosen tier, workload evidence, assumptions
     category: "Capacity observability",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master overview artwork for the Fabric throttling article",
+    featuredImage: "/images/blog/fabric-throttling-smoothing-metrics.webp",
+    imageAlt: "Microsoft Fabric capacity throttling, smoothing windows, carryforward CUs, and health metrics",
     content: `## What throttling means in Microsoft Fabric
 
 Fabric throttling is a capacity-level control that protects the service when the work assigned to a capacity uses more compute than that capacity can sustain over the applicable future window. It does not mean that every operation becomes slower as soon as a utilization chart passes 100%. Fabric uses bursting, smoothing, overage protection, and progressive throttling stages. Understanding those terms helps an engineer read the metrics correctly and avoid scaling in response to a misleading signal.
@@ -187,8 +185,8 @@ Change one meaningful variable per comparison when practical. For example, compa
     category: "Architecture",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master overview artwork for the Lakehouse and Warehouse article",
+    featuredImage: "/images/blog/fabric-lakehouse-vs-warehouse.webp",
+    imageAlt: "Microsoft Fabric Lakehouse vs Data Warehouse architectural comparison on OneLake",
     content: `## Lakehouse and Warehouse are complementary choices
 
 Microsoft Fabric provides both Lakehouse and Warehouse experiences on OneLake and the open Delta format. That shared foundation does not make the two items interchangeable. They support different development patterns, data shapes, and transaction requirements. A useful architecture decision begins with what engineers and analysts need to do with the data, then checks the service capabilities that satisfy those needs.
@@ -277,8 +275,8 @@ Write down assumptions that would cause the choice to be revisited. Examples inc
     category: "Power BI and semantic models",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master overview artwork for the Direct Lake article",
+    featuredImage: "/images/blog/direct-lake-fabric-query-modes.webp",
+    imageAlt: "Microsoft Fabric Direct Lake query architecture with VertiPaq in-memory engine and DirectQuery fallback",
     content: `## Direct Lake is a storage mode, not a promise of unlimited in-memory data
 
 Direct Lake lets a Power BI semantic model query Delta tables stored in OneLake without importing the entire model in the same way as a traditional Import model. When a query needs a column that is not already available in memory, the model can load that column from the underlying Parquet data. This on-demand process is often called transcoding. The model can therefore begin with a subset of columns in memory and load more as report queries require them.
@@ -351,8 +349,8 @@ When a model approaches a memory or table guardrail, establish which columns rea
     category: "FinOps and Data Factory",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master overview artwork for the Data Factory pipeline cost article",
+    featuredImage: "/images/blog/fabric-data-factory-pipeline-costs.webp",
+    imageAlt: "Microsoft Fabric Data Factory pipeline cost estimation and Capacity Units usage framework",
     content: `## Why a pipeline run is not one flat unit of cost
 
 Microsoft Fabric Data Factory pipelines can invoke different services, and each service can have its own consumption meter. Microsoft's published pipeline pricing separates orchestration activity runs from Data Movement service consumption for Copy activity runs. A pipeline can also trigger another Fabric item, such as a notebook or dataflow, whose consumption must be considered separately.

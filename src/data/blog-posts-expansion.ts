@@ -1,7 +1,5 @@
 import type { BlogPost } from "./blog-posts";
 
-const featuredImage = "/images/blog/fabric-master-cover.webp";
-
 export const ADDITIONAL_BLOG_POSTS: BlogPost[] = [
   {
     slug: "microsoft-fabric-workspace-monitoring-operational-telemetry",
@@ -19,8 +17,8 @@ export const ADDITIONAL_BLOG_POSTS: BlogPost[] = [
     category: "Monitoring and operations",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master engineering workbench cover for the workspace monitoring guide",
+    featuredImage: "/images/blog/microsoft-fabric-workspace-monitoring.webp",
+    imageAlt: "Microsoft Fabric workspace monitoring with Eventhouse KQL telemetry and operational alert routing",
     content: `## Monitoring starts with an operating question
 
 Workspace monitoring is useful when a team can connect telemetry to a decision. A list of logs is not an operating model by itself. Before enabling collection, write down which service questions matter: did a scheduled notebook finish, which items have repeated failures, did a refresh run outside its expected window, or which workspace needs an owner to investigate an alert? Each question should have a person responsible for answering it and a next step when the evidence points to a problem.
@@ -142,8 +140,8 @@ For each investigation, preserve the relevant run identifier, UTC time range, wo
     category: "Spark engineering",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master engineering workbench cover for the Spark environments guide",
+    featuredImage: "/images/blog/fabric-spark-environments-libraries.webp",
+    imageAlt: "Microsoft Fabric Spark environments with Python package management and cluster session startup",
     content: `## Treat a Spark environment as part of the workload
 
 A notebook can run successfully on one developer's session and fail in a scheduled job because the two sessions do not have the same runtime, libraries, compute configuration, or network access. In Microsoft Fabric, a Spark environment is a workspace item that can define a Spark runtime, compute settings, libraries, and small resource files for notebooks and Spark job definitions. Treat that environment as part of the workload's versioned operating contract, not as a personal collection of convenience settings.
@@ -261,8 +259,8 @@ For workload sizing, compare the selected job profile with the [Spark CU estimat
     category: "Data integration",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master engineering workbench cover for the Dataflow Gen2 performance guide",
+    featuredImage: "/images/blog/fabric-dataflow-gen2-performance.webp",
+    imageAlt: "Dataflow Gen2 performance with query folding, Lakehouse staging, and Fast Copy in Microsoft Fabric",
     content: `## Optimize the whole Dataflow Gen2 path
 
 A Dataflow Gen2 refresh is a pipeline of work across a source, the mashup and transformation engine, optional staging, and a destination. A refresh that feels slow can be limited by source response, network transfer, a non-folding transformation, staging compute, destination writing, or capacity contention. Tuning the M steps without locating the bottleneck can make the design harder to maintain while leaving the slow stage untouched.
@@ -373,8 +371,8 @@ Use the [Fabric Data Factory pipeline cost guide](/blog/fabric-data-factory-pipe
     category: "Data Factory engineering",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master engineering workbench cover for metadata-driven pipelines",
+    featuredImage: "/images/blog/metadata-driven-fabric-pipelines.webp",
+    imageAlt: "Metadata-driven Microsoft Fabric Data Factory pipelines with control table, Lookup, ForEach, and audit log",
     content: `## Reuse pipeline structure without hiding business rules
 
 A metadata-driven Microsoft Fabric pipeline uses configuration data to decide which objects to process, which source and destination to use, and which load pattern applies. This can reduce the number of nearly identical pipelines when an organization ingests many tables or files. The benefit comes from one reviewed orchestration pattern and a clear configuration contract, not from trying to make every source and exception fit one opaque pipeline.
@@ -500,8 +498,8 @@ Use the existing [Data Factory pipeline cost guide](/blog/fabric-data-factory-pi
     category: "Data quality engineering",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
-    featuredImage,
-    imageAlt: "Fabric Master engineering workbench cover for Lakehouse data quality engineering",
+    featuredImage: "/images/blog/fabric-lakehouse-data-quality-gates.webp",
+    imageAlt: "Microsoft Fabric Lakehouse Medallion data quality gates across Bronze, Silver, and Gold Delta layers",
     content: `## Make quality rules part of the data product
 
 A Lakehouse table can be technically readable and still be unsafe to use. A pipeline might complete while a business key is missing, a source file is duplicated, a date arrives outside the expected window, or a currency total no longer reconciles. Data quality gates make those conditions visible before an output is treated as trusted.
