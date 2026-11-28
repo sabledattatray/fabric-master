@@ -3620,8 +3620,13 @@ html.light .fabric-blog-card {
   }
 
   .fabric-blog-mobile-toc {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     display: block;
     margin: -8px 0 28px;
+    padding: 8px 0;
+    background: var(--color-canvas);
   }
 
   .fabric-blog-mobile-toc .fabric-blog-post-aside {
