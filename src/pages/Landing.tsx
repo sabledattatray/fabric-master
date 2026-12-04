@@ -589,16 +589,16 @@ export function Landing() {
           {(() => {
             const pub = PUBLICATIONS_REGISTRY[0];
             return (
-              <article className="grid gap-6 md:grid-cols-12 items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] overflow-hidden">
-                <div className="md:col-span-5 h-full">
+              <article className="grid gap-6 md:grid-cols-12 items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] overflow-hidden p-4 sm:p-6">
+                <div className="md:col-span-6 rounded-lg overflow-hidden border border-[var(--color-border)] bg-[#090D14]">
                   <img
                     src={pub.featuredImage}
                     alt={pub.featuredImageAlt}
-                    className="w-full h-full aspect-video object-cover"
+                    className="w-full aspect-video object-contain block"
                     loading="lazy"
                   />
                 </div>
-                <div className="md:col-span-7 p-6 space-y-3">
+                <div className="md:col-span-6 space-y-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
                     <span className="font-semibold text-[var(--color-accent-primary)]">{pub.publisherName}</span>
                     <span>·</span>
