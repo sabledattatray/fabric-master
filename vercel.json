@@ -341,6 +341,26 @@
       "destination": "/blog/fabric-lakehouse-data-quality-gates-schema-validation/index.html"
     },
     {
+      "source": "/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost",
+      "destination": "/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost/index.html"
+    },
+    {
+      "source": "/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even",
+      "destination": "/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even/index.html"
+    },
+    {
+      "source": "/blog/onelake-shortcuts-adls-s3-zero-copy-governance",
+      "destination": "/blog/onelake-shortcuts-adls-s3-zero-copy-governance/index.html"
+    },
+    {
+      "source": "/blog/microsoft-fabric-git-integration-branching-strategy",
+      "destination": "/blog/microsoft-fabric-git-integration-branching-strategy/index.html"
+    },
+    {
+      "source": "/blog/microsoft-fabric-activator-event-driven-alerts-automation",
+      "destination": "/blog/microsoft-fabric-activator-event-driven-alerts-automation/index.html"
+    },
+    {
       "source": "/docs/what-is-microsoft-fabric-capacity",
       "destination": "/docs/what-is-microsoft-fabric-capacity/index.html"
     },

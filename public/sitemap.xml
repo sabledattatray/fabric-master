@@ -385,4 +385,59 @@
       <image:title>Data Quality Gates for Microsoft Fabric Lakehouses</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/microsoft-fabric-mirroring-cdc.webp</image:loc>
+      <image:caption>Architecture diagram illustrating Microsoft Fabric Mirroring from Azure SQL, SQL Managed Instance, Cosmos DB, and Snowflake into OneLake Delta tables.</image:caption>
+      <image:title>Microsoft Fabric Mirroring: Azure SQL, SQLMI, Snowflake, and CDC</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/fabric-reserved-vs-payg-break-even.webp</image:loc>
+      <image:caption>FinOps comparison chart showing Microsoft Fabric Pay-As-You-Go hourly pause-resume curve intersecting the 1-year Reserved Capacity break-even threshold.</image:caption>
+      <image:title>Fabric Reserved Capacity vs. Pay-As-You-Go: Pause/Resume and Break-Even Math</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/onelake-shortcuts-adls-s3-zero-copy-governance</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/onelake-shortcuts-cross-cloud-federation.webp</image:loc>
+      <image:caption>Architecture diagram of Microsoft Fabric OneLake Shortcuts federating internal Lakehouses, ADLS Gen2, Amazon S3, and Google Cloud Storage with zero file duplication.</image:caption>
+      <image:title>OneLake Shortcuts and Cross-Cloud Federation: ADLS Gen2, S3, and Governance</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/microsoft-fabric-git-integration-branching-strategy</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/microsoft-fabric-git-branching-strategy.webp</image:loc>
+      <image:caption>Software engineering workflow diagram showing Microsoft Fabric Git Integration with developer feature workspaces, Azure DevOps or GitHub pull requests, PBIP/TMDL diffs, and Deployment Pipelines.</image:caption>
+      <image:title>Microsoft Fabric Git Integration: Workspace Branching, PBIP, and TMDL</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://fabric.dattasable.com/blog/microsoft-fabric-activator-event-driven-alerts-automation</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://fabric.dattasable.com/images/blog/microsoft-fabric-activator-event-alerts.webp</image:loc>
+      <image:caption>Diagram showing Microsoft Fabric Activator evaluating Eventstreams, OneLake file events, and Power BI metrics to trigger Microsoft Teams, Email, Power Automate, and Fabric Pipelines.</image:caption>
+      <image:title>Microsoft Fabric Activator: Event-Driven Alerts and Operational Automation</image:title>
+    </image:image>
+  </url>
 </urlset>
