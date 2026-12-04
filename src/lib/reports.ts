@@ -25,6 +25,8 @@ export interface ReportOptions {
   environment?: string;
   assessmentDate?: string;
   includeArchitectureDiagram?: boolean;
+  targetSkuCuOverride?: number;
+  targetSkuNameOverride?: string;
 }
 
 export const REPORT_METHODOLOGY_VERSION = "5.0.2";
@@ -66,14 +68,23 @@ export interface ReconciledReportModel {
   costOptimizedSkuName: string;
   costOptimizedSkuCu: number;
   remainingCapacityCu: number;
+  rawRemainingCapacityCu: number;
+  adjustedRemainingCapacityCu: number;
   utilizationPercent: number;
+  rawUtilizationPercent: number;
+  adjustedUtilizationPercent: number;
   modelHeuristicScore: number;
   estimatedHeadroomScore: number;
   finopsAlignmentScore: number;
   growthM6Cu: number;
   growthM12Cu: number;
   growthM24Cu: number;
+  planningM6Cu: number;
+  planningM12Cu: number;
+  planningM24Cu: number;
   exceedsThresholdLabel: string;
+  rawExceedsThresholdLabel: string;
+  planningExceedsThresholdLabel: string;
   nextSkuName: string;
   nextSkuCu: number | null;
   additionalMonthlyCostUSD: number;
@@ -92,8 +103,8 @@ export function buildReconciledReportModel(
 
   // Always recompute deterministically from inputs so breakdown & totals reconcile 100%
   const evalResult = calculateCapacity(scenario.inputs);
-  const safeSku = evalResult.targetSkuRecommendation.safeSkuName || "F2";
-  const safeSkuCu = evalResult.targetSkuRecommendation.safeSkuCu || 2;
+  const safeSku = options.targetSkuNameOverride || evalResult.targetSkuRecommendation.safeSkuName || "F2";
+  const safeSkuCu = options.targetSkuCuOverride || evalResult.targetSkuRecommendation.safeSkuCu || 2;
   const costSku = evalResult.targetSkuRecommendation.costOptimizedSkuName || "F2";
   const costSkuCu = evalResult.targetSkuRecommendation.costOptimizedSkuCu || 2;
 
@@ -107,8 +118,12 @@ export function buildReconciledReportModel(
   const safetyBufferCu = wb?.safetyBufferCu ?? Number((rawDemandCu * 0.5).toFixed(2));
   const adjustedDemandCu = wb?.adjustedDemandCu ?? Number((rawDemandCu + safetyBufferCu).toFixed(2));
 
-  const remainingCapacityCu = Math.max(0, Number((safeSkuCu - rawDemandCu).toFixed(2)));
-  const utilizationPercent = safeSkuCu > 0 ? Math.min(100, Math.round((rawDemandCu / safeSkuCu) * 100)) : 0;
+  const rawRemainingCapacityCu = Math.max(0, Number((safeSkuCu - rawDemandCu).toFixed(2)));
+  const adjustedRemainingCapacityCu = Math.max(0, Number((safeSkuCu - adjustedDemandCu).toFixed(2)));
+  const remainingCapacityCu = rawRemainingCapacityCu;
+  const rawUtilizationPercent = safeSkuCu > 0 ? Number(((rawDemandCu / safeSkuCu) * 100).toFixed(2)) : 0;
+  const adjustedUtilizationPercent = safeSkuCu > 0 ? Number(((adjustedDemandCu / safeSkuCu) * 100).toFixed(2)) : 0;
+  const utilizationPercent = Math.min(100, Math.round(rawUtilizationPercent));
 
   const riskPct = evalResult.throttlingAnalysis.optimizedTierRiskPercentage;
   const modelHeuristicScore = Math.max(0, Math.round(100 - riskPct * 0.5));
@@ -123,22 +138,32 @@ export function buildReconciledReportModel(
   const growthM6Cu = Number((rawDemandCu * 1.2).toFixed(2));
   const growthM12Cu = Number((rawDemandCu * 1.5).toFixed(2));
   const growthM24Cu = Number((rawDemandCu * 2.0).toFixed(2));
+  const planningM6Cu = Number((adjustedDemandCu * 1.2).toFixed(2));
+  const planningM12Cu = Number((adjustedDemandCu * 1.5).toFixed(2));
+  const planningM24Cu = Number((adjustedDemandCu * 2.0).toFixed(2));
 
   const now = new Date();
-  let exceedsThresholdLabel = "Beyond 24 months (under +100% illustrative growth)";
-  if (growthM6Cu > safeSkuCu) {
-    const d = new Date(now);
-    d.setMonth(d.getMonth() + 6);
-    exceedsThresholdLabel = `${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })} (~6 months)`;
-  } else if (growthM12Cu > safeSkuCu) {
-    const d = new Date(now);
-    d.setFullYear(d.getFullYear() + 1);
-    exceedsThresholdLabel = `${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })} (~12 months)`;
-  } else if (growthM24Cu > safeSkuCu) {
-    const d = new Date(now);
-    d.setFullYear(d.getFullYear() + 2);
-    exceedsThresholdLabel = `${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })} (~24 months)`;
-  }
+  const findHorizon = (m6: number, m12: number, m24: number) => {
+    if (m6 > safeSkuCu) {
+      const d = new Date(now);
+      d.setMonth(d.getMonth() + 6);
+      return `${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })} (~6 months)`;
+    }
+    if (m12 > safeSkuCu) {
+      const d = new Date(now);
+      d.setFullYear(d.getFullYear() + 1);
+      return `${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })} (~12 months)`;
+    }
+    if (m24 > safeSkuCu) {
+      const d = new Date(now);
+      d.setFullYear(d.getFullYear() + 2);
+      return `${d.toLocaleDateString("en-US", { month: "long", year: "numeric" })} (~24 months)`;
+    }
+    return "Beyond 24 months (under +100% illustrative growth)";
+  };
+  const rawExceedsThresholdLabel = findHorizon(growthM6Cu, growthM12Cu, growthM24Cu);
+  const planningExceedsThresholdLabel = findHorizon(planningM6Cu, planningM12Cu, planningM24Cu);
+  const exceedsThresholdLabel = rawExceedsThresholdLabel;
 
   const idx = ALL_FABRIC_SKUS.indexOf(safeSkuCu);
   const nextSkuCu = idx >= 0 && idx < ALL_FABRIC_SKUS.length - 1 ? ALL_FABRIC_SKUS[idx + 1] : null;
@@ -181,40 +206,52 @@ export function buildReconciledReportModel(
     costOptimizedSkuName: costSku,
     costOptimizedSkuCu: costSkuCu,
     remainingCapacityCu,
+    rawRemainingCapacityCu,
+    adjustedRemainingCapacityCu,
     utilizationPercent,
+    rawUtilizationPercent,
+    adjustedUtilizationPercent,
     modelHeuristicScore,
     estimatedHeadroomScore,
     finopsAlignmentScore,
     growthM6Cu,
     growthM12Cu,
     growthM24Cu,
+    planningM6Cu,
+    planningM12Cu,
+    planningM24Cu,
     exceedsThresholdLabel,
+    rawExceedsThresholdLabel,
+    planningExceedsThresholdLabel,
     nextSkuName,
     nextSkuCu,
     additionalMonthlyCostUSD,
   };
 }
 
-function renderCapacityAllocationDonutSvg(model: ReconciledReportModel): string {
+export function renderCapacityAllocationDonutSvg(model: ReconciledReportModel): string {
   const r = 42;
   const c = 2 * Math.PI * r;
   const usedFraction = Math.min(1, Math.max(0, model.rawDemandCu / Math.max(1, model.recommendedSkuCu)));
   const usedDash = (usedFraction * c).toFixed(1);
   const remDash = (c - usedFraction * c).toFixed(1);
-  return `<svg width="210" height="120" viewBox="0 0 210 120" role="img" aria-label="Capacity allocation donut chart">
+  return `<svg width="240" height="124" viewBox="0 0 240 124" role="img" aria-label="Capacity allocation donut chart">
     <circle cx="60" cy="60" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="16" />
     <circle cx="60" cy="60" r="${r}" fill="none" stroke="#0284c7" stroke-width="16" stroke-dasharray="${usedDash} ${remDash}" transform="rotate(-90 60 60)" />
-    <text x="60" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">${model.utilizationPercent}%</text>
-    <text x="60" y="71" text-anchor="middle" font-size="8" fill="#64748b">Utilized</text>
-    <rect x="118" y="36" width="10" height="10" rx="2" fill="#0284c7" />
-    <text x="133" y="44" font-size="9" fill="#0f172a" font-weight="600">Demand: ${model.rawDemandCu} CU</text>
-    <rect x="118" y="58" width="10" height="10" rx="2" fill="#e2e8f0" />
-    <text x="133" y="66" font-size="9" fill="#475569">Headroom: ${model.remainingCapacityCu} CU</text>
-    <text x="118" y="88" font-size="8" fill="#64748b">Allocated: ${model.recommendedSkuCu} CU (${model.recommendedSkuName})</text>
+    <text x="60" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${model.rawUtilizationPercent.toFixed(2)}%</text>
+    <text x="60" y="70" text-anchor="middle" font-size="7.5" fill="#64748b">Raw Utilized</text>
+    <rect x="118" y="24" width="10" height="10" rx="2" fill="#0284c7" />
+    <text x="133" y="32" font-size="8.5" fill="#0f172a" font-weight="600">Raw: ${model.rawDemandCu.toFixed(2)} CU (${model.rawUtilizationPercent.toFixed(2)}%)</text>
+    <rect x="118" y="44" width="10" height="10" rx="2" fill="#f59e0b" />
+    <text x="133" y="52" font-size="8.5" fill="#92400e" font-weight="600">Adjusted: ${model.adjustedDemandCu.toFixed(2)} CU (${model.adjustedUtilizationPercent.toFixed(2)}%)</text>
+    <rect x="118" y="64" width="10" height="10" rx="2" fill="#e2e8f0" />
+    <text x="133" y="72" font-size="8.5" fill="#475569">Raw Rem: ${model.rawRemainingCapacityCu.toFixed(2)} CU</text>
+    <text x="133" y="88" font-size="8.5" fill="#475569">Post-Buffer Rem: ${model.adjustedRemainingCapacityCu.toFixed(2)} CU</text>
+    <text x="118" y="106" font-size="8" fill="#64748b">Allocated: ${model.recommendedSkuCu} CU (${model.recommendedSkuName})</text>
   </svg>`;
 }
 
-function renderWorkloadBarSvg(model: ReconciledReportModel): string {
+export function renderWorkloadBarSvg(model: ReconciledReportModel): string {
   const maxVal = Math.max(model.dataFactoryCu, model.sparkCu, model.powerBiCu, 1);
   const rows = [
     { label: "Data Factory (24h)", val: model.dataFactoryCu, color: "#0284c7" },
@@ -233,7 +270,7 @@ function renderWorkloadBarSvg(model: ReconciledReportModel): string {
   return `<svg width="340" height="115" viewBox="0 0 340 115" role="img" aria-label="Workload contribution bar chart">${bars}</svg>`;
 }
 
-function renderPaygVsReservedSvg(annualPayg: string, annualRes: string, paygNum: number, resNum: number): string {
+export function renderPaygVsReservedSvg(annualPayg: string, annualRes: string, paygNum: number, resNum: number): string {
   const maxVal = Math.max(paygNum, resNum, 1);
   const paygW = Math.max(12, Math.round((paygNum / maxVal) * 180));
   const resW = Math.max(12, Math.round((resNum / maxVal) * 180));
@@ -247,29 +284,35 @@ function renderPaygVsReservedSvg(annualPayg: string, annualRes: string, paygNum:
   </svg>`;
 }
 
-function renderGrowthForecastSvg(model: ReconciledReportModel): string {
+export function renderGrowthForecastSvg(model: ReconciledReportModel): string {
   const pts = [
-    { label: "Today", val: model.rawDemandCu, x: 45 },
-    { label: "6 Mo (+20%)", val: model.growthM6Cu, x: 155 },
-    { label: "12 Mo (+50%)", val: model.growthM12Cu, x: 265 },
-    { label: "24 Mo (+100%)", val: model.growthM24Cu, x: 375 },
+    { label: "Today", raw: model.rawDemandCu, plan: model.adjustedDemandCu, x: 45 },
+    { label: "6 Mo (+20%)", raw: model.growthM6Cu, plan: model.planningM6Cu, x: 155 },
+    { label: "12 Mo (+50%)", raw: model.growthM12Cu, plan: model.planningM12Cu, x: 265 },
+    { label: "24 Mo (+100%)", raw: model.growthM24Cu, plan: model.planningM24Cu, x: 375 },
   ];
-  const maxY = Math.max(model.recommendedSkuCu * 1.15, model.growthM24Cu * 1.1, 4);
-  const toY = (v: number) => Math.round(105 - (v / maxY) * 85);
+  const maxY = Math.max(model.recommendedSkuCu * 1.15, model.planningM24Cu * 1.1, 4);
+  const toY = (v: number) => Math.round(108 - (v / maxY) * 82);
   const skuY = toY(model.recommendedSkuCu);
-  const poly = pts.map((p) => `${p.x},${toY(p.val)}`).join(" ");
+  const rawPoly = pts.map((p) => `${p.x},${toY(p.raw)}`).join(" ");
+  const planPoly = pts.map((p) => `${p.x},${toY(p.plan)}`).join(" ");
   const circles = pts
     .map(
-      (p) => `<circle cx="${p.x}" cy="${toY(p.val)}" r="4" fill="#0284c7" />
-      <text x="${p.x}" y="${toY(p.val) - 8}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f172a">${p.val} CU</text>
-      <text x="${p.x}" y="124" text-anchor="middle" font-size="8.5" fill="#475569">${p.label}</text>`
+      (p) => `<circle cx="${p.x}" cy="${toY(p.raw)}" r="3.5" fill="#0284c7" />
+      <circle cx="${p.x}" cy="${toY(p.plan)}" r="3.5" fill="#d97706" />
+      <text x="${p.x}" y="${toY(p.raw) + 12}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0284c7">${p.raw.toFixed(1)}</text>
+      <text x="${p.x}" y="${toY(p.plan) - 6}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b45309">${p.plan.toFixed(1)}</text>
+      <text x="${p.x}" y="128" text-anchor="middle" font-size="8" fill="#475569">${p.label}</text>`
     )
     .join("");
-  return `<svg width="430" height="134" viewBox="0 0 430 134" role="img" aria-label="Capacity growth forecast line chart with SKU threshold">
+  return `<svg width="430" height="144" viewBox="0 0 430 144" role="img" aria-label="Capacity growth forecast line chart with SKU threshold">
     <line x1="20" y1="${skuY}" x2="410" y2="${skuY}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
     <text x="410" y="${Math.max(12, skuY - 4)}" text-anchor="end" font-size="8" font-weight="700" fill="#dc2626">${model.recommendedSkuName} Threshold (${model.recommendedSkuCu} CU)</text>
-    <polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${poly}" />
+    <polyline fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2" points="${planPoly}" />
+    <polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${rawPoly}" />
     ${circles}
+    <text x="22" y="12" font-size="7.5" fill="#0284c7" font-weight="700">— Raw Demand</text>
+    <text x="105" y="12" font-size="7.5" fill="#b45309" font-weight="700">-- Adjusted (+50% Buffer)</text>
   </svg>`;
 }
 
@@ -379,14 +422,14 @@ export function generatePrintableHTMLReport(
           <div class="kpi-sub">${model.recommendedSkuCu} CUs (incl. 50% headroom)</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Raw Workload Demand</div>
-          <div class="kpi-value">${model.rawDemandCu} CUs</div>
-          <div class="kpi-sub">${model.utilizationPercent}% estimated utilization</div>
+          <div class="kpi-label">Raw / Adjusted Util.</div>
+          <div class="kpi-value">${model.rawUtilizationPercent.toFixed(2)}%</div>
+          <div class="kpi-sub">Adjusted (+50%): ${model.adjustedUtilizationPercent.toFixed(2)}%</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Remaining Headroom</div>
-          <div class="kpi-value" style="color:#166534;">${model.remainingCapacityCu} CUs</div>
-          <div class="kpi-sub">Target SKU: ${model.recommendedSkuName}</div>
+          <div class="kpi-label">Remaining Capacity</div>
+          <div class="kpi-value" style="color:#166534;">${model.rawRemainingCapacityCu.toFixed(2)} CU</div>
+          <div class="kpi-sub">Post-buffer: ${model.adjustedRemainingCapacityCu.toFixed(2)} CU</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Est. 1-Yr Reserved</div>
@@ -435,7 +478,7 @@ export function generatePrintableHTMLReport(
           <tr style="background:#eff6ff; font-weight:700;"><td colspan="3">Raw Workload Demand Subtotal (Background ${model.backgroundCu.toFixed(2)} CU + Interactive ${model.interactiveCu.toFixed(2)} CU)</td><td class="num">${model.rawDemandCu.toFixed(2)} CU</td></tr>
           <tr><td colspan="3">Safety Headroom Buffer (+50% Planning Margin)</td><td class="num">+${model.safetyBufferCu.toFixed(2)} CU</td></tr>
           <tr style="background:#f8fafc; font-weight:700;"><td colspan="3">Adjusted Demand Target (Raw + Safety Buffer)</td><td class="num">${model.adjustedDemandCu.toFixed(2)} CU</td></tr>
-          <tr style="background:#dcfce7; font-weight:700;"><td colspan="3">Recommended Capacity (${model.recommendedSkuName}) · ${model.utilizationPercent}% Utilized · ${model.remainingCapacityCu.toFixed(2)} CU Remaining</td><td class="num">${model.recommendedSkuCu.toFixed(2)} CU</td></tr>
+          <tr style="background:#dcfce7; font-weight:700;"><td colspan="3">Recommended Capacity (${model.recommendedSkuName}) · Raw ${model.rawUtilizationPercent.toFixed(2)}% (${model.rawRemainingCapacityCu.toFixed(2)} CU rem.) · Adjusted ${model.adjustedUtilizationPercent.toFixed(2)}% (${model.adjustedRemainingCapacityCu.toFixed(2)} CU rem.)</td><td class="num">${model.recommendedSkuCu.toFixed(2)} CU</td></tr>
         </tbody>
       </table>
 
@@ -498,10 +541,10 @@ export function generatePrintableHTMLReport(
       <table>
         <thead><tr><th>Horizon</th><th class="num">Forecast Demand</th><th class="num">Threshold (${model.recommendedSkuName})</th><th>Upgrade Milestone & Next Tier</th></tr></thead>
         <tbody>
-          <tr><td>Current Baseline (${escapeHtml(model.assessmentDate)})</td><td class="num">${model.rawDemandCu} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>${model.utilizationPercent}% utilized (${model.remainingCapacityCu} CU remaining)</td></tr>
-          <tr><td>6 Months (+20% illustrative)</td><td class="num">${model.growthM6Cu} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Threshold crossed: <strong>${escapeHtml(model.exceedsThresholdLabel)}</strong></td></tr>
-          <tr><td>12 Months (+50% illustrative)</td><td class="num">${model.growthM12Cu} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Next recommended SKU: <strong>${model.nextSkuName}</strong></td></tr>
-          <tr><td>24 Months (+100% illustrative)</td><td class="num">${model.growthM24Cu} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Est. incremental RI cost: +${currDef.format(model.additionalMonthlyCostUSD)}/mo</td></tr>
+          <tr><td>Current Baseline (${escapeHtml(model.assessmentDate)})</td><td class="num">${model.rawDemandCu.toFixed(2)} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Raw: ${model.rawUtilizationPercent.toFixed(2)}% · Adjusted: ${model.adjustedUtilizationPercent.toFixed(2)}%</td></tr>
+          <tr><td>6 Months (+20% illustrative)</td><td class="num">${model.growthM6Cu.toFixed(2)} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Raw exhaustion: <strong>${escapeHtml(model.rawExceedsThresholdLabel)}</strong></td></tr>
+          <tr><td>12 Months (+50% illustrative)</td><td class="num">${model.growthM12Cu.toFixed(2)} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Planning horizon (w/ buffer): <strong>${escapeHtml(model.planningExceedsThresholdLabel)}</strong></td></tr>
+          <tr><td>24 Months (+100% illustrative)</td><td class="num">${model.growthM24Cu.toFixed(2)} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Next SKU: <strong>${model.nextSkuName}</strong> (+${currDef.format(model.additionalMonthlyCostUSD)}/mo)</td></tr>
         </tbody>
       </table>
 

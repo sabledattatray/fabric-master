@@ -1159,6 +1159,36 @@ test('v5.0.2 enterprise report reconciles workloads, buffers, headroom, scores, 
     assert.ok(html.includes('Capacity growth forecast line chart with SKU threshold'));
     assert.ok(html.includes('Page 1 of 4') && html.includes('Page 4 of 4'));
   }
+
+  // Identical-input regression test matching original test2.pdf (34.35 CU raw on F64)
+  const test2Scenario = {
+    ...base,
+    id: 'test2-regression',
+    name: 'Test2 Reference Workload (34.35 CU on F64)',
+    inputs: {
+      ...base.inputs,
+      dataFactoryInput: { monthlyPipelines: 100, avgActivities: 10, dataVolumeGb: 4170 },
+      sparkComputeInput: { totalNodes: 4, vCoresPerNode: 8 as const, dailyRuntimeHours: 24 },
+      powerBiInput: { peakConcurrentUsers: 50, queryComplexityScale: 1 },
+    },
+  };
+  const test2Model = buildReconciledReportModel(test2Scenario, {
+    targetSkuCuOverride: 64,
+    targetSkuNameOverride: 'F64',
+  });
+  assert.equal(test2Model.rawDemandCu, 34.35);
+  assert.equal(test2Model.rawUtilizationPercent, 53.67);
+  assert.equal(test2Model.adjustedUtilizationPercent, 80.52);
+  assert.equal(test2Model.rawRemainingCapacityCu, 29.65);
+  assert.equal(test2Model.adjustedRemainingCapacityCu, 12.47);
+  const test2Html = generatePrintableHTMLReport(test2Scenario, {
+    targetSkuCuOverride: 64,
+    targetSkuNameOverride: 'F64',
+  });
+  assert.ok(test2Html.includes('53.67%'));
+  assert.ok(test2Html.includes('80.52%'));
+  assert.ok(test2Html.includes('29.65 CU'));
+  assert.ok(test2Html.includes('12.47 CU'));
 });
 
 

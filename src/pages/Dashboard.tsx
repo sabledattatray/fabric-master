@@ -32,6 +32,18 @@ import {
   Pie,
 } from "recharts";
 import { useEnglishText } from "../lib/english";
+import {
+  buildReconciledReportModel,
+  renderCapacityAllocationDonutSvg,
+  renderWorkloadBarSvg,
+  renderPaygVsReservedSvg,
+  renderGrowthForecastSvg,
+  REPORT_DISCLAIMER_TEXT,
+} from "../lib/reports";
+import {
+  REGIONAL_PRICING_CATALOG,
+  SUPPORTED_CURRENCIES,
+} from "../lib/pricing";
 export function Dashboard() {
   const tx = useEnglishText().t;
   const location = useLocation();
@@ -79,7 +91,61 @@ export function Dashboard() {
   const cu = targetSkuRecommendation.costOptimizedSkuCu;
   const baseCu = evaluation.calculatedCuBaseline;
   const utilPct = Math.min(100, Math.round((baseCu / cu) * 100));
+  const rawUtilPct = cu > 0 ? Number(((baseCu / cu) * 100).toFixed(2)) : 0;
   const remaining = Math.max(0, Number((cu - baseCu).toFixed(2)));
+  const fmtMoney = (n: number) =>
+    n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const regionId = inputData?.regionId || "eastus";
+  const currencyCode = inputData?.currencyCode || "USD";
+  const regionMeta = REGIONAL_PRICING_CATALOG[regionId] || REGIONAL_PRICING_CATALOG.eastus;
+  const currMeta = SUPPORTED_CURRENCIES[currencyCode] || SUPPORTED_CURRENCIES.USD;
+  const normalizedScenario = {
+    id: "dashboard-eval",
+    schemaVersion: "4.0" as const,
+    name: reportDetails.projectName || "Capacity Sizing & Cost Optimization",
+    description: "Self-service Microsoft Fabric capacity sizing and FinOps estimate.",
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    tags: [] as string[],
+    evidenceLevel: "heuristic" as const,
+    region: regionId,
+    currency: currencyCode,
+    inputs: {
+      regionId,
+      currencyCode,
+      dataFactoryInput: inputData?.dataFactoryInput || {
+        monthlyPipelines: inputData?.monthlyPipelines ?? 0,
+        avgActivities: 1,
+        dataVolumeGb: 0,
+      },
+      sparkComputeInput: inputData?.sparkComputeInput || {
+        totalNodes: inputData?.sparkNodes ?? 1,
+        vCoresPerNode: (inputData?.sparkVCoresPerNode ?? 8) as 2 | 4 | 8 | 16 | 32 | 64,
+        dailyRuntimeHours: 24,
+      },
+      powerBiInput: inputData?.powerBiInput || {
+        peakConcurrentUsers: inputData?.peakConcurrentUsers ?? 0,
+        queryComplexityScale: 1,
+      },
+    },
+  };
+  const reportModel = buildReconciledReportModel(normalizedScenario, {
+    projectName: reportDetails.projectName,
+    organization: reportDetails.companyName,
+    environment: reportDetails.environment || "Production",
+    preparedBy: reportDetails.consultantName || undefined,
+    targetSkuCuOverride: cu,
+    targetSkuNameOverride: targetSkuRecommendation.costOptimizedSkuName,
+  });
+  const donutSvg = renderCapacityAllocationDonutSvg(reportModel);
+  const workloadSvg = renderWorkloadBarSvg(reportModel);
+  const paygSvg = renderPaygVsReservedSvg(
+    `$${fmtMoney(financialSummary.payAsYouGoMonthlyEstimate * 12)}`,
+    `$${fmtMoney(financialSummary.reservedInstanceMonthlyEstimate * 12)}`,
+    financialSummary.payAsYouGoMonthlyEstimate * 12,
+    financialSummary.reservedInstanceMonthlyEstimate * 12,
+  );
+  const growthSvg = renderGrowthForecastSvg(reportModel);
   const confidenceScore = Math.max(
     0,
     Math.round(100 - throttlingAnalysis.optimizedTierRiskPercentage * 0.5),
@@ -350,7 +416,7 @@ export function Dashboard() {
               </h1>
               <p className="text-xs text-slate-600 max-w-2xl leading-relaxed font-normal">
                 {tx(
-                  "An authoritative engineering assessment of Capacity Units (CUs), peak user concurrency, 24-hour background smoothing, and 1-Year Reserved Instance financial forecasts.",
+                  "A transparent engineering estimate of Capacity Units (CUs), peak user concurrency, 24-hour background smoothing, and 1-Year Reserved Instance financial projections.",
                 )}
               </p>
             </div>
@@ -393,10 +459,13 @@ export function Dashboard() {
               </div>
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  {tx("Assessment Date")}
+                  {tx("Report Metadata")}
                 </div>
-                <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  {today}
+                <div className="text-xs font-bold text-slate-900 mt-0.5 font-mono">
+                  {reportModel.reportId}
+                </div>
+                <div className="text-[10px] text-slate-600 font-mono">
+                  v{reportModel.appVersion} · Engine v{reportModel.engineVersion} · {today}
                 </div>
               </div>
             </div>
@@ -431,13 +500,12 @@ export function Dashboard() {
                     {tx("Monthly Reserved Commitment")}
                   </div>
                   <div className="text-2xl font-bold text-emerald-400 font-mono">
-                    $
-                    {financialSummary.reservedInstanceMonthlyEstimate.toLocaleString()}
+                    ${fmtMoney(financialSummary.reservedInstanceMonthlyEstimate)}
                   </div>
                   <div className="text-[11px] text-emerald-300 font-semibold">
                     {tx("Save $")}
-                    {riAnnualSavings.toLocaleString()}
-                    {" " + tx("annually (~41% Off)")}
+                    {fmtMoney(riAnnualSavings)}
+                    {" " + tx("annually (~40.56% Off)")}
                   </div>
                 </div>
               </div>
@@ -466,49 +534,49 @@ export function Dashboard() {
               </ul>
             </div>
 
-            {/* Health & FinOps Gauges */}
+            {/* Raw vs Adjusted Utilization & Headroom + Scores */}
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
                 <div className="text-[10px] font-bold uppercase text-slate-500">
-                  {tx("Estimated Headroom Score")}
+                  {tx("Raw vs. Adjusted Planning Utilization")}
                 </div>
-                <div className="text-2xl font-extrabold text-[#166534]">
-                  {healthScore} / 100
+                <div className="text-lg font-extrabold text-[#0369A1] font-mono">
+                  {rawUtilPct.toFixed(2)}% raw · {reportModel.adjustedUtilizationPercent.toFixed(2)}% adjusted
                 </div>
                 <p className="text-[11px] text-slate-600">
-                  {tx("Headroom buffer preventing burst throttling.")}
+                  Raw remaining: <strong>{reportModel.rawRemainingCapacityCu.toFixed(2)} CU</strong> · Post-buffer (+50%): <strong>{reportModel.adjustedRemainingCapacityCu.toFixed(2)} CU</strong>
                 </p>
               </div>
 
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
                 <div className="text-[10px] font-bold uppercase text-slate-500">
-                  {tx("FinOps Cost Efficiency")}
+                  {tx("Estimated Headroom & FinOps Scores")}
                 </div>
-                <div className="text-2xl font-extrabold text-[#0369A1]">
-                  {efficiencyScore}%
+                <div className="text-lg font-extrabold text-[#166534] font-mono">
+                  {healthScore}/100 headroom · {efficiencyScore}% FinOps
                 </div>
                 <p className="text-[11px] text-slate-600">
-                  {tx("Optimal compute allocation with minimal idle waste.")}
+                  {tx("Planning margin indicator; does not guarantee zero throttling under unmodeled bursts.")}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-            <span>{tx("Fabric Master Sizing Report")}</span>
-            <span>{tx("Page 1 of 2")}</span>
+            <span>{tx("Fabric Master")} v{reportModel.appVersion} · {reportModel.reportId}</span>
+            <span>{tx("Page 1 of 4")}</span>
           </div>
         </div>
 
-        {/* Page 2: Workload Breakdown, Financial Comparison & Sign-off */}
+        {/* Page 2: Reconciled Workload Breakdown & Analytical Charts */}
         <div className="print-page-2 flex flex-col justify-between p-6 bg-white">
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
               <h2 className="text-xl font-bold text-slate-900">
-                {tx("Workload Breakdown & Financial Roadmap")}
+                {tx("Reconciled Workload Assessment & Visual Analytics")}
               </h2>
               <span className="text-xs text-slate-500 font-mono font-semibold">
-                {tx("Page 2 of 2")}
+                {tx("Page 2 of 4")}
               </span>
             </div>
 
@@ -601,11 +669,10 @@ export function Dashboard() {
                     </tr>
                     <tr className="bg-emerald-50 font-bold text-emerald-950">
                       <td className="p-3" colSpan={3}>
-                        {tx("Recommended Capacity Allocation (")}
-                        {targetSkuRecommendation.costOptimizedSkuName} · {utilPct}% {tx("Utilized")} · {remaining.toFixed(2)} CU {tx("Remaining)")}
+                        {tx("Recommended Capacity (")}{targetSkuRecommendation.costOptimizedSkuName} · Raw {rawUtilPct.toFixed(2)}% / {reportModel.rawRemainingCapacityCu.toFixed(2)} CU rem. · Adjusted {reportModel.adjustedUtilizationPercent.toFixed(2)}% / {reportModel.adjustedRemainingCapacityCu.toFixed(2)} CU rem.)
                       </td>
                       <td className="p-3 text-right font-mono text-[#166534]">
-                        {cu} CU
+                        {cu.toFixed(2)} CU
                       </td>
                     </tr>
                   </tbody>
@@ -613,10 +680,45 @@ export function Dashboard() {
               </div>
             </div>
 
+            {/* Analytical Charts Row */}
+            <div className="grid grid-cols-2 gap-4">
+              <div className="border border-slate-200 rounded-xl p-3 bg-white">
+                <div className="text-[10px] font-bold uppercase text-slate-600 mb-1">
+                  {tx("Capacity Allocation (Raw vs. Adjusted)")}
+                </div>
+                <div dangerouslySetInnerHTML={{ __html: donutSvg }} />
+              </div>
+              <div className="border border-slate-200 rounded-xl p-3 bg-white">
+                <div className="text-[10px] font-bold uppercase text-slate-600 mb-1">
+                  {tx("Workload Contribution")}
+                </div>
+                <div dangerouslySetInnerHTML={{ __html: workloadSvg }} />
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+            <span>{tx("Fabric Master")} v{reportModel.appVersion} · {reportModel.reportId}</span>
+            <span>{tx("Page 2 of 4")}</span>
+          </div>
+        </div>
+
+        {/* Page 3: Financial Transparency & Growth Forecast */}
+        <div className="print-page-2 flex flex-col justify-between p-6 bg-white">
+          <div className="space-y-4">
+            <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-slate-900">
+                {tx("Financial Transparency & Growth Forecast")}
+              </h2>
+              <span className="text-xs text-slate-500 font-mono font-semibold">
+                {tx("Page 3 of 4")}
+              </span>
+            </div>
+
             {/* Commitment Pricing Matrix */}
             <div className="space-y-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
-                {tx("Commitment Pricing Comparison")}
+                {tx("Commitment Pricing Comparison")} ({regionMeta.name} · {currMeta.code} · 730 hrs/mo)
               </h3>
               <div className="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
                 <table className="w-full text-left text-xs">
@@ -634,14 +736,10 @@ export function Dashboard() {
                         {tx("Pay-As-You-Go (Standard)")}
                       </td>
                       <td className="p-3 font-mono">
-                        $
-                        {financialSummary.payAsYouGoMonthlyEstimate.toLocaleString()}
+                        ${fmtMoney(financialSummary.payAsYouGoMonthlyEstimate)}
                       </td>
                       <td className="p-3 font-mono">
-                        $
-                        {(
-                          financialSummary.payAsYouGoMonthlyEstimate * 12
-                        ).toLocaleString()}
+                        ${fmtMoney(financialSummary.payAsYouGoMonthlyEstimate * 12)}
                       </td>
                       <td className="p-3 text-right text-slate-500 font-medium">
                         {tx("Baseline Rate")}
@@ -649,85 +747,107 @@ export function Dashboard() {
                     </tr>
                     <tr className="bg-emerald-50 font-bold text-emerald-950">
                       <td className="p-3 font-bold text-emerald-900">
-                        {tx("1-Year Reserved Instance")}
+                        {tx("1-Year Reserved Instance (40.56% Discount)")}
                       </td>
                       <td className="p-3 font-mono text-[#166534]">
-                        $
-                        {financialSummary.reservedInstanceMonthlyEstimate.toLocaleString()}
+                        ${fmtMoney(financialSummary.reservedInstanceMonthlyEstimate)}
                       </td>
                       <td className="p-3 font-mono text-[#166534]">
-                        $
-                        {(
-                          financialSummary.reservedInstanceMonthlyEstimate * 12
-                        ).toLocaleString()}
+                        ${fmtMoney(financialSummary.reservedInstanceMonthlyEstimate * 12)}
                       </td>
                       <td className="p-3 text-right font-mono text-[#166534]">
-                        ${riAnnualSavings.toLocaleString()}
-                        {" " + tx("(~41% Off)")}
+                        ${fmtMoney(riAnnualSavings)} {tx("(~40.56% Off)")}
                       </td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-            </div>
-
-            {/* Growth Horizon */}
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-              <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
-                {tx("2-Year Capacity Growth Horizon")}
-              </h3>
-              <div className="grid grid-cols-4 gap-3 text-center">
-                <div className="p-2.5 rounded-lg bg-white border border-slate-200 shadow-sm">
-                  <div className="text-[10px] text-slate-500 font-semibold">
-                    {tx("Today")}
-                  </div>
-                  <div className="text-base font-bold text-slate-900 font-mono mt-0.5">
-                    {baseCu.toFixed(1)} CU
-                  </div>
-                </div>
-                <div className="p-2.5 rounded-lg bg-white border border-slate-200 shadow-sm">
-                  <div className="text-[10px] text-slate-500 font-semibold">
-                    {tx("6 Months")}
-                  </div>
-                  <div className="text-base font-bold text-slate-900 font-mono mt-0.5">
-                    {m6.toFixed(1)} CU
-                  </div>
-                </div>
-                <div className="p-2.5 rounded-lg bg-white border border-slate-200 shadow-sm">
-                  <div className="text-[10px] text-slate-500 font-semibold">
-                    {tx("1 Year")}
-                  </div>
-                  <div className="text-base font-bold text-slate-900 font-mono mt-0.5">
-                    {y1.toFixed(1)} CU
-                  </div>
-                </div>
-                <div className="p-2.5 rounded-lg bg-white border border-slate-200 shadow-sm">
-                  <div className="text-[10px] text-slate-500 font-semibold">
-                    {tx("2 Years")}
-                  </div>
-                  <div className="text-base font-bold text-slate-900 font-mono mt-0.5">
-                    {y2.toFixed(1)} CU
-                  </div>
-                </div>
+              <div className="border border-slate-200 rounded-xl p-3 bg-white">
+                <div dangerouslySetInnerHTML={{ __html: paygSvg }} />
               </div>
-              <p className="text-[11px] text-slate-700 leading-snug">
-                <strong>{tx("Upgrade Horizon:")}</strong>{" "}
-                {evaluation?.upgradeTimeline ||
-                  `Projected capacity upgrade to ${nextSkuName || "larger tier"} around ${upgradeDate}.`}
+              <p className="text-[10px] text-slate-600 leading-snug">
+                <strong>{tx("Pricing Provenance & Exclusions:")}</strong> {regionMeta.name} ({regionId}), {currMeta.code}, Azure Retail Prices Snapshot (verified {regionMeta.verifiedDate}), 730 hrs/mo continuous baseline, 1-Year RI commitment. Excludes taxes, OneLake storage (~$0.023/GB/mo), BCDR replication, network egress, and Power BI Pro/PPU licenses. Preliminary estimate only — not a binding Microsoft quote.
               </p>
             </div>
 
-            {/* Sign-off Box */}
+            {/* Growth Horizon */}
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                {tx("Illustrative Capacity Growth Forecast (Raw vs. Adjusted Planning Demand)")}
+              </h3>
+              <div className="bg-white border border-slate-200 rounded-lg p-2">
+                <div dangerouslySetInnerHTML={{ __html: growthSvg }} />
+              </div>
+              <p className="text-[11px] text-slate-700 leading-snug">
+                <strong>{tx("Raw Exhaustion:")}</strong> {reportModel.rawExceedsThresholdLabel} ·{" "}
+                <strong>{tx("Planning Horizon (+50% Safety Margin):")}</strong> {reportModel.planningExceedsThresholdLabel} ·{" "}
+                <strong>{tx("Next Tier:")}</strong> {nextSkuName}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+            <span>{tx("Fabric Master")} v{reportModel.appVersion} · {reportModel.reportId}</span>
+            <span>{tx("Page 3 of 4")}</span>
+          </div>
+        </div>
+
+        {/* Page 4: Score Methodology, Optional Advisory Sign-off & Disclaimer */}
+        <div className="print-page-2 flex flex-col justify-between p-6 bg-white">
+          <div className="space-y-5">
+            <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
+              <h2 className="text-xl font-bold text-slate-900">
+                {tx("Score Methodology, Limitations & Governance")}
+              </h2>
+              <span className="text-xs text-slate-500 font-mono font-semibold">
+                {tx("Page 4 of 4")}
+              </span>
+            </div>
+
+            <div className="border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-100 text-slate-800 font-bold border-b border-slate-300">
+                  <tr>
+                    <th className="p-2.5">{tx("Metric")}</th>
+                    <th className="p-2.5">{tx("Value")}</th>
+                    <th className="p-2.5">{tx("Formula")}</th>
+                    <th className="p-2.5">{tx("Limitations")}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700 text-[11px]">
+                  <tr>
+                    <td className="p-2.5 font-bold text-slate-900">Model Heuristic Score</td>
+                    <td className="p-2.5 font-mono">{confidenceScore}%</td>
+                    <td className="p-2.5 font-mono">100 - (risk% * 0.5)</td>
+                    <td className="p-2.5">Heuristic margin indicator; not a throttling guarantee.</td>
+                  </tr>
+                  <tr>
+                    <td className="p-2.5 font-bold text-slate-900">Estimated Headroom Score</td>
+                    <td className="p-2.5 font-mono">{healthScore}/100</td>
+                    <td className="p-2.5 font-mono">100 - optimizedTierRisk%</td>
+                    <td className="p-2.5">Static estimate; validate with Fabric Capacity Metrics App.</td>
+                  </tr>
+                  <tr>
+                    <td className="p-2.5 font-bold text-slate-900">FinOps Cost Efficiency</td>
+                    <td className="p-2.5 font-mono">{efficiencyScore}%</td>
+                    <td className="p-2.5 font-mono">util &gt; 80 ? 100-(u-80) : u+(80-u)*0.5</td>
+                    <td className="p-2.5">Targets 80% steady utilization over 730h/mo baseline.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Optional Configurable Sign-off */}
             <div className="border border-slate-200 rounded-xl p-4 flex items-center justify-between bg-slate-50">
               <div>
                 <div className="text-[10px] font-bold uppercase text-slate-400">
-                  {tx("Architectural Advisory Sign-off")}
+                  {tx("Optional Architectural Advisory Sign-off")}
                 </div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
-                  Datta Sable
+                  {reportDetails.consultantName || tx("Self-Service Assessment (No external review implied)")}
                 </div>
                 <div className="text-[11px] text-slate-600">
-                  {tx("Microsoft Fabric Engineer & Data Platform Architect")}
+                  {tx("Generated")}: {reportModel.generatedAt} · v{reportModel.appVersion} ({reportModel.reportId})
                 </div>
               </div>
               <div className="text-right">
@@ -739,11 +859,16 @@ export function Dashboard() {
                 </div>
               </div>
             </div>
+
+            <div className="bg-slate-50 border-l-4 border-[#0284C7] p-3.5 text-[11px] text-slate-700 leading-relaxed">
+              <strong>{tx("Independent Project Disclaimer & Assessment Limitations:")}</strong>{" "}
+              {REPORT_DISCLAIMER_TEXT}
+            </div>
           </div>
 
           <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
-            <span>{tx("Fabric Master Sizing Report")}</span>
-            <span>{tx("Page 2 of 2")}</span>
+            <span>{tx("Fabric Master")} v{reportModel.appVersion} · https://fabric.dattasable.com</span>
+            <span>{tx("Page 4 of 4")}</span>
           </div>
         </div>
       </div>
