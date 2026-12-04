@@ -36,6 +36,8 @@ const SOURCE_ARTICLES: Article[] = [
     title: "Optimizing Spark Workloads in Fabric",
     description: "Best practices for configuring Spark compute to minimize CU consumption and avoid throttling.",
     category: "Data Engineering",
+    featuredImage: "/images/docs/optimizing-spark-workloads.webp",
+    imageAlt: "Measuring Spark Workloads Before Scaling diagram",
     content: "## Spark on Microsoft Fabric\n\nApache Spark is the engine behind Data Engineering and Data Science in Fabric. While powerful, it can consume CUs rapidly if not configured correctly.\n\n### Node Sizes and Pools\n\nFabric offers various node sizes (Small, Medium, Large). Choosing the right node size depends on your data volume and transformation complexity.\n\n- **Small Nodes (4 vCores):** Good for lightweight ETL.\n- **Large Nodes (16+ vCores):** Necessary for heavy machine learning or massive data shuffling.\n\n### Auto-Scaling and Dynamic Allocation\n\nEnable auto-scaling to allow your Spark clusters to grow during peak loads and shrink when idle. Fabric handles this seamlessly, but you must define the minimum and maximum node boundaries to control costs. Fabric Master calculates the aggregate CU impact of your Spark configurations."
   },
   {

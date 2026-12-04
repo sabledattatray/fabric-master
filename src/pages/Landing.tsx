@@ -453,8 +453,8 @@ export function Landing() {
                   alt: "Microsoft Fabric Capacity Units Explained diagram",
                 },
                 {
-                  src: "/images/blog/fabric-spark-environments-libraries.webp",
-                  alt: "Microsoft Fabric Spark environments, cluster nodes, and library management",
+                  src: "/images/docs/optimizing-spark-workloads.webp",
+                  alt: "Measuring Spark Workloads Before Scaling diagram",
                 },
               ];
               const img = guideImages[i] || guideImages[0];
