@@ -31,7 +31,7 @@ export function SEO({
   keywords,
   type = "website",
   url = "https://fabric.dattasable.com",
-  image = "https://fabric.dattasable.com/og-image.webp",
+  image = "https://fabric.dattasable.com/og-banner-v5.jpg",
   imageAlt,
   publishedAt,
   modifiedAt,
@@ -220,6 +220,18 @@ export function SEO({
 
   const finalKeywords = keywords || "Microsoft Fabric, Fabric Master";
 
+  const resolvedImageWidth =
+    imageWidth ?? (image === "https://fabric.dattasable.com/og-banner-v5.jpg" ? 1024 : undefined);
+  const resolvedImageHeight =
+    imageHeight ?? (image === "https://fabric.dattasable.com/og-banner-v5.jpg" ? 576 : undefined);
+  const resolvedImageType = finalImage?.endsWith(".jpg") || finalImage?.endsWith(".jpeg")
+    ? "image/jpeg"
+    : finalImage?.endsWith(".png")
+      ? "image/png"
+      : finalImage?.endsWith(".webp")
+        ? "image/webp"
+        : undefined;
+
   return (
     <Helmet>
       {/* Primary Meta Tags */}
@@ -238,8 +250,9 @@ export function SEO({
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={finalDescription} />
       {finalImage && <meta property="og:image" content={finalImage} />}
-      {finalImage && imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
-      {finalImage && imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+      {finalImage && resolvedImageType && <meta property="og:image:type" content={resolvedImageType} />}
+      {finalImage && resolvedImageWidth && <meta property="og:image:width" content={String(resolvedImageWidth)} />}
+      {finalImage && resolvedImageHeight && <meta property="og:image:height" content={String(resolvedImageHeight)} />}
       {finalImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
       {article && publishedAt && (
         <meta property="article:published_time" content={publishedAt} />
