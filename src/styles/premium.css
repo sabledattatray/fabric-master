@@ -3527,7 +3527,8 @@ html.light .fabric-blog-card {
 }
 
 .fabric-blog-toc-nav a:hover,
-.fabric-blog-toc-nav a:focus-visible {
+.fabric-blog-toc-nav a:focus-visible,
+.fabric-blog-toc-nav a[aria-current="location"] {
   color: var(--color-text-primary);
   background: color-mix(in srgb, var(--color-accent-soft) 65%, transparent);
   border-color: color-mix(in srgb, var(--color-accent-primary) 17%, transparent);
@@ -3549,7 +3550,8 @@ html.light .fabric-blog-card {
 }
 
 .fabric-blog-toc-nav a:hover .fabric-blog-toc-index,
-.fabric-blog-toc-nav a:focus-visible .fabric-blog-toc-index {
+.fabric-blog-toc-nav a:focus-visible .fabric-blog-toc-index,
+.fabric-blog-toc-nav a[aria-current="location"] .fabric-blog-toc-index {
   color: var(--color-accent-primary);
   border-color: color-mix(in srgb, var(--color-accent-primary) 35%, var(--color-border));
 }

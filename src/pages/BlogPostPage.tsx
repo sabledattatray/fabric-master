@@ -1,6 +1,7 @@
-import React, { useRef } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { ArrowLeft, ArrowUpRight, ChevronDown, Clock3 } from "lucide-react";
 import { BLOG_POSTS, getBlogPostReadMinutes, getBlogPostWordCount } from "../data/blog-posts";
 import { SEO } from "../components/SEO";
@@ -29,6 +30,9 @@ function plainText(children: React.ReactNode): string {
     return String(children);
   }
   if (Array.isArray(children)) return children.map(plainText).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(children)) {
+    return plainText(children.props.children);
+  }
   return "";
 }
 
@@ -36,15 +40,62 @@ export function BlogPostPage() {
   const { slug } = useParams();
   const post = BLOG_POSTS.find((item) => item.slug === slug);
 
+  const tocItems = useMemo(
+    () =>
+      post
+        ? [...post.content.matchAll(/^##\s+(.+)$/gm)].map((match) => ({
+            title: match[1].trim(),
+            id: headingSlug(match[1].trim()),
+          }))
+        : [],
+    [post],
+  );
+  const mobileTocRef = useRef<HTMLDetailsElement>(null);
+  const [activeHeadingId, setActiveHeadingId] = useState<string>(tocItems[0]?.id ?? "");
+
+  useEffect(() => {
+    setActiveHeadingId(tocItems[0]?.id ?? "");
+    if (!tocItems.length || typeof IntersectionObserver === "undefined") return;
+
+    const elements = tocItems
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) {
+          setActiveHeadingId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-12% 0px -70% 0px", threshold: [0, 1] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [tocItems]);
+
   if (!post) return <Navigate to="/blog" replace />;
 
-  const tocItems = [...post.content.matchAll(/^##\s+(.+)$/gm)].map((match) => ({
-    title: match[1].trim(),
-    id: headingSlug(match[1].trim()),
-  }));
-  const mobileTocRef = useRef<HTMLDetailsElement>(null);
-  const headingIndex = useRef(0);
-  headingIndex.current = 0;
+  const handleTocClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    id: string,
+    isMobileToc: boolean,
+  ) => {
+    event.preventDefault();
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+      setActiveHeadingId(id);
+    }
+    if (isMobileToc && mobileTocRef.current) {
+      mobileTocRef.current.open = false;
+    }
+  };
 
   const renderTableOfContents = (isMobileToc: boolean) => (
     <aside className="fabric-blog-post-aside" aria-label="Article contents">
@@ -53,7 +104,10 @@ export function BlogPostPage() {
         open={!isMobileToc}
         ref={isMobileToc ? mobileTocRef : undefined}
       >
-        <summary className="fabric-blog-toc-heading">
+        <summary
+          className="fabric-blog-toc-heading"
+          onClick={!isMobileToc ? (e) => e.preventDefault() : undefined}
+        >
           <span>ON THIS PAGE</span>
           <span className="fabric-blog-toc-summary-end">
             <span className="fabric-blog-toc-count">
@@ -68,9 +122,8 @@ export function BlogPostPage() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={isMobileToc ? () => {
-                    if (mobileTocRef.current) mobileTocRef.current.open = false;
-                  } : undefined}
+                  aria-current={activeHeadingId === item.id ? "location" : undefined}
+                  onClick={(e) => handleTocClick(e, item.id, isMobileToc)}
                 >
                   <span className="fabric-blog-toc-index">
                     {String(index + 1).padStart(2, "0")}
@@ -138,9 +191,17 @@ export function BlogPostPage() {
         url={postUrl}
         image={post.featuredImage || null}
         imageAlt={post.imageAlt}
+        imageWidth={1672}
+        imageHeight={941}
         article
+        articleSection={post.category}
         publishedAt={post.publishedAt}
         modifiedAt={post.updatedAt}
+        breadcrumbs={[
+          { name: "Home", item: "https://fabric.dattasable.com" },
+          { name: "Engineering Blog", item: "https://fabric.dattasable.com/blog" },
+          { name: post.title, item: postUrl },
+        ]}
         schema={blogPostingSchema}
       />
       <main className="fabric-blog-post-container">
@@ -174,8 +235,8 @@ export function BlogPostPage() {
               <img
                 src={post.featuredImage}
                 alt={post.imageAlt}
-                width="1536"
-                height="1024"
+                width="1672"
+                height="941"
                 fetchPriority="high"
               />
               <figcaption>
@@ -187,9 +248,10 @@ export function BlogPostPage() {
           <div className="fabric-blog-post-layout">
             <div className="fabric-blog-content">
               <Markdown
+                remarkPlugins={[remarkGfm]}
                 components={{
                   h2: ({ node: _node, children, ...props }) => {
-                    const headingId = tocItems[headingIndex.current++]?.id ?? headingSlug(plainText(children));
+                    const headingId = headingSlug(plainText(children));
                     return <h2 id={headingId} {...props}>{children}</h2>;
                   },
                   h3: ({ node, ...props }) => <h3 {...props} />,

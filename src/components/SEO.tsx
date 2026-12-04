@@ -19,6 +19,10 @@ interface SEOProps {
   noindex?: boolean;
   schema?: Record<string, any> | Record<string, any>[];
   article?: boolean;
+  articleSection?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  breadcrumbs?: Array<{ name: string; item: string }>;
 }
 
 export function SEO({
@@ -35,6 +39,10 @@ export function SEO({
   noindex = false,
   schema,
   article = false,
+  articleSection,
+  imageWidth,
+  imageHeight,
+  breadcrumbs,
 }: SEOProps) {
   const { t } = useEnglishText();
   const location = useLocation();
@@ -149,20 +157,27 @@ export function SEO({
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: t("Home"),
-        item: "https://fabric.dattasable.com",
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: translatedTitle || t("Platform"),
-        item: currentUrl,
-      },
-    ],
+    itemListElement: breadcrumbs?.length
+      ? breadcrumbs.map((crumb, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: crumb.name,
+          item: crumb.item,
+        }))
+      : [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: t("Home"),
+            item: "https://fabric.dattasable.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: translatedTitle || t("Platform"),
+            item: currentUrl,
+          },
+        ],
   };
 
   const schemasToRender: any[] = [
@@ -209,6 +224,8 @@ export function SEO({
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={finalDescription} />
       {finalImage && <meta property="og:image" content={finalImage} />}
+      {finalImage && imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+      {finalImage && imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
       {finalImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
       {article && publishedAt && (
         <meta property="article:published_time" content={publishedAt} />
@@ -216,15 +233,18 @@ export function SEO({
       {article && modifiedAt && (
         <meta property="article:modified_time" content={modifiedAt} />
       )}
+      {article && articleSection && (
+        <meta property="article:section" content={articleSection} />
+      )}
       {article && <meta property="article:author" content="Datta Sable" />}
       <meta property="og:site_name" content="Fabric Master" />
 
       {/* Twitter */}
-      <meta property="twitter:card" content="summary_large_image" />
-      <meta property="twitter:url" content={currentUrl} />
-      <meta property="twitter:title" content={siteTitle} />
-      <meta property="twitter:description" content={finalDescription} />
-      {finalImage && <meta property="twitter:image" content={finalImage} />}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={currentUrl} />
+      <meta name="twitter:title" content={siteTitle} />
+      <meta name="twitter:description" content={finalDescription} />
+      {finalImage && <meta name="twitter:image" content={finalImage} />}
       {finalImage && imageAlt && (
         <meta name="twitter:image:alt" content={imageAlt} />
       )}

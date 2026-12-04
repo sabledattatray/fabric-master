@@ -49,8 +49,11 @@ for (const url of urls) {
       assert.ok(ogImageMatch, "blog post should have a topic-specific /images/blog/*.webp og:image");
       assert.ok(fs.existsSync(path.join("dist", ogImageMatch[1].replace(/^\/+/, ""))), `missing blog og:image file: ${ogImageMatch[1]}`);
       assert.match(html, /property="article:published_time" content="2026-\d{2}-\d{2}"/);
+      assert.match(html, /property="article:section" content="/);
+      assert.match(html, /name="twitter:card" content="summary_large_image"/);
       assert.match(html, /"@type":"BlogPosting"/);
       assert.match(html, /"wordCount":\d{3,}/, "article schema should expose its measured word count");
+      assert.ok(!html.includes("| --- |"), "blog post should not have unparsed Markdown table pipes");
     }
   });
 }
