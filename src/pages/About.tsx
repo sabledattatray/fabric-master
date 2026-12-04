@@ -201,6 +201,26 @@ export function About() {
               </p>
             </div>
           </section>
+
+          <section id="contact">
+            <h2 className="text-2xl font-bold text-white mb-4 border-b border-[#30363d] pb-2">
+              {tx("Contact & Inquiries")}
+            </h2>
+            <div className="bg-[#161b22] border border-[#30363d] rounded-xl p-6 text-sm text-[#8b949e] space-y-2">
+              <p>
+                Email:{" "}
+                <a href="mailto:info@dattasable.com" className="text-[#58a6ff] hover:underline">
+                  info@dattasable.com
+                </a>
+              </p>
+              <p>
+                Consulting &amp; Advisory:{" "}
+                <a href="https://dattasable.com" target="_blank" rel="noopener noreferrer" className="text-[#58a6ff] hover:underline">
+                  https://dattasable.com
+                </a>
+              </p>
+            </div>
+          </section>
         </div>
       </main>
 
