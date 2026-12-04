@@ -442,28 +442,35 @@ export function Landing() {
             </Link>
           </div>
           <div className="guide-grid">
-            {ARTICLES.slice(0, 3).map((guide, i) => (
+            {ARTICLES.slice(0, 3).map((guide, i) => {
+              const guideImages = [
+                {
+                  src: "/images/blog/microsoft-fabric-capacity-planning.webp",
+                  alt: "Microsoft Fabric capacity planning and workload-first F-SKU sizing diagram",
+                },
+                {
+                  src: "/images/blog/fabric-throttling-smoothing-metrics.webp",
+                  alt: "Microsoft Fabric Capacity Units, smoothing windows, and licensing separation",
+                },
+                {
+                  src: "/images/blog/fabric-spark-environments-libraries.webp",
+                  alt: "Microsoft Fabric Spark environments, cluster nodes, and library management",
+                },
+              ];
+              const img = guideImages[i] || guideImages[0];
+              return (
               <Link
                 to={`/docs/${guide.id}`}
                 className="guide-card"
                 key={guide.id}
               >
-                <div className={`guide-art guide-art-${i}`} aria-hidden="true">
-                  <span className="guide-orbit orbit-one" />
-                  <span className="guide-orbit orbit-two" />
-                  <span className="guide-art-icon">
-                    {i === 0 ? (
-                      <Layers size={35} strokeWidth={1} />
-                    ) : i === 1 ? (
-                      <Activity size={35} strokeWidth={1} />
-                    ) : (
-                      <Zap size={35} strokeWidth={1} />
-                    )}
-                  </span>
-                  <span className="guide-art-label">
-                    {tx("FABRIC FIELDNOTES") + " "}
-                    <span>0{i + 1}</span>
-                  </span>
+                <div className="w-full overflow-hidden border-b border-[var(--color-border)] bg-[#090D14]">
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    className="w-full aspect-video object-cover block"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="guide-card-body">
                   <span className="guide-category">
@@ -478,7 +485,8 @@ export function Landing() {
                   </span>
                 </div>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </section>
         <section className="principles-section">
