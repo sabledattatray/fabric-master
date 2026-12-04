@@ -312,21 +312,17 @@ export function Dashboard() {
               display: block !important;
             }
 
-            /* EXACT A4 PAGE HEIGHT BOUNDARIES (STRICTLY PREVENTS 3RD BLANK PAGE) */
-            .print-page-1 {
-              height: 268mm !important;
-              max-height: 268mm !important;
+            /* EXACT A4 PAGE HEIGHT BOUNDARIES (4 STRUCTURED PAGES) */
+            .print-page-1, .print-page-break {
+              min-height: 265mm !important;
               box-sizing: border-box !important;
-              overflow: hidden !important;
               page-break-after: always !important;
               break-after: page !important;
             }
 
             .print-page-2 {
-              height: 268mm !important;
-              max-height: 268mm !important;
+              min-height: 265mm !important;
               box-sizing: border-box !important;
-              overflow: hidden !important;
               page-break-after: avoid !important;
               break-after: avoid !important;
             }
@@ -569,7 +565,7 @@ export function Dashboard() {
         </div>
 
         {/* Page 2: Reconciled Workload Breakdown & Analytical Charts */}
-        <div className="print-page-2 flex flex-col justify-between p-6 bg-white">
+        <div className="print-page-break flex flex-col justify-between p-6 bg-white">
           <div className="space-y-5">
             <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
               <h2 className="text-xl font-bold text-slate-900">
@@ -704,7 +700,7 @@ export function Dashboard() {
         </div>
 
         {/* Page 3: Financial Transparency & Growth Forecast */}
-        <div className="print-page-2 flex flex-col justify-between p-6 bg-white">
+        <div className="print-page-break flex flex-col justify-between p-6 bg-white">
           <div className="space-y-4">
             <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
               <h2 className="text-xl font-bold text-slate-900">
