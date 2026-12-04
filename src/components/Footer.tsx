@@ -62,7 +62,16 @@ export function Footer() {
         <div className="footer-bottom">
           <span>
             © {new Date().getFullYear()}
-            {" " + tx("Fabric Master. Built with care by Datta Sable.")}
+            {" " + tx("Fabric Master. Built with care by")}{" "}
+            <a
+              href="https://dattasable.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-[var(--color-text-primary)]"
+            >
+              Datta Sable
+            </a>
+            .
           </span>
           <div>
             <Link to="/terms">{tx("Terms")}</Link>
