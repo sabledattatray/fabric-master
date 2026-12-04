@@ -15,7 +15,6 @@ import {
   SUPPORTED_CURRENCIES,
   REGIONAL_PRICING_CATALOG
 } from "./pricing";
-import { ADVISOR_ENGINE_VERSION } from "./fabric/advisor/recommendations";
 import { BUILD_INFO } from "./buildInfo";
 
 export interface ReportOptions {
@@ -73,6 +72,8 @@ export interface ReconciledReportModel {
   utilizationPercent: number;
   rawUtilizationPercent: number;
   adjustedUtilizationPercent: number;
+  effectiveSavingsPercent: number;
+  publishedRiDiscountPercent: number;
   modelHeuristicScore: number;
   estimatedHeadroomScore: number;
   finopsAlignmentScore: number;
@@ -173,10 +174,21 @@ export function buildReconciledReportModel(
   const additionalMonthlyCostUSD = nextEcon
     ? Number((nextEcon.monthlyReservedCommitmentUSD - currentEcon.monthlyReservedCommitmentUSD).toFixed(2))
     : 0;
+  const effectiveSavingsPercent =
+    currentEcon.annualPaygUSD > 0
+      ? Number(
+          (
+            ((currentEcon.annualPaygUSD - currentEcon.annualReservedCommitmentUSD) /
+              currentEcon.annualPaygUSD) *
+            100
+          ).toFixed(2)
+        )
+      : 0;
+  const publishedRiDiscountPercent = 40.56;
 
-  const cleanId = (scenario.id || "SCENARIO").replace(/[^a-zA-Z0-9]/g, "").slice(0, 8).toUpperCase();
   const dateStamp = now.toISOString().slice(0, 10).replace(/-/g, "");
-  const reportId = `FM-RPT-${dateStamp}-${cleanId}`;
+  const randomSuffix = Math.random().toString(36).slice(2, 8).toUpperCase().padEnd(6, "X");
+  const reportId = `FM-RPT-${dateStamp}-${randomSuffix}`;
 
   return {
     reportId,
@@ -185,7 +197,7 @@ export function buildReconciledReportModel(
       options.assessmentDate ||
       now.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
     appVersion: BUILD_INFO.appVersion,
-    engineVersion: ADVISOR_ENGINE_VERSION,
+    engineVersion: BUILD_INFO.calculationEngineVersion,
     pricingDatasetVersion: PRICING_DATASET_VERSION,
     environment: options.environment || "Production",
     preparedBy: options.preparedBy || "Self-Service Assessment (Generated via Fabric Master)",
@@ -211,6 +223,8 @@ export function buildReconciledReportModel(
     utilizationPercent,
     rawUtilizationPercent,
     adjustedUtilizationPercent,
+    effectiveSavingsPercent,
+    publishedRiDiscountPercent,
     modelHeuristicScore,
     estimatedHeadroomScore,
     finopsAlignmentScore,
@@ -230,89 +244,154 @@ export function buildReconciledReportModel(
 }
 
 export function renderCapacityAllocationDonutSvg(model: ReconciledReportModel): string {
-  const r = 42;
+  const r = 50;
   const c = 2 * Math.PI * r;
-  const usedFraction = Math.min(1, Math.max(0, model.rawDemandCu / Math.max(1, model.recommendedSkuCu)));
-  const usedDash = (usedFraction * c).toFixed(1);
-  const remDash = (c - usedFraction * c).toFixed(1);
-  return `<svg width="240" height="124" viewBox="0 0 240 124" role="img" aria-label="Capacity allocation donut chart">
-    <circle cx="60" cy="60" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="16" />
-    <circle cx="60" cy="60" r="${r}" fill="none" stroke="#0284c7" stroke-width="16" stroke-dasharray="${usedDash} ${remDash}" transform="rotate(-90 60 60)" />
-    <text x="60" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${model.rawUtilizationPercent.toFixed(2)}%</text>
-    <text x="60" y="70" text-anchor="middle" font-size="7.5" fill="#64748b">Raw Utilized</text>
-    <rect x="118" y="24" width="10" height="10" rx="2" fill="#0284c7" />
-    <text x="133" y="32" font-size="8.5" fill="#0f172a" font-weight="600">Raw: ${model.rawDemandCu.toFixed(2)} CU (${model.rawUtilizationPercent.toFixed(2)}%)</text>
-    <rect x="118" y="44" width="10" height="10" rx="2" fill="#f59e0b" />
-    <text x="133" y="52" font-size="8.5" fill="#92400e" font-weight="600">Adjusted: ${model.adjustedDemandCu.toFixed(2)} CU (${model.adjustedUtilizationPercent.toFixed(2)}%)</text>
-    <rect x="118" y="64" width="10" height="10" rx="2" fill="#e2e8f0" />
-    <text x="133" y="72" font-size="8.5" fill="#475569">Raw Rem: ${model.rawRemainingCapacityCu.toFixed(2)} CU</text>
-    <text x="133" y="88" font-size="8.5" fill="#475569">Post-Buffer Rem: ${model.adjustedRemainingCapacityCu.toFixed(2)} CU</text>
-    <text x="118" y="106" font-size="8" fill="#64748b">Allocated: ${model.recommendedSkuCu} CU (${model.recommendedSkuName})</text>
+  const sku = Math.max(0.01, model.recommendedSkuCu);
+  const rawCu = Math.min(sku, Math.max(0, model.rawDemandCu));
+  const bufferCu = Math.min(Math.max(0, sku - rawCu), Math.max(0, model.safetyBufferCu));
+  const remCu = Math.max(0, sku - rawCu - bufferCu);
+
+  const rawLen = (rawCu / sku) * c;
+  const bufLen = (bufferCu / sku) * c;
+  const remLen = Math.max(0, c - rawLen - bufLen);
+
+  const bufPct = ((bufferCu / sku) * 100).toFixed(2);
+  const remPct = ((remCu / sku) * 100).toFixed(2);
+
+  return `<svg width="100%" viewBox="0 0 385 156" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Capacity allocation donut chart">
+    <circle cx="72" cy="78" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="19" />
+    <circle cx="72" cy="78" r="${r}" fill="none" stroke="#0284c7" stroke-width="19" stroke-dasharray="${rawLen.toFixed(2)} ${(c - rawLen).toFixed(2)}" stroke-dashoffset="0" transform="rotate(-90 72 78)" />
+    <circle cx="72" cy="78" r="${r}" fill="none" stroke="#f59e0b" stroke-width="19" stroke-dasharray="${bufLen.toFixed(2)} ${(c - bufLen).toFixed(2)}" stroke-dashoffset="${(-rawLen).toFixed(2)}" transform="rotate(-90 72 78)" />
+    <circle cx="72" cy="78" r="${r}" fill="none" stroke="#16a34a" stroke-width="19" stroke-dasharray="${remLen.toFixed(2)} ${(c - remLen).toFixed(2)}" stroke-dashoffset="${(-(rawLen + bufLen)).toFixed(2)}" transform="rotate(-90 72 78)" />
+    <text x="72" y="73" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${model.rawUtilizationPercent.toFixed(2)}%</text>
+    <text x="72" y="86" text-anchor="middle" font-size="8.5" font-weight="600" fill="#475569">Raw Utilized</text>
+    <text x="72" y="98" text-anchor="middle" font-size="8" font-weight="600" fill="#b45309">${model.adjustedUtilizationPercent.toFixed(2)}% Plan</text>
+
+    <rect x="144" y="20" width="11" height="11" rx="2" fill="#0284c7" />
+    <text x="161" y="29" font-size="9.5" fill="#0f172a" font-weight="700">Raw Workload: ${model.rawDemandCu.toFixed(2)} CU (${model.rawUtilizationPercent.toFixed(2)}%)</text>
+
+    <rect x="144" y="45" width="11" height="11" rx="2" fill="#f59e0b" />
+    <text x="161" y="54" font-size="9.5" fill="#92400e" font-weight="700">Safety Buffer: ${bufferCu < model.safetyBufferCu ? `${bufferCu.toFixed(2)} CU (${bufPct}%, target +${model.safetyBufferCu.toFixed(2)})` : `${model.safetyBufferCu.toFixed(2)} CU (${bufPct}%)`}</text>
+
+    <rect x="144" y="70" width="11" height="11" rx="2" fill="#16a34a" />
+    <text x="161" y="79" font-size="9.5" fill="#166534" font-weight="700">Unallocated: ${model.adjustedRemainingCapacityCu.toFixed(2)} CU (${remPct}%)</text>
+
+    <line x1="144" y1="95" x2="375" y2="95" stroke="#cbd5e1" stroke-width="1" />
+    <text x="144" y="111" font-size="9" fill="#334155" font-weight="700">Total ${model.recommendedSkuName}: ${model.recommendedSkuCu.toFixed(2)} CU (100.00%)</text>
+    <text x="144" y="127" font-size="8.5" fill="#64748b">Raw Remaining (pre-buffer): ${model.rawRemainingCapacityCu.toFixed(2)} CU</text>
+    <text x="144" y="141" font-size="8.5" fill="#64748b">Adjusted Demand Target: ${model.adjustedDemandCu.toFixed(2)} CU</text>
   </svg>`;
 }
 
 export function renderWorkloadBarSvg(model: ReconciledReportModel): string {
   const maxVal = Math.max(model.dataFactoryCu, model.sparkCu, model.powerBiCu, 1);
+  const axisMax = Math.max(Math.ceil(maxVal / 5) * 5, maxVal * 1.05);
+  const rawTotal = Math.max(0.01, model.rawDemandCu);
+  const chartX = 128;
+  const chartW = 190;
   const rows = [
     { label: "Data Factory (24h)", val: model.dataFactoryCu, color: "#0284c7" },
     { label: "Spark Compute (24h)", val: model.sparkCu, color: "#16a34a" },
     { label: "Power BI (5m)", val: model.powerBiCu, color: "#7c3aed" },
   ];
-  const bars = rows
-    .map((row, i) => {
-      const y = 16 + i * 32;
-      const w = Math.max(4, Math.round((row.val / maxVal) * 140));
-      return `<text x="4" y="${y + 12}" font-size="9" fill="#334155" font-weight="600">${row.label}</text>
-      <rect x="120" y="${y}" width="${w}" height="16" rx="3" fill="${row.color}" />
-      <text x="${126 + w}" y="${y + 12}" font-size="9" fill="#0f172a" font-family="monospace">${row.val.toFixed(2)} CU</text>`;
+  const gridTicks = [0, 0.5, 1]
+    .map((f) => {
+      const gx = chartX + Math.round(f * chartW);
+      const val = (f * axisMax).toFixed(0);
+      return `<line x1="${gx}" y1="12" x2="${gx}" y2="110" stroke="#e2e8f0" stroke-width="1" />
+      <text x="${gx}" y="123" text-anchor="middle" font-size="8" fill="#64748b">${val} CU</text>`;
     })
     .join("");
-  return `<svg width="340" height="115" viewBox="0 0 340 115" role="img" aria-label="Workload contribution bar chart">${bars}</svg>`;
+  const bars = rows
+    .map((row, i) => {
+      const y = 18 + i * 31;
+      const w = Math.max(4, Math.round((row.val / axisMax) * chartW));
+      const sharePct = ((row.val / rawTotal) * 100).toFixed(1);
+      return `<text x="4" y="${y + 13}" font-size="9.5" fill="#1e293b" font-weight="700">${row.label}</text>
+      <rect x="${chartX}" y="${y}" width="${w}" height="18" rx="3" fill="${row.color}" />
+      <text x="${chartX + w + 6}" y="${y + 13}" font-size="9" fill="#0f172a" font-family="monospace" font-weight="600">${row.val.toFixed(2)} CU (${sharePct}%)</text>`;
+    })
+    .join("");
+  return `<svg width="100%" viewBox="0 0 430 154" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Workload contribution bar chart">
+    ${gridTicks}
+    ${bars}
+    <line x1="4" y1="131" x2="424" y2="131" stroke="#cbd5e1" stroke-width="1" />
+    <text x="4" y="145" font-size="8.5" fill="#334155" font-weight="600">Raw Subtotal: ${model.rawDemandCu.toFixed(2)} CU (100%) · +50% Safety Buffer: +${model.safetyBufferCu.toFixed(2)} CU · Adjusted: ${model.adjustedDemandCu.toFixed(2)} CU</text>
+  </svg>`;
 }
 
 export function renderPaygVsReservedSvg(annualPayg: string, annualRes: string, paygNum: number, resNum: number): string {
   const maxVal = Math.max(paygNum, resNum, 1);
-  const paygW = Math.max(12, Math.round((paygNum / maxVal) * 180));
-  const resW = Math.max(12, Math.round((resNum / maxVal) * 180));
-  return `<svg width="380" height="84" viewBox="0 0 380 84" role="img" aria-label="PAYG versus 1-year reserved annual cost comparison">
-    <text x="4" y="24" font-size="9" fill="#334155" font-weight="600">PAYG (730h/mo)</text>
-    <rect x="108" y="12" width="${paygW}" height="18" rx="3" fill="#64748b" />
-    <text x="${114 + paygW}" y="24" font-size="9" fill="#0f172a" font-family="monospace">${escapeHtml(annualPayg)}</text>
-    <text x="4" y="56" font-size="9" fill="#166534" font-weight="600">1-Yr Reserved</text>
-    <rect x="108" y="44" width="${resW}" height="18" rx="3" fill="#16a34a" />
-    <text x="${114 + resW}" y="56" font-size="9" fill="#166534" font-family="monospace" font-weight="700">${escapeHtml(annualRes)}</text>
+  const barAreaW = 280;
+  const paygW = Math.max(16, Math.round((paygNum / maxVal) * barAreaW));
+  const resW = Math.max(16, Math.round((resNum / maxVal) * barAreaW));
+  const savPct = paygNum > 0 ? (((paygNum - resNum) / paygNum) * 100).toFixed(2) : "0.00";
+  return `<svg width="100%" viewBox="0 0 560 82" style="max-width:100%;height:auto;display:block;" role="img" aria-label="PAYG versus 1-year reserved annual cost comparison">
+    <text x="4" y="21" font-size="10" fill="#334155" font-weight="700">PAYG (730h/mo)</text>
+    <rect x="112" y="7" width="${paygW}" height="20" rx="4" fill="#64748b" />
+    <text x="${120 + paygW}" y="21" font-size="10" fill="#0f172a" font-family="monospace" font-weight="700">${escapeHtml(annualPayg)} / yr</text>
+
+    <text x="4" y="51" font-size="10" fill="#166534" font-weight="700">1-Yr Reserved</text>
+    <rect x="112" y="37" width="${resW}" height="20" rx="4" fill="#16a34a" />
+    <text x="${120 + resW}" y="51" font-size="10" fill="#166534" font-family="monospace" font-weight="800">${escapeHtml(annualRes)} / yr (-${savPct}%)</text>
+
+    <text x="4" y="74" font-size="8.5" fill="#64748b">Annual compute at 730 hrs/mo continuous operation (excludes taxes, OneLake storage, BCDR &amp; egress).</text>
   </svg>`;
 }
 
 export function renderGrowthForecastSvg(model: ReconciledReportModel): string {
+  // Proportional time scale: 0, 6, 12, 24 months (105px per 6 months)
   const pts = [
-    { label: "Today", raw: model.rawDemandCu, plan: model.adjustedDemandCu, x: 45 },
-    { label: "6 Mo (+20%)", raw: model.growthM6Cu, plan: model.planningM6Cu, x: 155 },
-    { label: "12 Mo (+50%)", raw: model.growthM12Cu, plan: model.planningM12Cu, x: 265 },
-    { label: "24 Mo (+100%)", raw: model.growthM24Cu, plan: model.planningM24Cu, x: 375 },
+    { label: "0 mo (Today)", raw: model.rawDemandCu, plan: model.adjustedDemandCu, x: 64 },
+    { label: "6 mo (+20%)", raw: model.growthM6Cu, plan: model.planningM6Cu, x: 169 },
+    { label: "12 mo (+50%)", raw: model.growthM12Cu, plan: model.planningM12Cu, x: 274 },
+    { label: "24 mo (+100%)", raw: model.growthM24Cu, plan: model.planningM24Cu, x: 484 },
   ];
-  const maxY = Math.max(model.recommendedSkuCu * 1.15, model.planningM24Cu * 1.1, 4);
-  const toY = (v: number) => Math.round(108 - (v / maxY) * 82);
+  const maxY = Math.max(model.recommendedSkuCu * 1.18, model.planningM24Cu * 1.14, 4);
+  const plotTop = 24;
+  const plotBottom = 122;
+  const plotH = plotBottom - plotTop;
+  const toY = (v: number) => Math.round(plotBottom - (v / maxY) * plotH);
   const skuY = toY(model.recommendedSkuCu);
   const rawPoly = pts.map((p) => `${p.x},${toY(p.raw)}`).join(" ");
   const planPoly = pts.map((p) => `${p.x},${toY(p.plan)}`).join(" ");
-  const circles = pts
-    .map(
-      (p) => `<circle cx="${p.x}" cy="${toY(p.raw)}" r="3.5" fill="#0284c7" />
-      <circle cx="${p.x}" cy="${toY(p.plan)}" r="3.5" fill="#d97706" />
-      <text x="${p.x}" y="${toY(p.raw) + 12}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0284c7">${p.raw.toFixed(1)}</text>
-      <text x="${p.x}" y="${toY(p.plan) - 6}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#b45309">${p.plan.toFixed(1)}</text>
-      <text x="${p.x}" y="128" text-anchor="middle" font-size="8" fill="#475569">${p.label}</text>`
-    )
+
+  const yTicks = [0, 0.5, 1]
+    .map((f) => {
+      const val = maxY * f;
+      const gy = toY(val);
+      return `<line x1="50" y1="${gy}" x2="520" y2="${gy}" stroke="#e2e8f0" stroke-width="1" />
+      <text x="44" y="${gy + 3}" text-anchor="end" font-size="8.5" fill="#64748b">${Math.round(val)}</text>`;
+    })
     .join("");
-  return `<svg width="430" height="144" viewBox="0 0 430 144" role="img" aria-label="Capacity growth forecast line chart with SKU threshold">
-    <line x1="20" y1="${skuY}" x2="410" y2="${skuY}" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
-    <text x="410" y="${Math.max(12, skuY - 4)}" text-anchor="end" font-size="8" font-weight="700" fill="#dc2626">${model.recommendedSkuName} Threshold (${model.recommendedSkuCu} CU)</text>
-    <polyline fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2" points="${planPoly}" />
-    <polyline fill="none" stroke="#0284c7" stroke-width="2.5" points="${rawPoly}" />
+
+  const circles = pts
+    .map((p) => {
+      const ry = toY(p.raw);
+      const py = toY(p.plan);
+      const rawLabelY = Math.min(plotBottom - 3, ry + 13);
+      const planLabelY = Math.max(plotTop + 8, py - 7);
+      return `<circle cx="${p.x}" cy="${ry}" r="4" fill="#0284c7" />
+      <circle cx="${p.x}" cy="${py}" r="4" fill="#d97706" />
+      <text x="${p.x}" y="${rawLabelY}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0284c7">${p.raw.toFixed(1)}</text>
+      <text x="${p.x}" y="${planLabelY}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">${p.plan.toFixed(1)}</text>
+      <text x="${p.x}" y="140" text-anchor="middle" font-size="8.5" fill="#334155" font-weight="600">${p.label}</text>`;
+    })
+    .join("");
+
+  const labelPillY = Math.max(16, skuY - 15);
+  return `<svg width="100%" viewBox="0 0 560 150" style="max-width:100%;height:auto;display:block;" role="img" aria-label="Capacity growth forecast line chart with SKU threshold">
+    ${yTicks}
+    <text x="12" y="76" text-anchor="middle" font-size="8.5" fill="#64748b" transform="rotate(-90 12 76)">Capacity Units (CU)</text>
+    <line x1="50" y1="${skuY}" x2="520" y2="${skuY}" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3" />
+    <polyline fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 2" points="${planPoly}" />
+    <polyline fill="none" stroke="#0284c7" stroke-width="2.6" points="${rawPoly}" />
+    <rect x="304" y="${labelPillY}" width="150" height="13" rx="3" fill="#ffffff" fill-opacity="0.96" />
+    <text x="379" y="${labelPillY + 9.5}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#dc2626">${model.recommendedSkuName} Threshold (${model.recommendedSkuCu} CU)</text>
     ${circles}
-    <text x="22" y="12" font-size="7.5" fill="#0284c7" font-weight="700">— Raw Demand</text>
-    <text x="105" y="12" font-size="7.5" fill="#b45309" font-weight="700">-- Adjusted (+50% Buffer)</text>
+    <text x="54" y="14" font-size="8.5" fill="#0284c7" font-weight="700">— Raw Demand (CU)</text>
+    <text x="168" y="14" font-size="8.5" fill="#b45309" font-weight="700">-- Adjusted (+50% Planning Buffer)</text>
+    <text x="360" y="14" font-size="8" fill="#64748b">Linear interpolation between checkpoints</text>
   </svg>`;
 }
 
@@ -349,19 +428,19 @@ export function generatePrintableHTMLReport(
   <style>
     @page {
       size: A4 portrait;
-      margin: 14mm 14mm 18mm 14mm;
-      @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 8pt; color: #64748b; }
-      @bottom-left { content: "Fabric Master v${model.appVersion} · ${model.reportId}"; font-size: 8pt; color: #64748b; }
+      margin: 12mm 13mm 15mm 13mm;
+      @bottom-right { content: "Page " counter(page) " of " counter(pages); font-size: 7.5pt; color: #64748b; }
+      @bottom-left { content: "Fabric Master | ${model.reportId} | v${model.appVersion}"; font-size: 7.5pt; color: #64748b; }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Segoe UI", system-ui, sans-serif; color: #0f172a; background: #ffffff; line-height: 1.45; font-size: 9.5pt; }
-    .page { padding: 0; width: 100%; min-height: 248mm; position: relative; padding-bottom: 24pt; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: #0f172a; background: #ffffff; line-height: 1.42; font-size: 9pt; }
+    .page { padding: 0; width: 100%; position: relative; }
     .page-break { page-break-after: always; break-after: page; height: 0; }
     @media print {
       body { background: #ffffff; color: #000000; }
       .no-print { display: none !important; }
-      .page { min-height: 248mm; }
-      table, .chart-card, .disclaimer-box, .kpi-grid { page-break-inside: avoid; break-inside: avoid; }
+      h2, h3 { page-break-after: avoid; break-after: avoid; }
+      table, .chart-card, .disclaimer-box, .kpi-grid, .action-card { page-break-inside: avoid; break-inside: avoid; }
     }
     .screen-action-bar { background: #0f172a; color: #ffffff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
     .screen-action-bar button { background: #0284c7; color: #ffffff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
@@ -447,17 +526,22 @@ export function generatePrintableHTMLReport(
         <tbody>
           <tr><td>Monthly Operating Basis</td><td class="num">730 hours/mo</td><td>Standard Azure monthly continuous calculation</td></tr>
           <tr><td>Smoothing Windows</td><td class="num">24h / 5m</td><td>Background ETL smoothed 24h; Power BI interactive 5m</td></tr>
-          <tr><td>1-Year Reservation Discount</td><td class="num">40.56%</td><td>Requires 1-year continuous commitment (break-even ~434h/mo)</td></tr>
+          <tr><td>1-Year Reservation Discount</td><td class="num">${model.effectiveSavingsPercent.toFixed(2)}%</td><td>Effective annual savings (${currDef.format(economics.monthlyReservedCommitmentUSD)}/mo; published RI rate ${model.publishedRiDiscountPercent.toFixed(2)}%; break-even ~${economics.breakEvenOperatingHoursPerMonth}h/mo)</td></tr>
           <tr><td>Excluded Cost Categories</td><td class="num">Separate</td><td>Taxes, OneLake storage (~$0.023/GB/mo), BCDR, network egress, Power BI Pro/PPU</td></tr>
         </tbody>
       </table>
 
+      <div class="action-card" style="border:1px solid #cbd5e1; border-radius:6pt; padding:8pt 10pt; background:#f8fafc; margin-top:8pt;">
+        <h3 style="margin-top:0;">Dynamic Next-Action Summary</h3>
+        <ul style="padding-left:14pt; margin:4pt 0 0 0; font-size:8.5pt; color:#334155;">
+          <li><strong>Capacity Provisioning:</strong> Provision <strong>${model.recommendedSkuName} (${model.recommendedSkuCu} CUs)</strong> in ${escapeHtml(model.regionName)} (${model.rawUtilizationPercent.toFixed(2)}% raw / ${model.adjustedUtilizationPercent.toFixed(2)}% planned utilization).</li>
+          <li><strong>Commercial Optimization:</strong> 1-Year Reservation reduces annual compute from ${annualPaygStr} to ${annualResStr} (saving <strong>${annualSavStr}/yr</strong>, ${model.effectiveSavingsPercent.toFixed(2)}%).</li>
+          <li><strong>Governance &amp; Scaling:</strong> Planning horizon (${escapeHtml(model.planningExceedsThresholdLabel)}); monitor smoothing via Fabric Capacity Metrics App before scaling to ${model.nextSkuName}.</li>
+        </ul>
+      </div>
+
       <div class="disclaimer-box">
         <strong>Independent Project Disclaimer:</strong> ${REPORT_DISCLAIMER_TEXT}
-      </div>
-      <div class="footer-note">
-        <span>Fabric Master v${model.appVersion} · https://fabric.dattasable.com</span>
-        <span>Page 1 of 4</span>
       </div>
     </div>
 
@@ -482,7 +566,7 @@ export function generatePrintableHTMLReport(
         </tbody>
       </table>
 
-      <div class="chart-grid">
+      <div class="chart-grid" style="grid-template-columns: 1fr 1.12fr;">
         <div class="chart-card">
           <h3>Capacity Allocation</h3>
           ${renderCapacityAllocationDonutSvg(model)}
@@ -503,16 +587,11 @@ export function generatePrintableHTMLReport(
           ${nextEcon ? `<tr><td>Next Growth Tier (${model.nextSkuName})</td><td class="num">${model.nextSkuCu}</td><td class="num">${Math.min(100, Math.round((model.rawDemandCu / (model.nextSkuCu || 1)) * 100))}%</td><td class="num">${currDef.format(nextEcon.monthlyPaygUSD)}</td><td class="num">${currDef.format(nextEcon.monthlyReservedCommitmentUSD)}</td><td>Target upgrade tier upon sustained growth</td></tr>` : ""}
         </tbody>
       </table>
-
-      <div class="footer-note">
-        <span>Fabric Master v${model.appVersion} · ${model.reportId}</span>
-        <span>Page 2 of 4</span>
-      </div>
     </div>
 
     <div class="page-break"></div>
 
-    <!-- PAGE 3: FINANCIAL AND GROWTH ANALYSIS -->
+    <!-- PAGE 3+: FINANCIAL, GROWTH & METHODOLOGY -->
     <div class="page">
       <h2>3. Financial Transparency & Growth Forecast</h2>
       <table>
@@ -520,26 +599,26 @@ export function generatePrintableHTMLReport(
         <tbody>
           <tr><td>Hourly Rate (${model.regionName})</td><td class="num">${currDef.format(economics.hourlyPaygUSD)}/hr</td><td class="num">${currDef.format(economics.hourlyReservedUSD)}/hr</td><td>Source: Azure Retail Prices Snapshot (${regionInfo.verifiedDate})</td></tr>
           <tr><td>Monthly Compute Estimate</td><td class="num">${currDef.format(economics.monthlyPaygUSD)}</td><td class="num">${currDef.format(economics.monthlyReservedCommitmentUSD)}</td><td>Break-even threshold: ${economics.breakEvenOperatingHoursPerMonth} active hrs/mo</td></tr>
-          <tr><td>Annual Compute Estimate</td><td class="num">${annualPaygStr}</td><td class="num">${annualResStr}</td><td>Est. Annual Savings: <strong>${annualSavStr}</strong> (at 730h/mo)</td></tr>
+          <tr><td>Annual Compute Estimate</td><td class="num">${annualPaygStr}</td><td class="num">${annualResStr}</td><td>Est. Annual Savings: <strong>${annualSavStr}</strong> (${model.effectiveSavingsPercent.toFixed(2)}% at 730h/mo)</td></tr>
         </tbody>
       </table>
 
-      <div class="chart-card" style="margin-bottom:10pt;">
+      <div class="chart-card" style="margin-bottom:8pt;">
         <h3>PAYG vs. 1-Year Reserved Annual Compute Comparison</h3>
         ${renderPaygVsReservedSvg(annualPaygStr, annualResStr, economics.annualPaygUSD, economics.annualReservedCommitmentUSD)}
       </div>
 
-      <p style="font-size:8.5pt;">
-        <strong>Financial Exclusions & Non-Binding Notice:</strong> Displayed figures represent preliminary engineering estimates (not a binding Microsoft commercial quote). Calculations exclude applicable taxes, OneLake storage (~$0.023/GB/mo), BCDR geo-replication, outbound network egress, and Power BI Pro/PPU creator/viewer licenses (F64+ includes free report viewers). Official reference: https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/
+      <p style="font-size:8.2pt;">
+        <strong>Financial Exclusions &amp; Non-Binding Notice:</strong> Displayed figures represent preliminary engineering estimates (not a binding Microsoft commercial quote). Excludes taxes, OneLake storage (~$0.023/GB/mo), BCDR geo-replication, network egress, and Power BI Pro/PPU licenses (F64+ includes free viewers). Official source: <a href="https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/" style="color:#0284c7;">https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/</a>
       </p>
 
       <h3>Illustrative Capacity Growth Forecast</h3>
-      <p style="font-size:8.5pt;">Illustrative planning projection (+20% @ 6m, +50% @ 12m, +100% @ 24m) — not a measured historical workload trend.</p>
+      <p style="font-size:8.2pt;">Illustrative planning projection (+20% @ 6m, +50% @ 12m, +100% @ 24m) — not a measured historical workload trend.</p>
       <div class="chart-card" style="margin-bottom:8pt;">
         ${renderGrowthForecastSvg(model)}
       </div>
       <table>
-        <thead><tr><th>Horizon</th><th class="num">Forecast Demand</th><th class="num">Threshold (${model.recommendedSkuName})</th><th>Upgrade Milestone & Next Tier</th></tr></thead>
+        <thead><tr><th>Horizon</th><th class="num">Forecast Demand</th><th class="num">Threshold (${model.recommendedSkuName})</th><th>Upgrade Milestone &amp; Next Tier</th></tr></thead>
         <tbody>
           <tr><td>Current Baseline (${escapeHtml(model.assessmentDate)})</td><td class="num">${model.rawDemandCu.toFixed(2)} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Raw: ${model.rawUtilizationPercent.toFixed(2)}% · Adjusted: ${model.adjustedUtilizationPercent.toFixed(2)}%</td></tr>
           <tr><td>6 Months (+20% illustrative)</td><td class="num">${model.growthM6Cu.toFixed(2)} CU</td><td class="num">${model.recommendedSkuCu} CU</td><td>Raw exhaustion: <strong>${escapeHtml(model.rawExceedsThresholdLabel)}</strong></td></tr>
@@ -548,20 +627,9 @@ export function generatePrintableHTMLReport(
         </tbody>
       </table>
 
-      <div class="footer-note">
-        <span>Fabric Master v${model.appVersion} · ${model.reportId}</span>
-        <span>Page 3 of 4</span>
-      </div>
-    </div>
-
-    <div class="page-break"></div>
-
-    <!-- PAGE 4: METHODOLOGY, SCORES & ADVISORY NOTES -->
-    <div class="page">
-      <h2>4. Methodology, Explainable Scores & Advisory Notes</h2>
-      <h3>Explainable Heuristic Scores (Planning Indicators, Not Observed Telemetry)</h3>
+      <h2>4. Methodology, Explainable Scores &amp; Provenance</h2>
       <table>
-        <thead><tr><th>Metric</th><th class="num">Score</th><th>Formula & Thresholds</th><th>Limitations</th></tr></thead>
+        <thead><tr><th>Metric</th><th class="num">Score</th><th>Formula &amp; Thresholds</th><th>Limitations</th></tr></thead>
         <tbody>
           <tr><td>Model Heuristic Score</td><td class="num">${model.modelHeuristicScore}%</td><td><code>100 - (optimizedTierRisk% * 0.5)</code></td><td>Reflects static headroom margin; does not guarantee zero throttling.</td></tr>
           <tr><td>Estimated Headroom Score</td><td class="num">${model.estimatedHeadroomScore}/100</td><td><code>100 - optimizedTierRisk%</code></td><td>Estimated planning indicator; validate via Fabric Capacity Metrics App.</td></tr>
@@ -569,35 +637,17 @@ export function generatePrintableHTMLReport(
         </tbody>
       </table>
 
-      <h3>Calculation Formulas & Official References</h3>
       <table>
-        <thead><tr><th>Component</th><th>Deterministic Formula</th></tr></thead>
+        <thead><tr><th>Workload / Reference</th><th>Deterministic Formula / Official Source</th></tr></thead>
         <tbody>
-          <tr><td>Data Factory (24h)</td><td><code>(monthlyPipelines / 730) * avgActivities * 0.005 + dataVolumeGb * 0.002</code></td></tr>
-          <tr><td>Spark Compute (24h)</td><td><code>totalNodes * vCoresPerNode * (dailyRuntimeHours / 24) * 0.5</code></td></tr>
-          <tr><td>Power BI Interactive (5m)</td><td><code>peakConcurrentUsers * (queryComplexityScale * 0.2)</code></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:8.5pt;">
-        <strong>Official References:</strong> Microsoft Fabric Capacity & Licensing (https://learn.microsoft.com/en-us/fabric/enterprise/licenses), Fabric Throttling & Smoothing (https://learn.microsoft.com/en-us/fabric/enterprise/throttling), Azure Fabric Pricing (https://azure.microsoft.com/en-us/pricing/details/microsoft-fabric/).
-      </p>
-
-      <h3>Report Provenance & Metadata</h3>
-      <table>
-        <tbody>
-          <tr><td>Report ID</td><td class="num">${model.reportId}</td><td>Generated Timestamp</td><td class="num">${model.generatedAt}</td></tr>
-          <tr><td>Application Version</td><td class="num">v${model.appVersion} (${BUILD_INFO.commitHash})</td><td>Calculation Engine / Pricing</td><td class="num">v${model.engineVersion} / ${model.pricingDatasetVersion}</td></tr>
+          <tr><td>Data Factory (24h) / Spark (24h) / Power BI (5m)</td><td><code>(pipelines/730)*activities*0.005 + GB*0.002</code> · <code>nodes*vCores*(hrs/24)*0.5</code> · <code>users*(scale*0.2)</code></td></tr>
+          <tr><td>Report ID &amp; Timestamp</td><td><code>${model.reportId}</code> · ${model.generatedAt}</td></tr>
+          <tr><td>Versions &amp; Pricing Snapshot</td><td>App v${model.appVersion} (${BUILD_INFO.commitHash}) · Engine v${model.engineVersion} · Dataset ${model.pricingDatasetVersion}</td></tr>
         </tbody>
       </table>
 
       <div class="disclaimer-box">
-        <strong>Independent Project Disclaimer:</strong><br>
-        ${REPORT_DISCLAIMER_TEXT}
-      </div>
-
-      <div class="footer-note">
-        <span>Fabric Master v${model.appVersion} · https://fabric.dattasable.com</span>
-        <span>Page 4 of 4</span>
+        <strong>Independent Project Disclaimer:</strong> ${REPORT_DISCLAIMER_TEXT}
       </div>
     </div>
   </div>

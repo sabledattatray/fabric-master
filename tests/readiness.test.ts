@@ -568,8 +568,8 @@ test('generatePrintableHTMLReport produces clean multi-page document with exact 
   assert.ok(html.includes('@page {'), 'HTML must include CSS @page declaration');
   assert.ok(html.includes('@media print {'), 'HTML must include @media print media queries');
   assert.ok(html.includes('class="page-break"'), 'HTML must include page break dividers');
-  assert.ok(html.includes('Page 1 of 4'), 'HTML must include 4-page pagination');
-  assert.ok(html.includes('Page 4 of 4'), 'HTML must include final page pagination');
+  assert.ok(html.includes('counter(page)'), 'HTML must include dynamic CSS page counter');
+  assert.ok(html.includes('counter(pages)'), 'HTML must include dynamic CSS total pages counter');
 
   // Mandatory Independent Disclaimer
   assert.ok(html.includes(REPORT_DISCLAIMER_TEXT), 'HTML must include exact mandatory legal disclaimer');
@@ -1154,10 +1154,15 @@ test('v5.0.2 enterprise report reconciles workloads, buffers, headroom, scores, 
     const html = generatePrintableHTMLReport(scenario, { preparedBy: 'Platform Architect' });
     assert.ok(html.includes('Platform Architect'));
     assert.ok(html.includes('Capacity allocation donut chart'));
+    assert.ok(html.includes('Safety Buffer:'));
+    assert.ok(html.includes('Unallocated:'));
     assert.ok(html.includes('Workload contribution bar chart'));
     assert.ok(html.includes('PAYG versus 1-year reserved annual cost comparison'));
     assert.ok(html.includes('Capacity growth forecast line chart with SKU threshold'));
-    assert.ok(html.includes('Page 1 of 4') && html.includes('Page 4 of 4'));
+    assert.ok(html.includes('counter(page)') && html.includes('counter(pages)'));
+    assert.match(model.reportId, /^FM-RPT-\d{8}-[A-Z0-9]{6}$/);
+    assert.equal(model.engineVersion, '4.0.2026.10');
+    assert.ok(model.effectiveSavingsPercent > 39 && model.effectiveSavingsPercent < 42);
   }
 
   // Identical-input regression test matching original test2.pdf (34.35 CU raw on F64)
