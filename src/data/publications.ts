@@ -115,7 +115,7 @@ export const PUBLICATIONS_REGISTRY: PublicationEntry[] = [
     companionPath: "/publications/fabric-iq-semantic-models-ai-agents-mcp",
     publicationDate: "2026-12-04",
     lastReviewedDate: "2026-12-04",
-    featuredImage: "/images/publications/fabric-iq-mcp-cover.webp",
+    featuredImage: "/images/publications/power-bi-semantic-models-ai-agents-fabric-iq-mcp.webp",
     featuredImageAlt:
       "Architecture diagram connecting Power BI Semantic Models, Fabric IQ Ontologies, Data Agents, and Model Context Protocol (MCP)",
     topics: [
