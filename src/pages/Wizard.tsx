@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Step1DataFactory } from "../components/wizard/Step1DataFactory";
 import { Step2Spark } from "../components/wizard/Step2Spark";
 import { Step3PowerBI } from "../components/wizard/Step3PowerBI";
@@ -162,6 +162,23 @@ export function Wizard() {
           <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#e6edf3] mb-2">
             {tx("Microsoft Fabric Capacity Calculator")}
           </h1>
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-xs">
+            <span className="px-2.5 py-1 rounded-md bg-[#1f6feb]/20 text-[#58a6ff] border border-[#1f6feb]/40 font-semibold">
+              Mode: Guided Estimate
+            </span>
+            <Link
+              to="/workspace"
+              className="px-2.5 py-1 rounded-md bg-[#161b22] text-[#8b949e] border border-[#30363d] hover:text-[#e6edf3]"
+            >
+              Advanced Scenario Workspace →
+            </Link>
+            <Link
+              to="/observability"
+              className="px-2.5 py-1 rounded-md bg-[#161b22] text-[#8b949e] border border-[#30363d] hover:text-[#e6edf3]"
+            >
+              Telemetry-Based Assessment (CSV/JSON) →
+            </Link>
+          </div>
           <h2 className="text-lg sm:text-xl font-semibold text-[#8b949e] border-b border-[#30363d] pb-4 mb-6 sm:mb-8">
             {tx(String(STEPS[currentStep].title ?? ""))}
           </h2>
@@ -171,6 +188,11 @@ export function Wizard() {
             {currentStep === 1 && <Step2Spark />}
             {currentStep === 2 && <Step3PowerBI />}
             {currentStep === 3 && <Step4Existing />}
+
+            <p className="text-xs text-[#8b949e] border border-[#30363d] rounded-lg p-3 bg-[#161b22]/60">
+              Other Fabric workloads (Data Warehouse, Real-Time Intelligence, Data Science, and Copilot) do not have fixed universal CU conversion rates; model them via pilot telemetry in{" "}
+              <Link to="/observability" className="text-[#58a6ff] underline">Capacity Observability</Link>.
+            </p>
 
             <div className="mt-12 flex items-center justify-between pt-6">
               <Button

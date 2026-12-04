@@ -34,6 +34,9 @@ for (const url of urls) {
     const robots = getMetaContent(html, "robots").toLowerCase();
 
     assert.match(html, /<h1\b/i, "search pages should render their primary heading in HTML");
+    assert.match(html, /id="main-content"/i, "pages should expose a main-content landmark for skip links");
+    assert.match(html, /class="skip-link"/i, "pages should expose an accessible skip-to-content link");
+    assert.match(html, /name="viewport"/i, "pages should declare responsive viewport metadata");
     assert.ok(title, "search pages should have a title");
     assert.ok(description, "search pages should have a description");
     assert.ok(canonical, "search pages should have a canonical URL");

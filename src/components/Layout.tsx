@@ -119,6 +119,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const menuRef = useRef<HTMLDivElement>(null);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const mainRef = useRef<HTMLElement>(null);
+  const isMarketingLayout =
+    location.pathname === "/" ||
+    location.pathname === "/about" ||
+    location.pathname.startsWith("/authors/") ||
+    location.pathname === "/publications" ||
+    location.pathname.startsWith("/publications/") ||
+    location.pathname === "/community" ||
+    location.pathname.startsWith("/community/") ||
+    location.pathname === "/blog" ||
+    location.pathname.startsWith("/blog/") ||
+    location.pathname === "/methodology" ||
+    location.pathname === "/glossary" ||
+    location.pathname === "/changelog" ||
+    location.pathname === "/roadmap" ||
+    location.pathname === "/resources/open-source" ||
+    location.pathname === "/terms" ||
+    location.pathname === "/privacy";
+
   const currentPage =
     navigationGroups
       .flatMap((group) => group.items)
@@ -227,10 +245,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </span>
         </Link>
         <div className="shell-header-center">
-          <span className="header-breadcrumb">
-            {tx("Workbench") + " "}
-            <ChevronRight size={13} /> <strong>{t(currentPage)}</strong>
-          </span>
+          {isMarketingLayout ? (
+            <nav aria-label="Primary site navigation" className="hidden lg:flex items-center gap-5 text-sm font-medium text-[var(--color-text-secondary)]">
+              <Link to="/wizard" className="hover:text-[var(--color-text-primary)] transition-colors">Capacity Calculator</Link>
+              <Link to="/workspace" className="hover:text-[var(--color-text-primary)] transition-colors">Workspace</Link>
+              <Link to="/publications" className="hover:text-[var(--color-text-primary)] transition-colors">Publications</Link>
+              <Link to="/community" className="hover:text-[var(--color-text-primary)] transition-colors">Community</Link>
+              <Link to="/docs" className="hover:text-[var(--color-text-primary)] transition-colors">Docs</Link>
+              <Link to="/blog" className="hover:text-[var(--color-text-primary)] transition-colors">Blog</Link>
+            </nav>
+          ) : (
+            <span className="header-breadcrumb">
+              {tx("Workbench") + " "}
+              <ChevronRight size={13} /> <strong>{t(currentPage)}</strong>
+            </span>
+          )}
           <button
             className="shell-search"
             onClick={() => setIsSearchOpen(true)}
@@ -275,7 +304,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <div className="shell-body">
-        <aside className="shell-sidebar print:hidden">
+        {!isMarketingLayout && (
+          <aside className="shell-sidebar print:hidden">
           <Link className="workspace-switcher" to="/workspace">
             <span className="workspace-symbol">
               <Layers size={17} />
@@ -307,10 +337,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <div className="sidebar-status">
               <span className="status-dot" />
               {tx("Independent & open source")}
-              <span className="version-label">v4.0</span>
+              <span className="version-label">v5.0</span>
             </div>
           </div>
         </aside>
+        )}
         <main
           ref={mainRef}
           id="main-content"

@@ -663,6 +663,25 @@ test('PUBLICATIONS_REGISTRY and Community Snapshot contain verified URLs and dat
   }
 });
 
+import { fetchAzureRetailFabricPrice } from '../src/lib/pricing';
+
+test('fetchAzureRetailFabricPrice falls back safely to verified snapshot with staleWarning when API is unreachable', async () => {
+  const offlineFetch = (async () => {
+    throw new Error('Network unreachable');
+  }) as unknown as typeof fetch;
+
+  const result = await fetchAzureRetailFabricPrice('eastus', offlineFetch);
+  assert.equal(result.source, 'verified-snapshot');
+  assert.equal(result.staleWarning, true);
+  assert.equal(result.ratePerCuHourUSD, 0.18);
+  assert.equal(result.snapshotDate, 'October 2026');
+
+  await assert.rejects(
+    () => fetchAzureRetailFabricPrice('unknown-region', offlineFetch),
+    /Do not silently substitute another region/
+  );
+});
+
 
 
 

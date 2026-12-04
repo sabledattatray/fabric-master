@@ -626,3 +626,69 @@ export function getStepByStepExplanation(inputs: WorkloadCalculationInput): Math
     reasons: evaluation.reasons,
   };
 }
+
+export interface LivePriceLookupResult {
+  regionId: string;
+  ratePerCuHourUSD: number;
+  source: "azure-retail-api" | "verified-snapshot";
+  snapshotDate: string;
+  staleWarning: boolean;
+  message: string;
+}
+
+/**
+ * Evaluates the official Azure Retail Prices API for Microsoft Fabric CU-hour PAYG pricing.
+ * Falls back cleanly to the last verified snapshot without silently substituting another region.
+ */
+export async function fetchAzureRetailFabricPrice(
+  regionId: string,
+  fetchImpl: typeof fetch = fetch
+): Promise<LivePriceLookupResult> {
+  const snapshot = REGIONAL_PRICING_CATALOG[regionId];
+  if (!snapshot) {
+    throw new Error(`Unsupported region '${regionId}'. Do not silently substitute another region.`);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 5000);
+  try {
+    const filter = encodeURIComponent(`serviceName eq 'Microsoft Fabric' and armRegionName eq '${regionId}' and priceType eq 'Consumption'`);
+    const response = await fetchImpl(`https://prices.azure.com/api/retail/prices?$filter=${filter}`, {
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const payload: any = await response.json();
+    const items: any[] = Array.isArray(payload?.Items) ? payload.Items : [];
+    const cuMeter = items.find(
+      (item) =>
+        typeof item?.retailPrice === "number" &&
+        item.retailPrice > 0 &&
+        String(item?.unitOfMeasure || "").toLowerCase().includes("hour") &&
+        String(item?.meterName || "").toLowerCase().includes("capacity")
+    );
+    if (!cuMeter) {
+      throw new Error("No matching CU-hour Capacity meter returned");
+    }
+    return {
+      regionId,
+      ratePerCuHourUSD: Number(cuMeter.retailPrice),
+      source: "azure-retail-api",
+      snapshotDate: new Date().toISOString().split("T")[0],
+      staleWarning: false,
+      message: `Live Azure Retail Prices API meter verified (${cuMeter.meterName}).`,
+    };
+  } catch {
+    return {
+      regionId,
+      ratePerCuHourUSD: snapshot.ratePerCuHourUSD,
+      source: "verified-snapshot",
+      snapshotDate: snapshot.verifiedDate,
+      staleWarning: true,
+      message: `Live Azure Retail Prices API unavailable; using verified snapshot (${snapshot.verifiedDate}).`,
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
