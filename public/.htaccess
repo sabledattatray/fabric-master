@@ -17,7 +17,8 @@
 
   # 2b. Serve Markdown representation of homepage when agent requests Accept: text/markdown
   RewriteCond %{HTTP:Accept} text/markdown [NC]
-  RewriteRule ^$ /index.md [L,T=text/markdown; charset=utf-8]
+  RewriteCond %{REQUEST_URI} ^/(index\.html)?$
+  RewriteRule ^.*$ /index.md [L,T=text/markdown]
 
   # 3. Block unavailable Express /api/* routes from falling back to SPA index.html (200 HTML)
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -64,7 +65,7 @@ AddType "application/json; charset=utf-8" .json
 
 <IfModule mod_headers.c>
   <Files "index.html">
-    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header add Link '</llms.txt>; rel="describedby"; type="text/markdown", </index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
     Header append Vary "Accept"
   </Files>
 </IfModule>
