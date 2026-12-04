@@ -54,6 +54,8 @@ export function ArticlePage() {
         keywords={`Microsoft Fabric, ${article.category}, Capacity, Fabric Master, ${t(article.title)}`}
         type="article"
         article={true}
+        image={article.featuredImage}
+        imageAlt={article.imageAlt}
         noindex={article.referenceOnly === true}
         url={`https://fabric.dattasable.com/docs/${articleId}`}
         schema={articleSchema}
@@ -78,6 +80,17 @@ export function ArticlePage() {
             {t(article.description)}
           </p>
         </div>
+
+        {article.featuredImage && (
+          <figure className="mb-10 rounded-xl overflow-hidden border border-[var(--color-border)] bg-[#090D14]">
+            <img
+              src={article.featuredImage}
+              alt={article.imageAlt || t(article.title)}
+              className="w-full h-auto block"
+              loading="eager"
+            />
+          </figure>
+        )}
 
         <div lang="en" className="prose prose-invert prose-blue max-w-none">
           <div className="markdown-body text-[#c9d1d9] leading-relaxed space-y-6">

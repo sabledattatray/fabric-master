@@ -8,6 +8,8 @@ export interface Article {
   category: string;
   content: string;
   referenceOnly?: boolean;
+  featuredImage?: string;
+  imageAlt?: string;
 }
 
 const SOURCE_ARTICLES: Article[] = [
@@ -16,6 +18,8 @@ const SOURCE_ARTICLES: Article[] = [
     title: "Getting Started with Fabric Master",
     description: "Learn the basics of Fabric Master, your ultimate tool for Microsoft Fabric capacity planning.",
     category: "Get started",
+    featuredImage: "/images/docs/getting-started-fabric-master.webp",
+    imageAlt: "Microsoft Fabric Capacity Estimation Guide diagram",
     content: "## Welcome to Fabric Master\n\nFabric Master is an advanced toolkit designed to help data professionals estimate, optimize, and manage their Microsoft Fabric capacity. Microsoft Fabric brings together Data Engineering, Data Factory, Data Science, Data Warehouse, Real-Time Analytics, and Power BI onto a single unified platform.\n\n### Why Fabric Master?\n\nChoosing the right Fabric SKU (F2 to F2048) can be challenging. Over-provisioning leads to wasted budget, while under-provisioning causes throttling and performance degradation. Fabric Master uses intelligent workload analysis to recommend the perfect capacity tier for your specific needs.\n\n### First Steps\n\n1. **Assess your Data Factory needs:** Estimate pipeline executions and data movement.\n2. **Analyze Spark compute:** Determine the vCore requirements for your Data Engineering and Data Science jobs.\n3. **Evaluate Power BI usage:** Factor in concurrent users and query complexity.\n\nNavigate to our Capacity Calculator to begin your optimization journey."
   },
   {

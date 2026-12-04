@@ -445,8 +445,8 @@ export function Landing() {
             {ARTICLES.slice(0, 3).map((guide, i) => {
               const guideImages = [
                 {
-                  src: "/images/blog/microsoft-fabric-capacity-planning.webp",
-                  alt: "Microsoft Fabric capacity planning and workload-first F-SKU sizing diagram",
+                  src: "/images/docs/getting-started-fabric-master.webp",
+                  alt: "Microsoft Fabric Capacity Estimation Guide diagram",
                 },
                 {
                   src: "/images/blog/fabric-throttling-smoothing-metrics.webp",
