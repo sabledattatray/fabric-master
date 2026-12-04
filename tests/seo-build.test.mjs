@@ -23,6 +23,14 @@ test("sitemap contains no duplicate or non-canonical URLs", () => {
   for (const url of urls) assert.equal(new URL(url).origin, SITE_ORIGIN);
 });
 
+test("robots.txt and llms.txt are emitted cleanly into dist/", () => {
+  const robots = fs.readFileSync(path.join("dist", "robots.txt"), "utf8");
+  const llms = fs.readFileSync(path.join("dist", "llms.txt"), "utf8");
+  assert.match(robots, /Sitemap:\s*https:\/\/fabric\.dattasable\.com\/sitemap\.xml/);
+  assert.match(robots, /Disallow:\s*\/api\//);
+  assert.match(llms, /https:\/\/fabric\.dattasable\.com\/blog/);
+});
+
 for (const url of urls) {
   test(`sitemap page is rendered and indexable: ${new URL(url).pathname || "/"}`, () => {
     const file = htmlPath(url);
@@ -40,8 +48,9 @@ for (const url of urls) {
     assert.ok(title, "search pages should have a title");
     assert.ok(description, "search pages should have a description");
     assert.ok(canonical, "search pages should have a canonical URL");
-    assert.equal(new URL(canonical).href, new URL(url).href, "canonical should match the sitemap URL");
+    assert.equal(canonical, url, "canonical should match the exact sitemap URL");
     assert.doesNotMatch(robots, /noindex/, "sitemap pages should be indexable");
+    assert.equal((html.match(/"@type":"BreadcrumbList"/g) || []).length, 1, "page should have exactly one BreadcrumbList JSON-LD");
 
     if (new URL(url).pathname.startsWith("/blog/")) {
       assert.match(html, /property="og:type" content="article"/);

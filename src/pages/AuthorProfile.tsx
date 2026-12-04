@@ -33,23 +33,19 @@ export function AuthorProfile() {
         ],
       },
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://fabric.dattasable.com" },
-        { "@type": "ListItem", position: 2, name: "Datta Sable", item: authorUrl },
-      ],
-    },
   ];
 
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Datta Sable — Creator of Fabric Master | Fabric Master"
-        description={AUTHOR_PROFILE.shortBio}
+        title="Datta Sable — Creator of Fabric Master"
+        description="Datta Sable: Independent BI & Automation Consultant, Microsoft Fabric Engineer, Data Platform Architect, and creator of Fabric Master."
         url={authorUrl}
         image={AUTHOR_PROFILE.photo}
+        breadcrumbs={[
+          { name: "Home", item: "https://fabric.dattasable.com" },
+          { name: "Datta Sable", item: authorUrl },
+        ]}
         schema={schema}
       />
       <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">

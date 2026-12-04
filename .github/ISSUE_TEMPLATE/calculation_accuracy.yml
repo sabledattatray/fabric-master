@@ -1,0 +1,25 @@
+name: Calculation Accuracy or Pricing Correction
+description: Report a discrepancy in CU formulas, SKU sizing, smoothing, or Azure regional pricing
+title: "[Calculation/Pricing]: "
+labels: ["calculation", "finops"]
+body:
+  - type: input
+    id: calculator
+    attributes:
+      label: Calculator or Page
+      placeholder: "e.g., Cost Calculator, Reserved Savings, Spark Estimator, /fsku/f64"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs, Expected Result & Actual Result
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official Microsoft Learn / Azure Pricing Reference URL
+      placeholder: "https://learn.microsoft.com/en-us/fabric/..."
+    validations:
+      required: true

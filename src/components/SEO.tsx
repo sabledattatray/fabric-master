@@ -61,9 +61,12 @@ export function SEO({
     "Fabric Master by Datta Sable is the complete open-source platform for Microsoft Fabric capacity planning, FinOps, architecture design, pricing estimation, migration planning, and performance optimization.";
   const finalDescription = description ? t(description) : t(defaultDescription);
 
-  const currentUrl = url === "https://fabric.dattasable.com"
-    ? new URL(location.pathname, SITE_ORIGIN).href
-    : url;
+  const currentUrl =
+    url === "https://fabric.dattasable.com"
+      ? location.pathname === "/"
+        ? SITE_ORIGIN
+        : new URL(location.pathname, SITE_ORIGIN).href
+      : url;
   const finalImage = image
     ? image.startsWith("http")
       ? image

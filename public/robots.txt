@@ -1,4 +1,44 @@
+# Robots directives for Fabric Master (https://fabric.dattasable.com)
+# Note: robots.txt guides crawler behavior and is not an access-control mechanism.
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /results
+Disallow: /report
+Disallow: /workspace
+Disallow: /labs
+Disallow: /ai-advisor
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /results
+Disallow: /report
+Disallow: /workspace
+Disallow: /labs
+Disallow: /ai-advisor
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /results
+Disallow: /report
+Disallow: /workspace
+Disallow: /labs
+Disallow: /ai-advisor
+
+# Model-training crawler restricted unless explicitly permitted by site owner
+User-agent: GPTBot
+Disallow: /
+
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /results
+Disallow: /report
+Disallow: /workspace
+Disallow: /labs
+Disallow: /ai-advisor
 
 Sitemap: https://fabric.dattasable.com/sitemap.xml

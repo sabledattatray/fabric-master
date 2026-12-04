@@ -107,10 +107,10 @@ export function Landing() {
   return (
     <div className="landing-page">
       <SEO
-        title="Microsoft Fabric Capacity Planner & Cost Calculator | Fabric Master"
-        description="Plan Microsoft Fabric capacity, estimate regional costs, compare F-SKUs and design data architectures with Fabric Master's free, open-source engineering tools."
+        title="Microsoft Fabric Capacity Planner & Cost Calculator"
+        description="Plan Microsoft Fabric capacity, estimate regional costs, compare F-SKUs and design data architectures with Fabric Master's free open-source tools."
         keywords="Microsoft Fabric capacity planning, Microsoft Fabric engineering tools, Microsoft Fabric architecture planner"
-        url="https://fabric.dattasable.com/"
+        url="https://fabric.dattasable.com"
       />
       <div className="release-strip">
         <span className="release-pill">{tx("v5.0 RELEASE")}</span>

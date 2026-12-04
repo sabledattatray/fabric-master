@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: Fabric Master Capacity Evaluation API
+  version: 5.0.0
+  description: Deterministic Microsoft Fabric capacity sizing and baseline cost estimation API.
+servers:
+  - url: https://fabric.dattasable.com
+  - url: http://localhost:3000
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  service:
+                    type: string
+                  version:
+                    type: string
+  /api/v1/capacity-evaluation:
+    post:
+      summary: Evaluate Microsoft Fabric workload capacity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - dataFactoryInput
+                - sparkComputeInput
+                - powerBiInput
+              properties:
+                dataFactoryInput:
+                  type: object
+                  required: [monthlyPipelines, avgActivities, dataVolumeGb]
+                  properties:
+                    monthlyPipelines:
+                      type: number
+                    avgActivities:
+                      type: number
+                    dataVolumeGb:
+                      type: number
+                sparkComputeInput:
+                  type: object
+                  required: [totalNodes, vCoresPerNode, dailyRuntimeHours]
+                  properties:
+                    totalNodes:
+                      type: number
+                    vCoresPerNode:
+                      type: number
+                    dailyRuntimeHours:
+                      type: number
+                powerBiInput:
+                  type: object
+                  required: [peakConcurrentUsers, queryComplexityScale]
+                  properties:
+                    peakConcurrentUsers:
+                      type: number
+                    queryComplexityScale:
+                      type: number
+      responses:
+        "200":
+          description: Capacity evaluation response
+        "400":
+          description: Validation error

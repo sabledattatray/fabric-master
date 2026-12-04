@@ -602,7 +602,7 @@ For platform governance, connect these checks to the project’s [security and g
     title:
       "Microsoft Fabric Mirroring: Azure SQL, SQLMI, Snowflake, and CDC",
     metaTitle:
-      "Microsoft Fabric Mirroring: CDC, Latency, Storage, and CU Cost",
+      "Microsoft Fabric Mirroring: CDC, Latency & Cost",
     description:
       "Replicate Azure SQL, SQLMI, and Snowflake into OneLake Delta tables with Fabric Mirroring while evaluating CDC latency, storage, and CU cost.",
     keywords: [
@@ -720,7 +720,7 @@ Choose a traditional **Data Factory Copy Job**, **Spark batch ingestion**, or **
     title:
       "Fabric Reserved Capacity vs. Pay-As-You-Go: Pause/Resume and Break-Even Math",
     metaTitle:
-      "Fabric Reserved Capacity vs Pay-As-You-Go: Break-Even FinOps Guide",
+      "Fabric Reserved Capacity vs Pay-As-You-Go Math",
     description:
       "Compare Microsoft Fabric 1-year Reserved Capacity vs. Pay-As-You-Go with pause/resume automation, break-even math, and hybrid SKU splitting.",
     keywords: [
@@ -840,7 +840,7 @@ Run your exact active hours, regional pricing, and split-capacity scenarios in t
     title:
       "OneLake Shortcuts and Cross-Cloud Federation: ADLS Gen2, S3, and Governance",
     metaTitle:
-      "OneLake Shortcuts & Cross-Cloud Federation: ADLS Gen2, S3, GCS",
+      "OneLake Shortcuts: ADLS Gen2, S3 & Governance",
     description:
       "Unify ADLS Gen2, Amazon S3, GCS, and OneLake workspaces with zero-copy OneLake Shortcuts, caching, egress control, and RBAC governance.",
     keywords: [
@@ -953,7 +953,7 @@ When an enterprise manages dozens of domain Lakehouses across Dev, Test, and Pro
     title:
       "Microsoft Fabric Git Integration: Workspace Branching, PBIP, and TMDL",
     metaTitle:
-      "Microsoft Fabric Git Integration: Branching, PBIP, TMDL & CI/CD",
+      "Fabric Git Integration: Branching, PBIP & TMDL",
     description:
       "Scale Microsoft Fabric Git Integration with Azure DevOps or GitHub, feature workspace branching, PBIP/TMDL diffs, and Deployment Pipelines.",
     keywords: [
@@ -1073,7 +1073,7 @@ Not every team needs the exact same CI/CD machinery on day one. Match your promo
     title:
       "Microsoft Fabric Activator: Event-Driven Alerts and Operational Automation",
     metaTitle:
-      "Microsoft Fabric Activator: Event-Driven Alerts & Automation Guide",
+      "Microsoft Fabric Activator: Event Alerts Guide",
     description:
       "Use Microsoft Fabric Activator to monitor Eventstreams, OneLake events, and Power BI visuals, prevent alert storms, and trigger Pipelines.",
     keywords: [

@@ -53,21 +53,17 @@ export function PublicationsHub() {
           : pub.originalUrl,
       })),
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://fabric.dattasable.com" },
-        { "@type": "ListItem", position: 2, name: "Publications", item: "https://fabric.dattasable.com/publications" },
-      ],
-    },
   ];
 
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Microsoft Fabric Technical Publications | Datta Sable | Fabric Master"
-        description="Explore Microsoft Fabric technical publications by Datta Sable, covering Fabric IQ, Power BI semantic models, enterprise architecture, data engineering and governed AI."
+        title="Microsoft Fabric Technical Publications"
+        description="Technical publications by Datta Sable covering Fabric IQ, Power BI semantic models, enterprise architecture, data engineering, and governed AI."
+        breadcrumbs={[
+          { name: "Home", item: "https://fabric.dattasable.com" },
+          { name: "Publications", item: "https://fabric.dattasable.com/publications" },
+        ]}
         url="https://fabric.dattasable.com/publications"
         schema={schema}
       />

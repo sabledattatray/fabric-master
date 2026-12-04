@@ -66,8 +66,8 @@ export function FskuDetailPage() {
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar">
       <SEO
-        title={`Microsoft Fabric ${skuInfo.name} Capacity - Sizing, Pricing & Specs`}
-        description={`Complete specification guide for Microsoft Fabric ${skuInfo.name} (${skuInfo.cu} CUs). Pay-As-You-Go ($${skuInfo.monthlyPayg}/mo) vs 1-Year Reserved ($${skuInfo.monthlyReserved}/mo), Power BI Free user distribution, and Copilot support.`}
+        title={`Fabric ${skuInfo.name} Capacity: Sizing & Pricing`}
+        description={`Specs and pricing for Microsoft Fabric ${skuInfo.name} (${skuInfo.cu} CUs): PAYG ($${skuInfo.monthlyPayg}/mo) vs. 1-Year Reserved ($${skuInfo.monthlyReserved}/mo) & licensing.`}
         keywords={`Microsoft Fabric ${skuInfo.name}, Fabric ${skuInfo.name} Price, Fabric ${skuInfo.name} Specs, Fabric ${skuInfo.cu} CU, Microsoft Fabric ${skuInfo.name} Capacity`}
         url={`https://fabric.dattasable.com/fsku/${skuInfo.slug}`}
         schema={[faqSchema]}

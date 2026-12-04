@@ -31,28 +31,25 @@ export function PublicationCompanion() {
       mainEntityOfPage: { "@type": "WebPage", "@id": companionUrl },
       isBasedOn: pub.originalUrl,
     },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://fabric.dattasable.com" },
-        { "@type": "ListItem", position: 2, name: "Publications", item: "https://fabric.dattasable.com/publications" },
-        { "@type": "ListItem", position: 3, name: pub.title, item: companionUrl },
-      ],
-    },
   ];
 
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="From Power BI Semantic Models to AI Agents: Companion Guide | Fabric Master"
-        description={pub.summary}
+        title="Power BI Semantic Models to AI Agents (Fabric IQ)"
+        description="Engineering companion on governed Power BI semantic models, Microsoft Fabric IQ ontologies, and Model Context Protocol (MCP) AI agents."
         url={companionUrl}
         image={pub.featuredImage}
         imageAlt={pub.featuredImageAlt}
         article
+        articleSection="Enterprise AI & Semantic Models"
         publishedAt={pub.publicationDate}
         modifiedAt={pub.lastReviewedDate}
+        breadcrumbs={[
+          { name: "Home", item: "https://fabric.dattasable.com" },
+          { name: "Publications", item: "https://fabric.dattasable.com/publications" },
+          { name: pub.title, item: companionUrl },
+        ]}
         schema={schema}
       />
       <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">

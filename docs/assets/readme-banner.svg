@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" fill="none">
+  <rect width="1280" height="320" rx="20" fill="#F8FAFC"/>
+  <rect x="1" y="1" width="1278" height="318" rx="19" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="56" y="76" width="84" height="84" rx="18" fill="#0F172A"/>
+  <path d="M78 96C78 93.7909 79.7909 92 82 92H118L111 103H90V110H108L102 120H90V136H78V96Z" fill="#14B8A6"/>
+  <path d="M96 120H116L109 131H96V120Z" fill="#38BDF8"/>
+  <text x="164" y="114" fill="#0F172A" font-family="Segoe UI, system-ui, sans-serif" font-size="40" font-weight="700">Fabric Master</text>
+  <text x="164" y="150" fill="#0F766E" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="600">Plan smarter. Size confidently. Optimize continuously.</text>
+  <text x="56" y="218" fill="#334155" font-family="Segoe UI, system-ui, sans-serif" font-size="20">Independent open-source Microsoft Fabric capacity planning, SKU sizing &amp; FinOps toolkit.</text>
+  <rect x="56" y="246" width="180" height="34" rx="8" fill="#E2E8F0"/>
+  <text x="74" y="268" fill="#0F172A" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">F2 – F2048 Sizing</text>
+  <rect x="250" y="246" width="186" height="34" rx="8" fill="#CCFBF1"/>
+  <text x="268" y="268" fill="#0F766E" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">PAYG vs. Reserved</text>
+  <rect x="450" y="246" width="210" height="34" rx="8" fill="#DBEAFE"/>
+  <text x="468" y="268" fill="#0078D4" font-family="Segoe UI, system-ui, sans-serif" font-size="14" font-weight="600">Architecture &amp; OneLake</text>
+</svg>

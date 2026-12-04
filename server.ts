@@ -2,19 +2,29 @@ import express from "express";
 import path from "path";
 import { existsSync } from "node:fs";
 import { access } from "node:fs/promises";
-import { createServer as createViteServer } from "vite";
 import { calculateCapacity } from "./src/lib/calculator";
 
 async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
-  app.use(express.json());
+  app.disable("x-powered-by");
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    next();
+  });
+  app.use(express.json({ limit: "64kb" }));
 
   // Keep old language-prefixed URLs working, but serve the English site only.
   app.get(/^\/(?:en|es|ja|pt|zh|ru|fr|ko|de)(?:\/|$)/, (req, res) => {
     const target = req.originalUrl.replace(/^\/(?:en|es|ja|pt|zh|ru|fr|ko|de)(?=\/|$)/, "") || "/";
     res.redirect(308, target.startsWith("/") ? target : `/${target}`);
+  });
+
+  app.get("/api/v1/health", (_req, res) => {
+    res.json({ status: "ok", service: "fabric-master", version: "5.0.0" });
   });
 
   // API Route: Calculate Capacity
@@ -29,6 +39,7 @@ async function startServer() {
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",

@@ -188,8 +188,8 @@ flowchart LR
 git clone https://github.com/sabledattatray/fabric-master.git
 cd fabric-master
 
-# 2. Install dependencies
-npm install
+# 2. Install dependencies cleanly
+npm ci
 
 # 3. Start the local development server
 npm run dev
@@ -200,17 +200,18 @@ npm run dev
 Run the complete build and automated quality gates before opening a pull request:
 
 ```bash
-# Build client, sitemap, server bundle, and prerendered static HTML
-npm run build
-
-# Run TypeScript type checking
-npm run lint
-
-# Run all automated verification suites
-npm run test:seo           # 68 prerendered SEO, canonical, JSON-LD & Markdown table checks
-npm run test:readiness     # 35 FinOps math, pricing, smoothing & report parity tests
-npm run test:performance   # Bundle budget & route chunk isolation checks
+npm run typecheck          # TypeScript validation (tsc --noEmit)
+npm run build              # Client, sitemap, server bundle & 67-route SSR prerendering
+npm test                   # Runs test:seo (69), test:performance (5) & test:readiness (35)
 ```
+
+---
+
+## Documentation, API & Governance
+
+- **Documentation Hub:** [`docs/README.md`](docs/README.md) · [`docs/methodology/capacity-sizing.md`](docs/methodology/capacity-sizing.md) · [`docs/methodology/pricing.md`](docs/methodology/pricing.md)
+- **REST API:** [`docs/api/README.md`](docs/api/README.md) · [`docs/api/openapi.yaml`](docs/api/openapi.yaml) (`POST /api/v1/capacity-evaluation`, `GET /api/v1/health`)
+- **Governance & Support:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md) · [`SUPPORT.md`](SUPPORT.md) · [`ROADMAP.md`](ROADMAP.md) · [`CHANGELOG.md`](CHANGELOG.md)
 
 ---
 
@@ -220,8 +221,8 @@ Contributions, bug reports, and FinOps methodology improvements are welcome:
 
 1. Fork the repository and create a focused feature branch (`git checkout -b feat/your-improvement`).
 2. Keep changes grounded in verifiable Microsoft Fabric behavior and official Microsoft Learn references.
-3. Ensure `npm run build`, `npm run lint`, `npm run test:seo`, `npm run test:readiness`, and `npm run test:performance` all pass.
-4. Open a Pull Request describing the problem, approach, and verification results.
+3. Ensure `npm run typecheck`, `npm run build`, and `npm test` all pass.
+4. Open a Pull Request using the repository PR template.
 
 ---
 
@@ -233,8 +234,10 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 <div align="center">
 
-**Built by [Datta Sable](https://dattasable.com)** — Data Platform Architect & Microsoft Fabric Engineer
+**Built by [Datta Sable](https://dattasable.com)** — Independent BI & Automation Consultant
 
 [Website](https://dattasable.com) · [Fabric Master](https://fabric.dattasable.com) · [LinkedIn](https://www.linkedin.com/in/dattasable/) · [GitHub](https://github.com/sabledattatray)
+
+<sub>Fabric Master is an independent open-source planning and educational toolkit. It is not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft Fabric and Power BI are trademarks of their respective owners. Capacity recommendations, pricing estimates, and forecasts are provided for planning purposes and should be validated against official Microsoft documentation and actual workload telemetry before production decisions are made.</sub>
 
 </div>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Fabric Master Documentation
+    url: https://fabric.dattasable.com/docs
+    about: Read guides on Fabric capacities, throttling, Spark, and FinOps before opening an issue.
+  - name: Methodology & Official Sources
+    url: https://fabric.dattasable.com/methodology
+    about: Inspect formulas, regional pricing baselines, and Microsoft Learn citations.
