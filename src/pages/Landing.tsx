@@ -449,8 +449,8 @@ export function Landing() {
                   alt: "Microsoft Fabric Capacity Estimation Guide diagram",
                 },
                 {
-                  src: "/images/blog/fabric-throttling-smoothing-metrics.webp",
-                  alt: "Microsoft Fabric Capacity Units, smoothing windows, and licensing separation",
+                  src: "/images/docs/understanding-fabric-capacities.webp",
+                  alt: "Microsoft Fabric Capacity Units Explained diagram",
                 },
                 {
                   src: "/images/blog/fabric-spark-environments-libraries.webp",

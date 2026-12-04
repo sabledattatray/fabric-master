@@ -27,6 +27,8 @@ const SOURCE_ARTICLES: Article[] = [
     title: "Understanding Microsoft Fabric Capacities (SKUs)",
     description: "A deep dive into Fabric SKUs, Capacity Units (CUs), and how they relate to computing power.",
     category: "Get started",
+    featuredImage: "/images/docs/understanding-fabric-capacities.webp",
+    imageAlt: "Microsoft Fabric Capacity Units Explained diagram",
     content: "## The Anatomy of a Fabric SKU\n\nMicrosoft Fabric is licensed through Capacities, which are pools of resources that power all Fabric experiences. These are measured in Capacity Units (CUs).\n\n### The F-SKU Lineup\n\n- **F2 (2 CUs):** Entry-level, ideal for small PoCs.\n- **F64 (64 CUs):** The sweet spot for many enterprises, unlocking Power BI Free user consumption and Copilot features.\n- **F2048 (2048 CUs):** For massive, enterprise-scale data workloads.\n\n### Pay-As-You-Go vs. Reserved Instances\n\nFabric offers flexible billing. Pay-As-You-Go allows you to pause and resume capacity to save costs. Reserved Instances (1-year commitment) provide significant discounts (roughly 41% off) but require continuous uptime.\n\nUse Fabric Master's Pricing Matrices to compare these costs in real-time."
   },
   {
