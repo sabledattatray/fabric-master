@@ -221,7 +221,7 @@ export function Dashboard() {
               background: #ffffff !important;
               background-color: #ffffff !important;
               color: #0f172a !important;
-              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+              font-family: "Segoe UI", system-ui !important;
               margin: 0 !important;
               padding: 0 !important;
             }
@@ -1280,6 +1280,88 @@ export function Dashboard() {
 
             {/* Right Column - Sidebar (Span 4) */}
             <div className="lg:col-span-4 space-y-8 print:w-full print:mt-8">
+              {/* Report Settings (Hidden in Print) */}
+              <div className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 shadow-sm print:hidden">
+                <h3 className="text-sm font-semibold border-b border-[#30363d] pb-2 mb-4 text-[#e6edf3]">
+                  {t("Report Customization")}
+                </h3>
+                <p className="text-xs text-[#8b949e] mb-4">
+                  {t("Add details to personalize the exported PDF report.")}
+                </p>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
+                      {t("Company Name")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. Contoso Ltd.")}
+                      className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
+                      value={reportDetails.companyName}
+                      onChange={(e) =>
+                        setReportDetails({
+                          ...reportDetails,
+                          companyName: e.target.value,
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
+                      {t("Project Name")}
+                    </label>
+                    <input
+                      type="text"
+                      placeholder={t("e.g. Data Estate Migration")}
+                      className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
+                      value={reportDetails.projectName}
+                      onChange={(e) =>
+                        setReportDetails({
+                          ...reportDetails,
+                          projectName: e.target.value,
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
+                        {t("Environment")}
+                      </label>
+                      <input
+                        type="text"
+                        placeholder={t("e.g. Production")}
+                        className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
+                        value={reportDetails.environment}
+                        onChange={(e) =>
+                          setReportDetails({
+                            ...reportDetails,
+                            environment: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
+                        {t("Consultant Name")}
+                      </label>
+                      <input
+                        type="text"
+                        placeholder={t("Your name")}
+                        className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
+                        value={reportDetails.consultantName}
+                        onChange={(e) =>
+                          setReportDetails({
+                            ...reportDetails,
+                            consultantName: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* Scores */}
               <div className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 shadow-sm space-y-6 print:shadow-none print:border print:break-inside-avoid">
                 <div>
@@ -1517,88 +1599,6 @@ export function Dashboard() {
                         "Your workload has sufficient headroom, so throttling is extremely unlikely.",
                       )}
                 </p>
-              </div>
-
-              {/* Report Settings (Hidden in Print) */}
-              <div className="bg-[#0d1117] border border-[#30363d] rounded-xl p-6 shadow-sm print:hidden">
-                <h3 className="text-sm font-semibold border-b border-[#30363d] pb-2 mb-4 text-[#e6edf3]">
-                  {t("Report Customization")}
-                </h3>
-                <p className="text-xs text-[#8b949e] mb-4">
-                  {t("Add details to personalize the exported PDF report.")}
-                </p>
-                <div className="space-y-3">
-                  <div>
-                    <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
-                      {t("Company Name")}
-                    </label>
-                    <input
-                      type="text"
-                      placeholder={t("e.g. Contoso Ltd.")}
-                      className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
-                      value={reportDetails.companyName}
-                      onChange={(e) =>
-                        setReportDetails({
-                          ...reportDetails,
-                          companyName: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
-                      {t("Project Name")}
-                    </label>
-                    <input
-                      type="text"
-                      placeholder={t("e.g. Data Estate Migration")}
-                      className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
-                      value={reportDetails.projectName}
-                      onChange={(e) =>
-                        setReportDetails({
-                          ...reportDetails,
-                          projectName: e.target.value,
-                        })
-                      }
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
-                        {t("Environment")}
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={t("e.g. Production")}
-                        className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
-                        value={reportDetails.environment}
-                        onChange={(e) =>
-                          setReportDetails({
-                            ...reportDetails,
-                            environment: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-medium text-[#c9d1d9] mb-1">
-                        {t("Consultant Name")}
-                      </label>
-                      <input
-                        type="text"
-                        placeholder={t("Your name")}
-                        className="w-full bg-[#161b22] border border-[#30363d] rounded-xl px-3 py-1.5 text-sm text-[#c9d1d9] focus:outline-none focus:border-[#58a6ff]"
-                        value={reportDetails.consultantName}
-                        onChange={(e) =>
-                          setReportDetails({
-                            ...reportDetails,
-                            consultantName: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                  </div>
-                </div>
               </div>
 
               {/* Share & Export Report Cover */}
