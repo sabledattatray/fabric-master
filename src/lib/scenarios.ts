@@ -304,8 +304,13 @@ export function resetScenarioToDefault(id: string): Scenario | null {
   return resetScenario;
 }
 
+const MAX_SCENARIO_IMPORT_BYTES = 512 * 1024; // 512 KB safety limit
+
 export function importScenarioFromJSON(jsonString: string): { success: boolean; scenario?: Scenario; error?: string } {
   try {
+    if (typeof jsonString !== "string" || jsonString.length > MAX_SCENARIO_IMPORT_BYTES) {
+      return { success: false, error: "Import payload exceeds the 512 KB maximum size limit." };
+    }
     const rawParsed = JSON.parse(jsonString);
     if (!rawParsed || typeof rawParsed !== "object") {
       return { success: false, error: "Invalid JSON format: payload must be a JSON object." };
