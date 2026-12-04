@@ -1,390 +1,171 @@
-# ⚡ Fabric Master
-
 <div align="center">
 
-### **The Open-Source Microsoft Fabric Capacity Planning Platform**
+<img src="public/images/blog/fabric-master-cover.webp" alt="Fabric Master — Open-Source Microsoft Fabric Engineering & FinOps Platform" width="760" />
 
-**Plan Capacity • Estimate Pricing • Compare SKUs • Optimize Costs • Generate Executive Reports**
+# Fabric Master
+
+### Open-Source Microsoft Fabric Capacity Planning, Architecture & FinOps Workbench
+
+**Size Capacities • Model F-SKU Pricing • Design OneLake Topologies • Audit Telemetry • Export Executive Reports**
 
 <p>
-<a href="https://fabric.dattasable.com"><strong>🌐 Live Demo</strong></a> •
-<a href="https://fabric.dattasable.com/documentation"><strong>📚 Documentation</strong></a> •
-<a href="https://github.com/sabledattatray/fabric-master"><strong>⭐ Star on GitHub</strong></a>
+  <a href="https://fabric.dattasable.com"><strong>Live Application</strong></a> ·
+  <a href="https://fabric.dattasable.com/docs"><strong>Documentation</strong></a> ·
+  <a href="https://fabric.dattasable.com/blog"><strong>Engineering Blog</strong></a> ·
+  <a href="https://fabric.dattasable.com/methodology"><strong>Methodology</strong></a>
 </p>
 
 <p>
-<img src="https://img.shields.io/github/license/sabledattatray/fabric-master?style=for-the-badge" />
-<img src="https://img.shields.io/github/stars/sabledattatray/fabric-master?style=for-the-badge" />
-<img src="https://img.shields.io/github/forks/sabledattatray/fabric-master?style=for-the-badge" />
-<img src="https://img.shields.io/github/last-commit/sabledattatray/fabric-master?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Microsoft-Fabric-742774?style=for-the-badge&logo=microsoft" />
-<img src="https://img.shields.io/badge/License-MIT-success?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/React-19-0078D4?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.8" />
+  <img src="https://img.shields.io/badge/Vite-6.2-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 6" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4.1-0F766E?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
+  <img src="https://img.shields.io/github/license/sabledattatray/fabric-master?style=for-the-badge&color=0F766E" alt="MIT License" />
+  <img src="https://img.shields.io/github/stars/sabledattatray/fabric-master?style=for-the-badge&color=0078D4" alt="GitHub Stars" />
 </p>
-
-> ⭐ **If Fabric Master helps you size or optimize your Microsoft Fabric environment, please consider starring this repository.**
 
 </div>
 
 ---
 
-# 🚀 Live Application
+## Overview
 
-### 🌐 https://fabric.dattasable.com
+**Fabric Master** is a deterministic, open-source engineering and FinOps workbench for **Microsoft Fabric**. Instead of treating capacity planning as a single-multiplier spreadsheet exercise, it models workload concurrency, smoothing and throttling behavior, regional F-SKU pricing, 1-year Reserved Capacity break-even thresholds, and OneLake storage topologies in one cohesive interface.
 
-Fabric Master is a modern, open-source Microsoft Fabric planning platform designed to help architects, consultants, BI engineers, and enterprises make informed capacity decisions before investing in Microsoft Fabric.
-
-Unlike simple pricing calculators, Fabric Master performs intelligent workload analysis to recommend the optimal Fabric SKU while estimating costs, forecasting growth, identifying throttling risks, and generating professional executive reports.
+Designed for **Data Platform Architects, Microsoft Fabric Engineers, FinOps Leads, and Consulting Teams**, every calculation is deterministic, auditable against official Microsoft Learn documentation, and exportable to branded executive HTML/PDF and CSV reports.
 
 ---
 
-# ✨ Why Fabric Master?
+## Platform Modules
 
-Planning Microsoft Fabric capacity is challenging.
-
-Questions such as:
-
-* Which Fabric SKU should I purchase?
-* Will F32 be enough?
-* Should I choose Reserved Capacity?
-* How much can I save annually?
-* Will Spark workloads throttle Power BI?
-* When should I upgrade?
-
-normally require manual calculations, Microsoft documentation, and spreadsheet models.
-
-Fabric Master automates this entire process in seconds.
+| Domain | Module | Live Route | What It Solves |
+| :--- | :--- | :--- | :--- |
+| **Sizing & Workloads** | **Capacity Wizard & Calculator** | [`/wizard`](https://fabric.dattasable.com/wizard) · [`/calculator`](https://fabric.dattasable.com/calculator) | Translates Spark, Data Factory, Warehouse, Lakehouse, and Power BI workloads into CU demand and recommended F-SKUs (`F2`–`F2048`). |
+| **Workload Estimators** | **Spark & Power BI Planners** | [`/spark-estimator`](https://fabric.dattasable.com/spark-estimator) · [`/powerbi-capacity`](https://fabric.dattasable.com/powerbi-capacity) | Isolates notebook concurrency, vCore/CU ratios, Direct Lake vs. Import framing, and interactive user peaks. |
+| **FinOps & Pricing** | **Cost, Regional & Reserved** | [`/cost-calculator`](https://fabric.dattasable.com/cost-calculator) · [`/pricing`](https://fabric.dattasable.com/pricing) · [`/reserved-savings`](https://fabric.dattasable.com/reserved-savings) | Models PAYG vs. 1-year Reserved break-even utilization (~59.5% threshold), pause/resume schedules, and multi-currency Azure rates. |
+| **Executive Economics** | **TCO & Report Builder** | [`/tco`](https://fabric.dattasable.com/tco) · [`/report`](https://fabric.dattasable.com/report) | Compares 3-year total cost of ownership and generates client-ready reports with company/project branding. |
+| **Architecture** | **Architecture & OneLake** | [`/architecture/planner`](https://fabric.dattasable.com/architecture/planner) · [`/architecture/onelake`](https://fabric.dattasable.com/architecture/onelake) | Interactive node-based blueprint validation (source, ingestion, storage, governance) and OneLake Shortcut federation design. |
+| **Migration** | **Migration Planner** | [`/migration-planner`](https://fabric.dattasable.com/migration-planner) | Maps Synapse, Databricks, Snowflake, or Power BI Premium estates onto target Fabric workspaces and F-SKU tiers. |
+| **Operations** | **Observability & AI Advisor** | [`/observability`](https://fabric.dattasable.com/observability) · [`/ai-advisor`](https://fabric.dattasable.com/ai-advisor) | Ingests Fabric Capacity Metrics CSV/JSON exports, detects smoothing/throttling risk, and generates grounded architecture guidance. |
+| **Knowledge Hub** | **Docs, Blog & Glossary** | [`/docs`](https://fabric.dattasable.com/docs) · [`/blog`](https://fabric.dattasable.com/blog) · [`/glossary`](https://fabric.dattasable.com/glossary) | 15 long-form engineering articles (1,500+ words each), F-SKU comparisons, and verifiable Microsoft Learn source citations. |
 
 ---
 
-# 🎯 Features
+## Architecture & Build Pipeline
 
-## 🧮 Capacity Assessment
+Fabric Master pairs an interactive **React 19** client workbench with a **build-time static prerendering & SEO verification pipeline** so every public documentation, comparison, and blog route ships as crawlable, zero-layout-shift HTML.
 
-Estimate Capacity Units (CU) using real workload characteristics.
-
-* Data Factory Pipelines
-* Spark Compute
-* Power BI
-* Warehouses
-* Lakehouses
-* Interactive Reports
-* Concurrent Users
-
----
-
-## 💰 Microsoft Fabric Cost Calculator
-
-Estimate:
-
-* Hourly Cost
-* Daily Cost
-* Monthly Cost
-* Annual Cost
-* Reserved Capacity Savings
-
----
-
-## 📈 Growth Forecast
-
-Predict future capacity requirements.
-
-* 6 Months
-* 1 Year
-* 2 Years
-* Upgrade Timeline
-* Future SKU Recommendation
-
----
-
-## 🤖 AI Capacity Consultant
-
-Receive intelligent recommendations including:
-
-* Best Fabric SKU
-* Capacity Headroom
-* Performance Analysis
-* Throttling Risk
-* Cost Optimization
-* Reserved Capacity ROI
-* Executive Summary
-
----
-
-## 📄 Professional PDF Reports
-
-Generate branded enterprise reports containing:
-
-* Executive Summary
-* Capacity Health
-* Pricing Breakdown
-* Growth Forecast
-* AI Insights
-* Methodology
-* Executive Recommendation
-* Company Branding
-* Project Details
-
-Perfect for consultants, enterprise architects, and customer presentations.
-
----
-
-## ⚡ Additional Tools
-
-Fabric Master includes:
-
-* Capacity Calculator
-* Cost Calculator
-* Reserved Savings Calculator
-* Spark CU Estimator
-* Power BI Capacity Planner
-* Pricing Matrices
-* SKU Comparison Guides
-* Documentation Hub
-
----
-
-# 🌍 Internationalization
-
-Fabric Master supports multiple languages.
-
-* 🇺🇸 English
-* 🇪🇸 Spanish
-* 🇩🇪 German
-* 🇫🇷 French
-* 🇷🇺 Russian
-* 🇵🇹 Portuguese
-* 🇯🇵 Japanese
-* 🇰🇷 Korean
-* 🇨🇳 Chinese
-
-Built using a scalable internationalization architecture for global teams.
-
----
-
-# 📸 Screenshots
-
-> Replace these placeholders with actual screenshots from your application.
-
+```mermaid
+flowchart LR
+  A["Deterministic Engines<br/>(Pricing, CU Sizing, Smoothing, TCO)"] --> B["React 19 + TypeScript App<br/>(Vite 6 + Tailwind CSS 4)"]
+  B --> C["Sitemap Generator<br/>(67 Indexable Routes)"]
+  C --> D["SSR Prerenderer<br/>(scripts/prerender.mjs)"]
+  D --> E["Verified Static Dist<br/>(SEO, Readiness & Bundle Gates)"]
 ```
-Homepage
 
-Capacity Calculator
+### UI/UX & Engineering Highlights
+- **Zero-dependency deterministic math:** Pricing, reservation break-even curves, headroom buffers, and 24-hour background smoothing calculations run deterministically in TypeScript with parity tests.
+- **Responsive editorial reading experience:** Blog articles render GitHub-Flavored Markdown (`remark-gfm`) tables, deterministic heading anchors, smooth-scrolling Table of Contents with `IntersectionObserver` active-section tracking, and 16:9 WebP hero media.
+- **Technical SEO by default:** Build-time prerendering injects canonical tags, Open Graph & Twitter Card metadata, `BlogPosting` + `BreadcrumbList` + `SoftwareApplication` JSON-LD schemas, and enforces `< 500 KB` uncompressed main entry bundle budgets.
 
-AI Capacity Assessment
+---
 
-Pricing Calculator
+## Technology Stack
 
-Executive PDF Report
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 19, TypeScript 5.8, Vite 6, Tailwind CSS 4, Motion, Lucide Icons |
+| **Visualization & Markdown** | Recharts 3, `react-markdown` + `remark-gfm`, custom SVG/Canvas diagrams |
+| **Routing & Metadata** | React Router 7, `react-helmet-async`, build-time SSR prerendering (`esbuild` + `scripts/prerender.mjs`) |
+| **Server & Validation** | Node.js, Express 4, Zod 4 |
+| **Quality & Testing** | Node Test Runner (`test:seo`, `test:readiness`, `test:performance`), TypeScript (`tsc --noEmit`) |
 
-Documentation Hub
+---
 
-SKU Comparison
+## Project Structure
 
-Growth Forecast
+```text
+├── public/
+│   ├── images/blog/          # Light-theme 16:9 WebP featured banners & docs visuals
+│   └── sitemap.xml           # Generated indexable Category A routes
+├── scripts/
+│   ├── prerender.mjs         # Static HTML prerenderer for all sitemap routes
+│   └── test-readiness.mjs    # 35 deterministic calculation, schema & FinOps parity tests
+├── src/
+│   ├── components/           # Layout, Navigation, SEO, Report & interactive UI primitives
+│   ├── data/                 # F-SKU catalogs, regional pricing, docs & 15 engineering blogs
+│   ├── lib/                  # Capacity math, smoothing simulation, telemetry & export engines
+│   ├── pages/                # Route views (Calculators, Planners, Observability, Blog, Docs)
+│   └── styles/               # Design tokens & responsive editorial/workbench CSS
+├── tests/
+│   ├── seo-build.test.mjs    # 68 assertions validating prerendered meta, schema & HTML
+│   └── performance-build.test.mjs # Route code-splitting & bundle budget enforcement
+├── generate-sitemap.js       # Builds sitemap.xml excluding noindex utility routes
+└── server.ts                 # Express server for local full-stack execution & API routes
 ```
 
 ---
 
-# 🏗 Built For
+## Getting Started
 
-Fabric Master is designed for:
+### Prerequisites
+- **Node.js 20+** (LTS recommended)
+- **npm 10+**
 
-* Microsoft Fabric Engineers
-* Data Engineers
-* Analytics Engineers
-* BI Developers
-* Solution Architects
-* Enterprise Architects
-* Microsoft Partners
-* Consulting Companies
-* FinOps Teams
-* CIOs evaluating Microsoft Fabric
-
----
-
-# 🛠 Technology Stack
-
-## Frontend
-
-* React 18
-* TypeScript
-* Tailwind CSS
-* Vite
-* Lucide Icons
-
-## Backend
-
-* Node.js
-* Express
-* Vercel Serverless Functions
-
-## Validation
-
-* Zod
-
-## Content language
-
-* English-only interface and content
-
-## Deployment
-
-* Vercel
-* Cloudflare
-* GitHub Actions
-
----
-
-# 🚀 Getting Started
-
-## Prerequisites
-
-* Node.js 18+
-* npm or yarn
-
-## Clone Repository
+### Local Development
 
 ```bash
+# 1. Clone the repository
 git clone https://github.com/sabledattatray/fabric-master.git
 cd fabric-master
-```
 
-## Install
-
-```bash
+# 2. Install dependencies
 npm install
-```
 
-## Run Development Server
-
-```bash
+# 3. Start the local development server
 npm run dev
 ```
 
-## Build Production
+### Production Build & Verification Suite
+
+Run the complete build and automated quality gates before opening a pull request:
 
 ```bash
+# Build client, sitemap, server bundle, and prerendered static HTML
 npm run build
+
+# Run TypeScript type checking
+npm run lint
+
+# Run all automated verification suites
+npm run test:seo           # 68 prerendered SEO, canonical, JSON-LD & Markdown table checks
+npm run test:readiness     # 35 FinOps math, pricing, smoothing & report parity tests
+npm run test:performance   # Bundle budget & route chunk isolation checks
 ```
 
 ---
 
-# 📡 API
+## Contributing
 
-## Capacity Assessment
+Contributions, bug reports, and FinOps methodology improvements are welcome:
 
-```
-POST /api/v1/capacity-evaluation
-```
-
-Evaluates workload requirements and recommends the optimal Microsoft Fabric Capacity SKU.
-
-Returns:
-
-* Recommended SKU
-* Estimated Capacity Units
-* Pricing Analysis
-* Reserved Savings
-* Growth Forecast
-* Capacity Health
-* AI Recommendations
+1. Fork the repository and create a focused feature branch (`git checkout -b feat/your-improvement`).
+2. Keep changes grounded in verifiable Microsoft Fabric behavior and official Microsoft Learn references.
+3. Ensure `npm run build`, `npm run lint`, `npm run test:seo`, `npm run test:readiness`, and `npm run test:performance` all pass.
+4. Open a Pull Request describing the problem, approach, and verification results.
 
 ---
 
-# 📚 Documentation
+## License
 
-Documentation is available at
-
-https://fabric.dattasable.com/documentation
-
-Topics include:
-
-* Getting Started
-* Capacity Units
-* Microsoft Fabric Pricing
-* Spark Optimization
-* Power BI Capacity
-* Reserved Capacity
-* Throttling
-* Architecture
-* Migration Guides
-* FinOps Best Practices
-
----
-
-# 🛣 Roadmap
-
-Upcoming features include:
-
-* AI Cost Optimization Assistant
-* Capacity History
-* Team Workspaces
-* Saved Assessments
-* Shareable Reports
-* Public Report Links
-* REST API SDK
-* Terraform Integration
-* Azure Cost Management Integration
-* Power BI Embedded Analysis
-* Microsoft Fabric Monitoring Dashboard
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Push your branch
-5. Open a Pull Request
-
-If you find a bug or have a feature request, please open an Issue.
-
----
-
-# 📄 License
-
-Distributed under the MIT License.
-
-See the LICENSE file for more information.
-
----
-
-# 👨💻 About the Author
-
-## Datta Sable
-
-Microsoft Fabric Engineer • Data Platform Architect • Open Source Developer
-
-Building enterprise-grade tools for Microsoft Fabric, Business Intelligence, AI, Data Engineering, and Modern SaaS Platforms.
-
-🌐 Website
-
-https://dattasable.com
-
-🚀 Fabric Master
-
-https://fabric.dattasable.com
-
-💼 LinkedIn
-
-https://linkedin.com/in/dattasable
-
-⭐ GitHub
-
-https://github.com/sabledattatray
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
 
 ---
 
 <div align="center">
 
-## ⭐ Star this repository if Fabric Master helped you.
+**Built by [Datta Sable](https://dattasable.com)** — Data Platform Architect & Microsoft Fabric Engineer
 
-**Built with ❤️ by Datta Sable**
-
-**Making Microsoft Fabric Capacity Planning easier for everyone.**
-
-🌐 https://fabric.dattasable.com
+[Website](https://dattasable.com) · [Fabric Master](https://fabric.dattasable.com) · [LinkedIn](https://www.linkedin.com/in/dattasable/) · [GitHub](https://github.com/sabledattatray)
 
 </div>
