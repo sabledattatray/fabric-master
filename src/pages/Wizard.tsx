@@ -189,9 +189,9 @@ export function Wizard() {
             {currentStep === 2 && <Step3PowerBI />}
             {currentStep === 3 && <Step4Existing />}
 
-            <p className="text-xs text-[#8b949e] border border-[#30363d] rounded-lg p-3 bg-[#161b22]/60">
+            <p className="text-xs text-[var(--color-text-secondary)] border border-[var(--color-border)] rounded-lg p-3.5 bg-[var(--color-surface-elevated)] leading-relaxed">
               Other Fabric workloads (Data Warehouse, Real-Time Intelligence, Data Science, and Copilot) do not have fixed universal CU conversion rates; model them via pilot telemetry in{" "}
-              <Link to="/observability" className="text-[#58a6ff] underline">Capacity Observability</Link>.
+              <Link to="/observability" className="font-semibold text-[var(--color-accent-primary)] underline">Capacity Observability</Link>.
             </p>
 
             <div className="mt-12 flex items-center justify-between pt-6">
