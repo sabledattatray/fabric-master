@@ -51,6 +51,73 @@ Designed for **Data Platform Architects, Microsoft Fabric Engineers, FinOps Lead
 
 ---
 
+## Interface Showcase (HD)
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://fabric.dattasable.com/">
+        <img src="docs/screenshots/01-home-workbench.png" alt="Fabric Master — Landing & Interactive Capacity Overview" width="100%" />
+      </a>
+      <br />
+      <strong>Platform Overview &amp; Live Capacity Curve</strong>
+      <br />
+      <sub>Interactive F-SKU explorer comparing PAYG vs. 1-Year Reserved rates</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://fabric.dattasable.com/workspace">
+        <img src="docs/screenshots/02-capacity-calculator.png" alt="Fabric Master — Unified Engineering Workspace" width="100%" />
+      </a>
+      <br />
+      <strong>Unified Engineering Workspace</strong>
+      <br />
+      <sub>Multi-scenario CU sizing, headroom buffering &amp; F64+ licensing threshold analysis</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://fabric.dattasable.com/cost-calculator">
+        <img src="docs/screenshots/03-cost-calculator.png" alt="Fabric Master — Microsoft Fabric Cost Calculator" width="100%" />
+      </a>
+      <br />
+      <strong>FinOps Cost &amp; Reserved Savings Matrix</strong>
+      <br />
+      <sub>Hourly, monthly &amp; annual PAYG vs. 1-Year Reserved ROI breakdown</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://fabric.dattasable.com/architecture/planner">
+        <img src="docs/screenshots/04-architecture-planner.png" alt="Fabric Master — Interactive Architecture Planner" width="100%" />
+      </a>
+      <br />
+      <strong>Architecture Design Studio</strong>
+      <br />
+      <sub>Medallion reference blueprints with live structural validation &amp; SVG/JSON export</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://fabric.dattasable.com/observability">
+        <img src="docs/screenshots/05-observability.png" alt="Fabric Master — Capacity Observability & Diagnostics" width="100%" />
+      </a>
+      <br />
+      <strong>Capacity Observability &amp; Smoothing Diagnostics</strong>
+      <br />
+      <sub>100% client-side telemetry ingestion, 24h smoothing peaks &amp; throttling detection</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://fabric.dattasable.com/blog">
+        <img src="docs/screenshots/06-engineering-blog.png" alt="Fabric Master — Microsoft Fabric Engineering Blog" width="100%" />
+      </a>
+      <br />
+      <strong>Engineering Blog &amp; Field Notes</strong>
+      <br />
+      <sub>15 deep-dive technical guides with GFM tables, active TOC &amp; Microsoft Learn citations</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Architecture & Build Pipeline
 
 Fabric Master pairs an interactive **React 19** client workbench with a **build-time static prerendering & SEO verification pipeline** so every public documentation, comparison, and blog route ships as crawlable, zero-layout-shift HTML.
@@ -85,6 +152,8 @@ flowchart LR
 ## Project Structure
 
 ```text
+├── docs/
+│   └── screenshots/          # HD 1440×900 workbench & UI showcase screenshots
 ├── public/
 │   ├── images/blog/          # Light-theme 16:9 WebP featured banners & docs visuals
 │   └── sitemap.xml           # Generated indexable Category A routes
