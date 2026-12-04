@@ -11,10 +11,10 @@
 | Check | Command | Before (Baseline) | After (`feat/v5-prd`) |
 |---|---|---|---|
 | TypeScript | `npm run lint` | PASS | **PASS** (0 errors) |
-| Production Build + Prerender | `npm run build` | — | **PASS** (73 routes prerendered, 0 errors) |
+| Production Build + Prerender | `npm run build` | — | **PASS** (79 routes prerendered, 0 errors) |
 | Readiness & Regression Suite | `npm run test:readiness` | 29/29 PASS | **33/33 PASS** |
-| SEO Build Validation | `npm run test:seo` | 41/51 (10 FAIL) | **51/51 PASS** |
-| Performance Bundle Budget | `npm run test:performance` | 4/5 (1 FAIL: `504,967` B) | **5/5 PASS** (`270.08` kB `< 500` kB) |
+| SEO Build Validation | `npm run test:seo` | 41/51 (10 FAIL) | **57/57 PASS** |
+| Performance Bundle Budget | `npm run test:performance` | 4/5 (1 FAIL: `504,967` B) | **5/5 PASS** (`273.72` kB `< 500` kB) |
 
 ---
 

@@ -45,6 +45,12 @@ const indexableStaticRoutes = [
   { url: 'observability', priority: '0.9', changefreq: 'monthly' },
   { url: 'docs', priority: '0.8', changefreq: 'weekly' },
   { url: 'blog', priority: '0.9', changefreq: 'weekly', lastmod: TODAY },
+  { url: 'methodology', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'glossary', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'tco', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'migration-planner', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'changelog', priority: '0.6', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'roadmap', priority: '0.6', changefreq: 'monthly', lastmod: TODAY },
   { url: 'about', priority: '0.7', changefreq: 'monthly' }
 ];
 

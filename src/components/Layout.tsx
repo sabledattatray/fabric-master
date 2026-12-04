@@ -21,6 +21,11 @@ import {
   Command,
   ShieldCheck,
   FileText,
+  Compass,
+  TrendingUp,
+  History,
+  Map,
+  User,
 } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { FabricMasterLogo } from "./FabricMasterLogo";
@@ -32,18 +37,16 @@ const navigationGroups = [
     items: [
       { name: "Home", href: "/", icon: Home },
       { name: "Engineering Workspace", href: "/workspace", icon: Layers },
-      { name: "Blog", href: "/blog", icon: FileText },
+      { name: "Changelog", href: "/changelog", icon: History },
     ],
   },
   {
-    title: "Plan & optimize",
+    title: "Capacity Planning",
     items: [
       { name: "Capacity Calculator", href: "/wizard", icon: Calculator },
-      { name: "Cost Estimator", href: "/cost-calculator", icon: DollarSign },
       { name: "Spark CU Estimator", href: "/spark-estimator", icon: Zap },
       { name: "Power BI Capacity", href: "/power-bi-capacity", icon: Activity },
-      { name: "F-SKU Comparison", href: "/fsku-comparisons", icon: GitCompare },
-      { name: "Reserved Savings", href: "/reserved-savings", icon: DollarSign },
+      { name: "Capacity Comparison", href: "/fsku-comparisons", icon: GitCompare },
     ],
   },
   {
@@ -59,20 +62,49 @@ const navigationGroups = [
         href: "/architecture/onelake",
         icon: GitCompare,
       },
+      {
+        name: "Migration Planner",
+        href: "/migration-planner",
+        icon: Compass,
+      },
     ],
   },
   {
-    title: "Explore",
+    title: "FinOps",
+    items: [
+      { name: "Cost Calculator", href: "/cost-calculator", icon: DollarSign },
+      { name: "Regional Pricing", href: "/pricing", icon: DollarSign },
+      { name: "Reserved Savings", href: "/reserved-savings", icon: TrendingUp },
+      { name: "Total Cost of Ownership", href: "/tco", icon: Calculator },
+    ],
+  },
+  {
+    title: "Operations",
     items: [
       {
         name: "Capacity Observability",
         href: "/observability",
         icon: Activity,
       },
-      { name: "AI Advisor", href: "/ai-advisor", icon: Bot },
+      { name: "Engineering Advisor", href: "/ai-advisor", icon: Bot },
       { name: "Labs & Experiments", href: "/labs", icon: Beaker },
-      { name: "Documentation Hub", href: "/docs", icon: BookOpen },
+    ],
+  },
+  {
+    title: "Knowledge",
+    items: [
+      { name: "Documentation", href: "/docs", icon: BookOpen },
+      { name: "Engineering Blog", href: "/blog", icon: FileText },
+      { name: "Engineering Glossary", href: "/glossary", icon: BookOpen },
+      { name: "Methodology & Sources", href: "/methodology", icon: ShieldCheck },
+    ],
+  },
+  {
+    title: "Community",
+    items: [
+      { name: "Roadmap", href: "/roadmap", icon: Map },
       { name: "Open Source", href: "/resources/open-source", icon: Github },
+      { name: "About the Creator", href: "/about", icon: User },
     ],
   },
 ];

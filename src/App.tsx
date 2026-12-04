@@ -39,6 +39,12 @@ const AIAdvisor = lazy(() => import("./pages/AIAdvisor").then((page) => ({ defau
 const ResourcesOpenSource = lazy(() => import("./pages/ResourcesOpenSource").then((page) => ({ default: page.ResourcesOpenSource })));
 const Workspace = lazy(() => import("./pages/Workspace").then((page) => ({ default: page.Workspace })));
 const Observability = lazy(() => import("./pages/Observability").then((page) => ({ default: page.Observability })));
+const Methodology = lazy(() => import("./pages/Methodology").then((page) => ({ default: page.Methodology })));
+const Glossary = lazy(() => import("./pages/Glossary").then((page) => ({ default: page.Glossary })));
+const TcoPlanner = lazy(() => import("./pages/TcoPlanner").then((page) => ({ default: page.TcoPlanner })));
+const MigrationPlanner = lazy(() => import("./pages/MigrationPlanner").then((page) => ({ default: page.MigrationPlanner })));
+const ChangelogPage = lazy(() => import("./pages/ChangelogPage").then((page) => ({ default: page.ChangelogPage })));
+const RoadmapPage = lazy(() => import("./pages/RoadmapPage").then((page) => ({ default: page.RoadmapPage })));
 
 function RouteLoading() {
   return (
@@ -107,6 +113,12 @@ function Application({ initialPath, helmetContext }: AppProps) {
                   <Route path="/resources/open-source" element={<ResourcesOpenSource />} />
                   <Route path="/workspace" element={<Workspace />} />
                   <Route path="/observability" element={<Observability />} />
+                  <Route path="/methodology" element={<Methodology />} />
+                  <Route path="/glossary" element={<Glossary />} />
+                  <Route path="/tco" element={<TcoPlanner />} />
+                  <Route path="/migration-planner" element={<MigrationPlanner />} />
+                  <Route path="/changelog" element={<ChangelogPage />} />
+                  <Route path="/roadmap" element={<RoadmapPage />} />
                 </Routes>
               </Suspense>
             </Layout>
