@@ -41,13 +41,26 @@ export const REPORT_DISCLAIMER_TEXT =
  * Generates a self-contained, beautifully styled HTML report suitable for
  * printing directly to PDF (A4 / Letter) or saving as standalone documentation.
  */
+const escapeHtml = (value: string): string =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export function generatePrintableHTMLReport(
   scenario: Scenario,
   options: ReportOptions = {}
 ): string {
-  const projectName = options.projectName || "Enterprise Microsoft Fabric Initiative";
-  const preparedBy = options.preparedBy || "Lead Cloud Data Architect";
-  const organization = options.organization || "Enterprise Data Platform";
+  const projectName = escapeHtml(options.projectName || "Enterprise Microsoft Fabric Initiative");
+  const preparedBy = escapeHtml(options.preparedBy || "Lead Cloud Data Architect");
+  const organization = escapeHtml(options.organization || "Enterprise Data Platform");
+  const scenarioName = escapeHtml(scenario.name || "Untitled Scenario");
+  const scenarioDescription = escapeHtml(
+    scenario.description ||
+      "Comprehensive workload capacity sizing, Azure regional pricing model, reservation breakeven analysis, and multi-tier Fabric architecture specification."
+  );
 
   const regionId = scenario.region || scenario.inputs.regionId || "eastus";
   const currencyCode = scenario.currency || scenario.inputs.currencyCode || "USD";
@@ -75,7 +88,7 @@ export function generatePrintableHTMLReport(
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>${scenario.name} - Fabric Master Engineering Decision Report</title>
+  <title>${scenarioName} - Fabric Master Engineering Decision Report</title>
   <style>
     @page {
       size: A4 portrait;
@@ -316,9 +329,9 @@ export function generatePrintableHTMLReport(
 
         <div style="margin-top: 60pt; margin-bottom: 40pt;">
           <div style="font-size: 11pt; color: #2563eb; font-weight: 700; text-transform: uppercase; letter-spacing: 1pt; margin-bottom: 6pt;">Capacity Sizing & Architecture Report</div>
-          <h1 style="font-size: 26pt; line-height: 1.15; margin-bottom: 12pt; color: #0f172a;">${scenario.name}</h1>
+          <h1 style="font-size: 26pt; line-height: 1.15; margin-bottom: 12pt; color: #0f172a;">${scenarioName}</h1>
           <p style="font-size: 11pt; color: #475569; max-width: 90%;">
-            ${scenario.description || "Comprehensive workload capacity sizing, Azure regional pricing model, reservation breakeven analysis, and multi-tier Fabric architecture specification."}
+            ${scenarioDescription}
           </p>
         </div>
 
@@ -615,7 +628,7 @@ export function generatePrintableHTMLReport(
     <div class="page" style="min-height: 255mm;">
       <h2>4. Architecture Flow, Governance & Methodology Appendix</h2>
       <p style="margin-top: 6pt; font-size: 9.5pt;">
-        Microsoft Fabric integrates compute with open OneLake storage. Recommended topology stages for ${scenario.name}:
+        Microsoft Fabric integrates compute with open OneLake storage. Recommended topology stages for ${scenarioName}:
       </p>
 
       <table>

@@ -137,6 +137,30 @@
       "destination": "/blog/index.html"
     },
     {
+      "source": "/methodology",
+      "destination": "/methodology/index.html"
+    },
+    {
+      "source": "/glossary",
+      "destination": "/glossary/index.html"
+    },
+    {
+      "source": "/tco",
+      "destination": "/tco/index.html"
+    },
+    {
+      "source": "/migration-planner",
+      "destination": "/migration-planner/index.html"
+    },
+    {
+      "source": "/changelog",
+      "destination": "/changelog/index.html"
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/roadmap/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },

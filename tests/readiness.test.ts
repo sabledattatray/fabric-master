@@ -591,6 +591,50 @@ test('generateScenarioReportCSV produces valid headers and tabular parity', () =
   assert.ok(csv.includes(String(scenario.evaluation.calculatedCuBaseline)), 'CSV must contain calculated baseline CU');
 });
 
+// Phase 7: Fabric Master v5.0 PRD Correctness & Security Tests
+import { OFFICIAL_SOURCE_REGISTRY } from '../src/data/sourceRegistry';
+
+test('INR currency formatting uses locale-aware grouping with 2 decimal places', () => {
+  const formattedInr = SUPPORTED_CURRENCIES.INR.format(1200);
+  // 1200 / 0.012 = 100,000.00 -> ₹1,00,000.00
+  assert.equal(formattedInr, '₹1,00,000.00');
+  assert.equal(SUPPORTED_CURRENCIES.USD.format(100915.2), '$100,915.20');
+  assert.equal(SUPPORTED_CURRENCIES.GBP.format(1290), '£1,000.00');
+});
+
+test('generatePrintableHTMLReport escapes HTML/XSS in scenario and report options', () => {
+  const base = enrichScenario(INITIAL_REFERENCE_SCENARIOS[0]);
+  const xssScenario = {
+    ...base,
+    name: '<script>alert("xss")</script>Finance',
+    description: '<img src=x onerror=alert(1)>Desc',
+  };
+  const html = generatePrintableHTMLReport(xssScenario, {
+    projectName: '<svg onload=alert(1)>Project',
+    organization: '<b>Org</b>',
+  });
+  assert.ok(!html.includes('<script>alert("xss")</script>'), 'HTML report must escape script tags in scenario name');
+  assert.ok(!html.includes('<svg onload=alert(1)>'), 'HTML report must escape SVG tags in projectName');
+  assert.ok(html.includes('&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;Finance'));
+});
+
+test('importScenarioFromJSON rejects oversized payloads above 512 KB', () => {
+  const hugePayload = '{"name":"test","pad":"' + 'a'.repeat(600 * 1024) + '"}';
+  const res = importScenarioFromJSON(hugePayload);
+  assert.equal(res.success, false);
+  assert.match(res.error || '', /512 KB/);
+});
+
+test('OFFICIAL_SOURCE_REGISTRY contains verified Microsoft and Azure sources', () => {
+  assert.ok(OFFICIAL_SOURCE_REGISTRY.length >= 8);
+  for (const entry of OFFICIAL_SOURCE_REGISTRY) {
+    assert.ok(entry.sourceId && entry.title && entry.publisher);
+    assert.match(entry.url, /^https:\/\//);
+    assert.ok(entry.lastVerifiedDate);
+  }
+});
+
+
 
 
 

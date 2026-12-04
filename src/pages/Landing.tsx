@@ -106,18 +106,16 @@ export function Landing() {
   return (
     <div className="landing-page">
       <SEO
-        title={tx(
-          "Fabric Master \u2014 Microsoft Fabric Engineering Intelligence",
-        )}
-        description="A considered approach to Microsoft Fabric. Plan capacity, understand costs, and design your data architecture in one independent engineering workspace."
-        keywords="Microsoft Fabric, capacity planning, FinOps, OneLake, architecture, Fabric Master"
+        title="Microsoft Fabric Capacity Planner & Cost Calculator | Fabric Master"
+        description="Plan Microsoft Fabric capacity, estimate regional costs, compare F-SKUs and design data architectures with Fabric Master's free, open-source engineering tools."
+        keywords="Microsoft Fabric capacity planning, Microsoft Fabric engineering tools, Microsoft Fabric architecture planner"
         url="https://fabric.dattasable.com/"
       />
       <div className="release-strip">
-        <span className="release-pill">{tx("WHAT\u2019S NEW")}</span>
+        <span className="release-pill">{tx("v5.0 RELEASE")}</span>
         <span>{tx("One workspace. Every Fabric decision.")}</span>
-        <Link to="/workspace">
-          {tx("Explore v4.0") + " "}
+        <Link to="/changelog">
+          {tx("What's New in v5.0") + " "}
           <ArrowRight size={13} />
         </Link>
       </div>
@@ -126,27 +124,25 @@ export function Landing() {
           <div className="hero-copy">
             <div className="eyebrow">
               <span className="status-dot" />
-              {tx("THE INDEPENDENT FABRIC WORKBENCH")}
+              {tx("INDEPENDENT MICROSOFT FABRIC ENGINEERING PLATFORM")}
             </div>
             <h1 id="hero-title">
-              {tx("Great architecture.")}
+              {tx("Plan, Size and Optimize")}
               <br />
-              {tx("Clear decisions.")}
-              <br />
-              <span>{tx("Built with confidence.")}</span>
+              <span>{tx("Microsoft Fabric with Confidence.")}</span>
             </h1>
             <p className="hero-description">
               {tx(
-                "Bring clarity to your Microsoft Fabric estate. Plan the right capacity, understand every cost, and design what comes next.",
+                "Estimate capacity requirements, compare cloud costs, design data architectures and validate workload assumptions using transparent, open-source engineering tools.",
               )}
             </p>
             <div className="hero-actions">
-              <Link to="/workspace" className="premium-button primary">
-                {tx("Open workspace") + " "}
+              <Link to="/wizard" className="premium-button primary">
+                {tx("Start Capacity Planning") + " "}
                 <ArrowUpRight size={17} />
               </Link>
-              <Link to="/wizard" className="premium-button secondary">
-                {tx("Explore the tools") + " "}
+              <Link to="/workspace" className="premium-button secondary">
+                {tx("Explore Engineering Workspace") + " "}
                 <ArrowRight size={16} />
               </Link>
             </div>
@@ -157,7 +153,15 @@ export function Landing() {
               </span>
               <span>
                 <Check size={13} />
-                {tx("No sign-up required")}
+                {tx("No registration required")}
+              </span>
+              <span>
+                <Check size={13} />
+                {tx("Documented calculations")}
+              </span>
+              <span>
+                <Check size={13} />
+                {tx("Local-first workspace")}
               </span>
             </div>
           </div>
@@ -171,7 +175,7 @@ export function Landing() {
               </span>
               <span className="demo-label">
                 <span />
-                {tx("LIVE PREVIEW")}
+                {tx("ILLUSTRATIVE SCENARIO")}
               </span>
             </div>
             <div className="preview-meta">
@@ -519,8 +523,8 @@ export function Landing() {
             <span>
               {tx("Planning guidance you can inspect, question, and improve.")}
             </span>
-            <Link to="/about" className="text-link">
-              {tx("Our methodology") + " "}
+            <Link to="/methodology" className="text-link">
+              {tx("Read our methodology & sources") + " "}
               <ArrowUpRight size={14} />
             </Link>
           </div>
@@ -568,23 +572,26 @@ export function Landing() {
           <div>
             <div className="eyebrow">
               <Sparkles size={13} />
-              {tx("YOUR NEXT GREAT ARCHITECTURE STARTS HERE")}
+              {tx("BUILT IN THE OPEN BY DATTA SABLE")}
             </div>
             <h2>
-              {tx("Build your next decision")}
+              {tx("Build Your Next Fabric Architecture")}
               <br />
-              {tx("on a clearer foundation.")}
+              {tx("on a Clearer Foundation.")}
             </h2>
             <p>
-              {tx("Your workloads. Your assumptions. A plan that makes sense.")}
+              {tx("Your workloads. Your assumptions. A plan backed by transparent engineering.")}
             </p>
           </div>
-          <div>
+          <div className="flex flex-wrap gap-3 items-center">
             <Link to="/workspace" className="premium-button primary">
-              {tx("Let\u2019s get to work") + " "}
+              {tx("Open Engineering Workspace") + " "}
               <ArrowUpRight size={17} />
             </Link>
-            <span>{tx("Free to explore. Yours to build on.")}</span>
+            <Link to="/docs/getting-started-fabric-master" className="premium-button secondary">
+              {tx("Read the Getting Started Guide") + " "}
+              <ArrowRight size={16} />
+            </Link>
           </div>
         </section>
       </div>

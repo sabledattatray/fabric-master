@@ -24,36 +24,42 @@ export interface CurrencyConfig {
   format: (amount: number) => string;
 }
 
+const formatLocaleAmount = (amount: number, locale: string, symbol: string) =>
+  `${symbol}${new Intl.NumberFormat(locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount)}`;
+
 export const SUPPORTED_CURRENCIES: Record<string, CurrencyConfig> = {
   USD: {
     code: "USD",
     symbol: "$",
     exchangeRateToUSD: 1.0,
-    format: (amt) => `$${amt.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    format: (amt) => formatLocaleAmount(amt, "en-US", "$"),
   },
   EUR: {
     code: "EUR",
     symbol: "€",
     exchangeRateToUSD: 1.08,
-    format: (amt) => `€${(amt / 1.08).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    format: (amt) => formatLocaleAmount(amt / 1.08, "de-DE", "€"),
   },
   GBP: {
     code: "GBP",
     symbol: "£",
     exchangeRateToUSD: 1.29,
-    format: (amt) => `£${(amt / 1.29).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    format: (amt) => formatLocaleAmount(amt / 1.29, "en-GB", "£"),
   },
   AUD: {
     code: "AUD",
     symbol: "A$",
     exchangeRateToUSD: 0.65,
-    format: (amt) => `A$${(amt / 0.65).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    format: (amt) => formatLocaleAmount(amt / 0.65, "en-AU", "A$"),
   },
   INR: {
     code: "INR",
     symbol: "₹",
     exchangeRateToUSD: 0.012,
-    format: (amt) => `₹${Math.round(amt / 0.012).toLocaleString("en-IN")}`,
+    format: (amt) => formatLocaleAmount(amt / 0.012, "en-IN", "₹"),
   },
 };
 

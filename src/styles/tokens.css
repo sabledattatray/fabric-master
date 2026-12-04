@@ -1,43 +1,47 @@
 :root,
 html.dark {
-  --color-canvas: #101414;
-  --color-surface: #171c1c;
-  --color-surface-elevated: #202626;
-  --color-border: #2b3332;
-  --color-text-primary: #edf3f1;
-  --color-text-secondary: #a1aeaa;
-  --color-text-muted: #82928c;
-  --color-accent-primary: #74e2bd;
-  --color-accent-cyan: #7dc9da;
-  --color-success: #74d8a4;
-  --color-warning: #e7ba72;
-  --color-error: #f18e8e;
-  --color-accent-soft: #1b312a;
-  --color-action: #abefd4;
-  --color-action-text: #102b22;
-  --color-sidebar: #141919;
-  --shadow-card: 0 6px 24px #0000000c;
+  --color-canvas: #090d14;
+  --color-surface: #111827;
+  --color-surface-elevated: #172033;
+  --color-border: #263244;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-accent-primary: #2dd4bf;
+  --color-accent-cyan: #60a5fa;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  --color-accent-soft: #132a2c;
+  --color-action: #2dd4bf;
+  --color-action-text: #090d14;
+  --color-sidebar: #0e1420;
+  --shadow-card: 0 6px 24px #00000018;
   color-scheme: dark;
 }
 html.light {
-  --color-canvas: #f6f8f7;
+  --color-canvas: #f8fafc;
   --color-surface: #ffffff;
-  --color-surface-elevated: #eef3f0;
-  --color-border: #dde5e0;
-  --color-text-primary: #1b3029;
-  --color-text-secondary: #566d62;
-  --color-text-muted: #63776e;
-  --color-accent-primary: #14775b;
-  --color-accent-cyan: #28788d;
-  --color-success: #257c4c;
-  --color-warning: #90601d;
-  --color-error: #c74646;
-  --color-accent-soft: #e4f2eb;
-  --color-action: #1a7358;
+  --color-surface-elevated: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-accent-primary: #0f766e;
+  --color-accent-cyan: #2563eb;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #b91c1c;
+  --color-accent-soft: #e6f4f1;
+  --color-action: #0f766e;
   --color-action-text: #ffffff;
   --color-sidebar: #ffffff;
-  --shadow-card: 0 6px 24px #203e2f06;
+  --shadow-card: 0 6px 24px #0f172a08;
   color-scheme: light;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Legacy palette bridge: existing tools inherit the shared semantic tokens. */

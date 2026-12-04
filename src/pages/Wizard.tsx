@@ -70,7 +70,7 @@ export function Wizard() {
   return (
     <div className="wizard-page h-full flex overflow-hidden">
       <SEO
-        title={t("Microsoft Fabric Capacity Calculator")}
+        title={t("Microsoft Fabric Capacity Calculator & SKU Sizing | Fabric Master")}
         description={t(
           "Estimate your Microsoft Fabric capacity units (CU) and optimize pricing across Power BI, Data Factory, and Spark workloads.",
         )}
@@ -159,9 +159,12 @@ export function Wizard() {
         </div>
 
         <div className="w-full max-w-3xl mt-2 flex-1">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-[#e6edf3] border-b border-[#30363d] pb-4 mb-6 sm:mb-8">
-            {tx(String(STEPS[currentStep].title ?? ""))}
+          <h1 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-[#e6edf3] mb-2">
+            {tx("Microsoft Fabric Capacity Calculator")}
           </h1>
+          <h2 className="text-lg sm:text-xl font-semibold text-[#8b949e] border-b border-[#30363d] pb-4 mb-6 sm:mb-8">
+            {tx(String(STEPS[currentStep].title ?? ""))}
+          </h2>
           {/* Form Container */}
           <div className="space-y-8">
             {currentStep === 0 && <Step1DataFactory />}
