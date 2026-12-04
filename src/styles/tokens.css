@@ -1,9 +1,9 @@
 :root,
 html.dark {
-  --color-canvas: #090d14;
-  --color-surface: #111827;
-  --color-surface-elevated: #172033;
-  --color-border: #263244;
+  --color-canvas: #000000;
+  --color-surface: #0a0a0c;
+  --color-surface-elevated: #121318;
+  --color-border: #1e2028;
   --color-text-primary: #f8fafc;
   --color-text-secondary: #cbd5e1;
   --color-text-muted: #94a3b8;
@@ -12,11 +12,11 @@ html.dark {
   --color-success: #4ade80;
   --color-warning: #fbbf24;
   --color-error: #f87171;
-  --color-accent-soft: #132a2c;
+  --color-accent-soft: #0c2123;
   --color-action: #2dd4bf;
-  --color-action-text: #090d14;
-  --color-sidebar: #0e1420;
-  --shadow-card: 0 6px 24px #00000018;
+  --color-action-text: #000000;
+  --color-sidebar: #050507;
+  --shadow-card: 0 6px 24px #00000040;
   color-scheme: dark;
 }
 html.light {
