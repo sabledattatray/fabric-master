@@ -15,8 +15,9 @@
   RewriteRule ^(en|es|ja|pt|zh|ru|fr|ko|de)/?$ / [R=308,L]
   RewriteRule ^(en|es|ja|pt|zh|ru|fr|ko|de)/(.*)$ /$2 [R=308,L]
 
-  # 3. Route API endpoints to PHP handler if running on static/PHP hosting
-  RewriteRule ^api/v1/capacity-evaluation/?$ /api/v1/capacity-evaluation.php [L]
+  # 3. Block unavailable Express /api/* routes from falling back to SPA index.html (200 HTML)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^api(/.*)?$ - [R=404,L]
 
   # 4. Serve pre-rendered HTML files for clean URLs (e.g. /wizard -> /wizard/index.html)
   RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f

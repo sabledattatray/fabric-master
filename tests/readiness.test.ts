@@ -1054,6 +1054,59 @@ test('privacy-conscious analytics strips confidential keys and buildInfo exposes
   assert.ok(BUILD_INFO.appVersion.startsWith('5.0.'));
 });
 
+test('high-risk regression tests cover zero-CU division, CSV formula prefixes, mixed semantic modes, and sample telemetry', () => {
+  // pricing.ts: zero SKU CU division-by-zero guard & 50% EA discount cap
+  const zeroSkuEcon = calculateReservationEconomics(0, 'eastus', 'USD', 730, 50);
+  assert.equal(zeroSkuEcon.breakEvenOperatingHoursPerMonth, 434);
+  assert.equal(zeroSkuEcon.monthlyPaygUSD, 0);
+
+  // reports.ts: all CSV formula injection prefixes (=, +, -, @, tab)
+  for (const prefix of ['=SUM(A1)', '+1+1', '-1+1', '@cmd', '\tcmd']) {
+    const csvOut = generateScenarioReportCSV({
+      ...INITIAL_REFERENCE_SCENARIOS[0],
+      name: prefix,
+    });
+    assert.ok(csvOut.includes(`"'${prefix}`), `Expected escaped prefix for ${prefix}`);
+  }
+
+  // semanticModel.ts: missing optional arrays in .bim and mixed import/directLake in .tmdl
+  const sparseBim = analyzeSemanticModelMetadata(
+    JSON.stringify({
+      model: {
+        tables: [{ name: 'EmptyTable' }],
+      },
+    }),
+  );
+  assert.equal(sparseBim.tableCount, 1);
+  assert.equal(sparseBim.columnCount, 0);
+
+  const mixedTmdl = analyzeSemanticModelMetadata(`
+table DimDate
+  partition P1 = m
+    mode: import
+  column DateKey
+table FactSales
+  partition P2 = entity
+    mode: directLake
+  column Amount
+`);
+  assert.equal(mixedTmdl.importPartitionCount, 1);
+  assert.equal(mixedTmdl.directLakePartitionCount, 1);
+
+  // observability.ts: sample datasets & JSON array with invalid element
+  const throttled = getSampleThrottledWorkload();
+  assert.ok(throttled.peakCuDemand > 0);
+  const sparkBurn = getSampleSparkBatchBurn();
+  assert.ok(sparkBurn.totalCuHours > 0);
+  const badJsonItems = parseTelemetryJSON(JSON.stringify([{ invalid: true }, 'bad-item']));
+  assert.equal(badJsonItems.summary.validRecords, 0);
+
+  // migration.ts: unknown checklist items ignored cleanly
+  const migUnknownKeys = evaluateMigrationReadiness('synapse', { 'nonexistent-item': true });
+  assert.equal(migUnknownKeys.completedCount, 0);
+  assert.equal(migUnknownKeys.status, 'Not Started');
+});
+
 
 
 

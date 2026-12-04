@@ -153,7 +153,7 @@ flowchart LR
 | **Visualization & Markdown** | Recharts 3, `react-markdown` + `remark-gfm`, custom SVG/Canvas diagrams |
 | **Routing & Metadata** | React Router 7, `react-helmet-async`, build-time SSR prerendering (`esbuild` + `scripts/prerender.mjs`) |
 | **Server & Validation** | Node.js, Express 4, Zod 4 |
-| **Quality & Testing** | Node Test Runner (`test:seo`, `test:readiness`, `test:performance`), TypeScript (`tsc --noEmit`) |
+| **Quality & Testing** | Node Test Runner (`test:seo`, `test:readiness`, `test:performance`), Playwright + `@axe-core/playwright` (`test:e2e`), ESLint (`0` warnings), TypeScript (`tsc --noEmit`) |
 
 ---
 
@@ -167,7 +167,7 @@ flowchart LR
 │   └── sitemap.xml           # Generated indexable Category A routes
 ├── scripts/
 │   ├── prerender.mjs         # Static HTML prerenderer for all sitemap routes
-│   └── test-readiness.mjs    # 35 deterministic calculation, schema & FinOps parity tests
+│   └── test-readiness.mjs    # 48 deterministic calculation, schema & FinOps parity tests (93.09% line / 77.67% branch)
 ├── src/
 │   ├── components/           # Layout, Navigation, SEO, Report & interactive UI primitives
 │   ├── data/                 # F-SKU catalogs, regional pricing, docs & 15 engineering blogs
@@ -175,7 +175,8 @@ flowchart LR
 │   ├── pages/                # Route views (Calculators, Planners, Observability, Blog, Docs)
 │   └── styles/               # Design tokens & responsive editorial/workbench CSS
 ├── tests/
-│   ├── seo-build.test.mjs    # 68 assertions validating prerendered meta, schema & HTML
+│   ├── e2e/                  # 18 Playwright functional & WCAG 2.2 AA axe-core browser tests
+│   ├── seo-build.test.mjs    # 71 assertions validating prerendered meta, schema & HTML
 │   └── performance-build.test.mjs # Route code-splitting & bundle budget enforcement
 ├── generate-sitemap.js       # Builds sitemap.xml excluding noindex utility routes
 └── server.ts                 # Express server for local full-stack execution & API routes
@@ -211,7 +212,8 @@ Run the complete build and automated quality gates before opening a pull request
 npm run lint               # ESLint checks across src/ and server.ts
 npm run typecheck          # TypeScript validation (tsc --noEmit)
 npm run build              # Client, sitemap, server bundle & prerendered HTML
-npm test                   # Runs test:seo, test:performance & test:readiness
+npm test                   # Runs 124 tests (test:seo, test:performance & test:readiness)
+npm run test:e2e           # Runs 18 Playwright functional & accessibility browser tests
 ```
 
 ---

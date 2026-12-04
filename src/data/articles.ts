@@ -68,9 +68,9 @@ const SOURCE_ARTICLES: Article[] = [
   {
     id: "fabric-master-api",
     title: "Integrating with the Fabric Master API",
-    description: "Automate Microsoft Fabric capacity sizing and baseline cost evaluations by integrating with the Fabric Master REST API endpoint.",
+    description: "Understand the local self-hosted Node/Express API in server.ts versus the static local-first production deployment on fabric.dattasable.com.",
     category: "Developers",
-    content: "## Programmatic Capacity Planning\n\n*(Coming Soon)*\n\nThe Fabric Master API allows you to programmatically submit workload metrics and receive SKU recommendations, pricing estimates, and risk scores.\n\n### Use Cases\n\n- **CI/CD Integration:** Automatically evaluate the capacity impact of a new data pipeline before deploying it to production.\n- **FinOps Dashboards:** Feed real-time capacity estimates into your internal cloud cost management tools.\n- **Dynamic Scaling:** Use our risk scores to automatically trigger Fabric capacity scale-up/scale-down via Azure ARM templates.\n\nStay tuned for the full API documentation and Swagger definitions."
+    content: "## Public Static Deployment vs. Local Self-Hosted API\n\n> **Production Boundary:** `https://fabric.dattasable.com/` is deployed as a **100% static, local-first web application** on Hostinger. No public Express/Node REST API is active in production, and unbacked `/api/*` paths return `HTTP 404`.\n\n### Local & Self-Hosted Mode (`server.ts`)\n\nWhen running Fabric Master locally or self-hosting via Node.js (`npm run dev` or `npm start`), `server.ts` exposes an optional Express API for CI/CD and internal automation:\n\n- **`GET /api/health`** — Returns `{ \"status\": \"ok\" }` for local process health checks.\n- **`POST /api/v1/capacity-evaluation`** — Evaluates deterministic CU sizing payloads locally with Zod validation and a `64kb` request body limit.\n\n### Static Build Metadata\n\nThe public static site exposes read-only build metadata at `/build-info.json` (application version, commit hash, build timestamp, and calculation engine version) and performs all capacity, pricing, and governance calculations directly in your browser."
   },
   {
     id: "security-and-governance",

@@ -13,7 +13,9 @@ All notable changes to **Fabric Master** are documented in this file.
 
 ### Fixed
 - **Technical Debt:** Resolved all 109 legacy `@typescript-eslint/no-unused-vars` ESLint warnings across `src/` (now 0 errors, 0 warnings).
-- **Accessibility:** Fixed unlabeled `<select>` on `/power-bi-capacity` (`htmlFor`/`id`) and improved step indicator contrast in `/wizard` (`opacity-80`) for WCAG 2.2 AA compliance.
+- **Production Dependency Security:** Resolved all 1 critical and 10 high-severity production advisories (`proxy-addr` `2.0.8`, `react-router-dom` `7.18.7`, `zod` `4.6.7`, build tooling); documented 1 remaining server-only moderate advisory (`qs` via `express`) in `docs/verification/DEPENDENCY-SECURITY-REPORT.md`.
+- **Static Hosting API Boundary:** Updated `public/.htaccess` so unavailable `/api/*` endpoints return `HTTP 404` instead of falling back to `HTTP 200` SPA HTML, and clarified static vs. local `server.ts` API boundaries in `/docs/fabric-master-api`.
+- **Accessibility:** Fixed unlabeled `<select>`/`<input>` on `/power-bi-capacity` (`htmlFor`/`id`) and improved step indicator contrast in `/wizard` (`opacity-80`) for automated WCAG 2.2 AA checks. Manual NVDA/VoiceOver testing remains documented as blocked in headless CI.
 - **PRD Traceability:** Reconciled v5.0.0 completion metrics (corrected 15 vs. 16 typo) and expanded `docs/PRD-TRACEABILITY-MATRIX.md` across all 40 Master PRD sections.
 
 ## [5.0.0] - 2026-12-04

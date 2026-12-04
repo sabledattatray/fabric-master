@@ -25,8 +25,9 @@
 
 ## Draft Release Notes — `v5.0.1` (Production Stabilization & QA)
 - **Zero ESLint Technical Debt:** Resolved all 109 legacy unused-var warnings (`0` errors, `0` warnings).
-- **Automated Functional & Accessibility Suite:** Added Playwright + `@axe-core/playwright` (`18/18` passing) in GitHub Actions CI with failure screenshot/report uploads; fixed form labeling on `/power-bi-capacity` and step-indicator contrast on `/wizard`.
-- **Expanded Calculation Validation:** Extracted `src/lib/migration.ts`; expanded unit tests (`47/47` passing, `94.44%` branch coverage on `calculator.ts`, `94.12%` on `governance.ts`).
+- **Security Gate Passed:** Resolved all 1 critical and 10 high-severity production `npm audit` advisories (`docs/verification/DEPENDENCY-SECURITY-REPORT.md`); added `.htaccess` `/api/*` 404 boundary so unbacked API routes do not return `HTTP 200` SPA HTML.
+- **Automated Functional & Accessibility Suite:** Added Playwright + `@axe-core/playwright` (`18/18` passing) in GitHub Actions CI with failure screenshot/report uploads; fixed form labeling on `/power-bi-capacity` and step-indicator contrast on `/wizard`. Manual NVDA/VoiceOver testing remains blocked in headless CI.
+- **Expanded Calculation Validation:** Extracted `src/lib/migration.ts`; expanded unit tests (`48/48` passing, `94.44%` branch coverage on `calculator.ts`, `94.12%` on `governance.ts`, `93.88%` on `semanticModel.ts`, `124/124` total `npm test` passing).
 - **Public Build Information & Privacy Telemetry:** Added safe `dist/build-info.json` + Footer build badge (`v5.0.1 · Engine 4.0.2026.10`) and local-first anonymized event tracking (`src/lib/analytics.ts`).
 - **Production Route & Security Verification:** Verified `69/69` live routes (`PRODUCTION-ROUTE-MATRIX.csv`), Hostinger `.htaccess` headers, and static-only hosting boundary.
 
