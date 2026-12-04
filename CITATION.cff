@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Fabric Master"
+message: "If you reference Fabric Master in technical documentation or FinOps research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Sable"
+    given-names: "Datta"
+    website: "https://dattasable.com"
+repository-code: "https://github.com/sabledattatray/fabric-master"
+url: "https://fabric.dattasable.com"
+license: MIT
+version: "5.0.0"
+date-released: "2026-12-04"
+keywords:
+  - microsoft-fabric
+  - capacity-planning
+  - finops
+  - power-bi
+  - onelake

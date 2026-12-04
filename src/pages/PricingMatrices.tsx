@@ -773,9 +773,9 @@ export function PricingMatrices() {
                         const monthlyReserved = hrReserved * 730;
                         const annualPayg = monthlyPayg * 12;
                         const annualReserved = monthlyReserved * 12;
-                        let displayPayg = 0;
-                        let displayReserved = 0;
-                        let displaySavings = 0;
+                        let displayPayg: number;
+                        let displayReserved: number;
+                        let displaySavings: number;
                         if (costPeriod === "hourly") {
                           displayPayg = hrPayg;
                           displayReserved = hrReserved;

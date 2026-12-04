@@ -341,7 +341,7 @@ export function generateScenarioExplanation(
   });
 
   // Task-specific summaries
-  let summary = "";
+  let summary: string;
   switch (taskType) {
     case "finops_breakdown":
       summary = `FinOps Analysis for ${sanitizedScenarioName}: Recommended ${safeSku} (${safeSkuCu} CUs) in ${regionId.toUpperCase()} costs ${currDef.format(economics.monthlyPaygUSD)}/month on PAYG. Break-even occurs at 434 operating hours/month, where 1-Year Reservations save up to 40.56% (${currDef.format(economics.effectiveSavingsUSD)}/mo).`;

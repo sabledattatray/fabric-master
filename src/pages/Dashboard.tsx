@@ -108,7 +108,7 @@ export function Dashboard() {
     currentIndex < allSkus.length - 1 ? allSkus[currentIndex + 1] : null;
   const nextSkuName = nextSkuCu ? `F${nextSkuCu}` : "a higher tier";
   // Estimate Upgrade Date
-  let upgradeDate = "";
+  let upgradeDate: string;
   if (m6 > cu) {
     const d = new Date();
     d.setMonth(d.getMonth() + 6);
@@ -217,7 +217,7 @@ export function Dashboard() {
               text-shadow: none !important;
             }
 
-            html, body, #root, main, .flex-1, .overflow-y-auto, .hidden.print\:block {
+            html, body, #root, main, .flex-1, .overflow-y-auto, .hidden.print\\:block {
               background: #ffffff !important;
               background-color: #ffffff !important;
               color: #0f172a !important;
@@ -226,11 +226,11 @@ export function Dashboard() {
               padding: 0 !important;
             }
 
-            .print\:hidden {
+            .print\\:hidden {
               display: none !important;
             }
 
-            .hidden.print\:block {
+            .hidden.print\\:block {
               display: block !important;
             }
 

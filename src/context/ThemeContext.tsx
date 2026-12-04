@@ -32,7 +32,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const updateTheme = () => {
-      let resolved: ResolvedTheme = "dark";
+      let resolved: ResolvedTheme;
       if (theme === "system") {
         resolved = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       } else {

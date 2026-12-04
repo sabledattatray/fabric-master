@@ -705,9 +705,9 @@ export function compareTelemetryWithScenario(
   const utilizationPercent = Math.round((observedSmoothedPeakCu / scenarioSkuCu) * 100);
   const headroomPercent = Math.round(((scenarioSkuCu - observedSmoothedPeakCu) / scenarioSkuCu) * 100);
 
-  let fitAssessment: ScenarioTelemetryComparison["fitAssessment"] = "Optimal";
-  let riskSummary = "";
-  let recommendation = "";
+  let fitAssessment: ScenarioTelemetryComparison["fitAssessment"];
+  let riskSummary: string;
+  let recommendation: string;
 
   if (telemetry.throttlingEventsCount > 0 || observedSmoothedPeakCu > scenarioSkuCu * 1.05) {
     fitAssessment = "Critical Throttling Risk";

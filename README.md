@@ -30,9 +30,9 @@
 
 ## Overview
 
-**Fabric Master** is a deterministic, open-source engineering and FinOps workbench for **Microsoft Fabric**. Instead of treating capacity planning as a single-multiplier spreadsheet exercise, it models workload concurrency, smoothing and throttling behavior, regional F-SKU pricing, 1-year Reserved Capacity break-even thresholds, and OneLake storage topologies in one cohesive interface.
+**Fabric Master** is an independent, open-source engineering and FinOps toolkit for **Microsoft Fabric** (*Plan smarter. Size confidently. Optimize continuously.*). It models workload concurrency, smoothing and throttling behavior, regional F-SKU pricing, reservation break-even utilization (derived dynamically from applicable PAYG vs. 1-year reserved rates), and OneLake storage topologies in a single workbench.
 
-Designed for **Data Platform Architects, Microsoft Fabric Engineers, FinOps Leads, and Consulting Teams**, every calculation is deterministic, auditable against official Microsoft Learn documentation, and exportable to branded executive HTML/PDF and CSV reports.
+Designed for **Data Platform Architects, Microsoft Fabric Engineers, FinOps Leads, and Consulting Teams**, deterministic sizing and pricing calculations are kept strictly separate from optional AI-generated explanations and are backed by official Microsoft Learn references.
 
 ---
 
@@ -131,9 +131,17 @@ flowchart LR
 ```
 
 ### UI/UX & Engineering Highlights
-- **Zero-dependency deterministic math:** Pricing, reservation break-even curves, headroom buffers, and 24-hour background smoothing calculations run deterministically in TypeScript with parity tests.
-- **Responsive editorial reading experience:** Blog articles render GitHub-Flavored Markdown (`remark-gfm`) tables, deterministic heading anchors, smooth-scrolling Table of Contents with `IntersectionObserver` active-section tracking, and 16:9 WebP hero media.
-- **Technical SEO by default:** Build-time prerendering injects canonical tags, Open Graph & Twitter Card metadata, `BlogPosting` + `BreadcrumbList` + `SoftwareApplication` JSON-LD schemas, and enforces `< 500 KB` uncompressed main entry bundle budgets.
+- **Deterministic FinOps math:** Pricing, reservation break-even curves, headroom buffers, and 24-hour background smoothing simulations run deterministically in TypeScript with regression tests (`scripts/test-readiness.mjs`).
+- **Editorial reading experience:** Blog articles render GitHub-Flavored Markdown (`remark-gfm`) tables, deterministic heading anchors, smooth-scrolling Table of Contents with `IntersectionObserver` active-section tracking, and 16:9 WebP hero media with explicit dimensions to reduce layout shift.
+- **Technical SEO & prerendering:** Build-time prerendering (`scripts/prerender.mjs`) emits canonical tags, Open Graph & Twitter Card metadata, `BlogPosting` + `BreadcrumbList` + `SoftwareApplication` JSON-LD schemas, and enforces `< 500 KB` uncompressed main entry bundle budgets.
+
+---
+
+## Calculation Methodology
+
+- **Capacity Sizing (`docs/methodology/capacity-sizing.md`):** Combines Data Factory, Spark, and Power BI CU formulas with a +50% safety headroom buffer (`F2`–`F2048` ceiling clamping). Outputs are planning estimates, not guaranteed production requirements.
+- **Pricing & Reservations (`docs/methodology/pricing.md`):** Models PAYG vs. 1-year reserved commitments (`U_break-even = 1 - d`, calculated from the applicable regional discount `d` rather than a universal Microsoft rule) using documented operating-hour assumptions (`730 hrs/month` for continuous baselines).
+- **AI Separation:** Optional AI recommendations never mutate deterministic CU or pricing outputs and include a full non-AI fallback.
 
 ---
 
@@ -200,9 +208,10 @@ npm run dev
 Run the complete build and automated quality gates before opening a pull request:
 
 ```bash
+npm run lint               # ESLint checks across src/ and server.ts
 npm run typecheck          # TypeScript validation (tsc --noEmit)
-npm run build              # Client, sitemap, server bundle & 67-route SSR prerendering
-npm test                   # Runs test:seo (69), test:performance (5) & test:readiness (35)
+npm run build              # Client, sitemap, server bundle & prerendered HTML
+npm test                   # Runs test:seo, test:performance & test:readiness
 ```
 
 ---

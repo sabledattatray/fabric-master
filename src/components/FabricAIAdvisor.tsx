@@ -66,11 +66,11 @@ export function FabricAIAdvisor() {
     setIsGenerating(true);
     // Simulate intelligent domain response based on query
     setTimeout(() => {
-      let aiText = "";
+      let aiText: string;
       let actions: {
         label: string;
         path: string;
-      }[] = [];
+      }[];
       const lower = queryText.toLowerCase();
       if (
         lower.includes("150 users") ||
