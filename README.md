@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/images/blog/fabric-master-cover.webp" alt="Fabric Master — Open-Source Microsoft Fabric Engineering & FinOps Platform" width="760" />
+<img src="docs/screenshots/fabric-master-v5.0.1-featured.jpg" alt="Fabric Master v5.0.1 — Open-Source Microsoft Fabric Engineering Intelligence Platform" width="840" />
 
 # Fabric Master
 
