@@ -48,7 +48,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Datta Sable ↗
+              Datta Sable Consulting ↗
             </a>
           </div>
         </div>
@@ -64,12 +64,12 @@ export function Footer() {
             © {new Date().getFullYear()}
             {" " + tx("Fabric Master. Built with care by")}{" "}
             <a
-              href="https://dattasable.com/"
+              href="https://dattasable.com"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-[var(--color-text-primary)]"
             >
-              Datta Sable
+              Datta Sable Consulting
             </a>
             .
           </span>

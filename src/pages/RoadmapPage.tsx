@@ -29,7 +29,7 @@ export function RoadmapPage() {
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
         title="Public Engineering Roadmap | Fabric Master"
-        description="Explore shipped capabilities and planned future improvements for Fabric Master on GitHub."
+        description="Explore shipped Microsoft Fabric FinOps capabilities, telemetry tools, and planned engineering improvements for Fabric Master on GitHub."
         url="https://fabric.dattasable.com/roadmap"
       />
       <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-8">

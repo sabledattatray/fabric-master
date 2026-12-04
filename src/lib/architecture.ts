@@ -21,6 +21,8 @@ export interface ArchitectureNode {
   x?: number;
   y?: number;
   tier: number; // 1: Source, 2: Ingestion, 3: Storage, 4: Processing, 5: Analytics, 6: Governance
+  dataVolumeGb?: number;
+  refreshFrequency?: "realtime" | "hourly" | "daily";
 }
 
 export interface ArchitectureConnection {
@@ -509,4 +511,74 @@ export function exportDiagramAsSVG(diagram: ArchitectureDiagram): void {
   anchor.click();
   anchor.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export interface ArchitectureWorkloadSyncResult {
+  estimatedDataFactoryVolumeGb: number;
+  estimatedMonthlyPipelines: number;
+  estimatedSparkNodes: number;
+  estimatedPeakConcurrentUsers: number;
+  oneLakeStorageGb: number;
+  semanticModelMemoryGb: number;
+  governanceWarnings: string[];
+}
+
+/**
+ * Deterministically derives Capacity Calculator workload inputs, OneLake footprint,
+ * and semantic model memory cap warnings directly from an ArchitectureDiagram.
+ */
+export function deriveWorkloadFromArchitecture(
+  diagram: ArchitectureDiagram,
+  targetSkuCu: number = 32
+): ArchitectureWorkloadSyncResult {
+  const storageNodes = diagram.nodes.filter((n) => n.category === "storage");
+  const ingestionNodes = diagram.nodes.filter((n) => n.category === "ingestion");
+  const processingNodes = diagram.nodes.filter((n) => n.category === "processing");
+  const analyticsNodes = diagram.nodes.filter((n) => n.category === "analytics");
+  const governanceNodes = diagram.nodes.filter((n) => n.category === "governance");
+
+  const oneLakeStorageGb = storageNodes.reduce(
+    (sum, n) => sum + (n.dataVolumeGb ?? 500),
+    0
+  );
+  const hasRealtime = diagram.nodes.some((n) => n.refreshFrequency === "realtime");
+  const hasHourly = diagram.nodes.some((n) => n.refreshFrequency === "hourly");
+
+  const estimatedDataFactoryVolumeGb = Math.max(100, Math.round(oneLakeStorageGb * 0.35));
+  const estimatedMonthlyPipelines =
+    Math.max(1, ingestionNodes.length) * (hasRealtime ? 2400 : hasHourly ? 730 : 120);
+  const estimatedSparkNodes = Math.max(2, processingNodes.length * 4 + (hasRealtime ? 4 : 0));
+  const estimatedPeakConcurrentUsers = Math.max(25, analyticsNodes.length * 60);
+
+  // Heuristic in-memory footprint for Semantic Models (~15% of Gold analytics volume)
+  const semanticModelMemoryGb = Number(
+    Math.max(2, analyticsNodes.reduce((s, n) => s + (n.dataVolumeGb ?? 40) * 0.15, 0)).toFixed(1)
+  );
+
+  const governanceWarnings: string[] = [];
+  if (targetSkuCu <= 32 && semanticModelMemoryGb > 10) {
+    governanceWarnings.push(
+      `Semantic model memory estimate (${semanticModelMemoryGb} GB) exceeds the 10 GB max memory limit on F32 — upgrade to F64 (25 GB) or partition via Direct Lake.`
+    );
+  } else if (targetSkuCu <= 64 && semanticModelMemoryGb > 25) {
+    governanceWarnings.push(
+      `Semantic model memory estimate (${semanticModelMemoryGb} GB) exceeds the 25 GB max memory limit on F64 — consider F128 or aggregation tables.`
+    );
+  }
+  if (governanceNodes.length === 0) {
+    governanceWarnings.push("No Governance / Purview / Monitoring node present in topology.");
+  }
+  if (hasRealtime && targetSkuCu < 16) {
+    governanceWarnings.push("Real-time Eventstream / Activator workloads risk carry-forward debt below F16.");
+  }
+
+  return {
+    estimatedDataFactoryVolumeGb,
+    estimatedMonthlyPipelines,
+    estimatedSparkNodes,
+    estimatedPeakConcurrentUsers,
+    oneLakeStorageGb,
+    semanticModelMemoryGb,
+    governanceWarnings,
+  };
 }

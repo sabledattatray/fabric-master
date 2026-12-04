@@ -338,7 +338,7 @@ When a model approaches a memory or table guardrail, establish which columns rea
     title: "Fabric Pipeline Costs: Estimate Activity and Copy Usage",
     metaTitle: "Fabric Pipeline Cost: Estimate & Validate Usage | Fabric Master",
     description:
-      "Estimate Microsoft Fabric Data Factory pipeline consumption by separating orchestration, Copy activity, retries, and downstream work, then validate with metrics.",
+      "Estimate Microsoft Fabric Data Factory pipeline CU consumption across orchestration, Copy activity, retries, and metrics validation.",
     keywords: [
       "Microsoft Fabric pipeline cost",
       "Data Factory pipeline CU consumption",

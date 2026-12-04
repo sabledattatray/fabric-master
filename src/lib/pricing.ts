@@ -224,13 +224,16 @@ export function calculateReservationEconomics(
   skuCu: number,
   regionId: string = "eastus",
   currencyCode: string = "USD",
-  operatingHours: number = 730
+  operatingHours: number = 730,
+  eaDiscountPercent: number = 0
 ): ReservationEconomics {
   const region = REGIONAL_PRICING_CATALOG[regionId] || REGIONAL_PRICING_CATALOG.eastus;
   const currency = SUPPORTED_CURRENCIES[currencyCode] || SUPPORTED_CURRENCIES.USD;
   const hours = Math.max(0, Math.min(730, operatingHours));
+  const eaDiscount = Math.max(0, Math.min(50, Number.isFinite(eaDiscountPercent) ? eaDiscountPercent : 0));
+  const eaMultiplier = 1 - eaDiscount / 100;
 
-  const hourlyPaygUSD = skuCu * region.ratePerCuHourUSD;
+  const hourlyPaygUSD = skuCu * region.ratePerCuHourUSD * eaMultiplier;
   const monthlyPaygUSD = hourlyPaygUSD * hours;
   const annualPaygUSD = monthlyPaygUSD * 12;
 
@@ -240,9 +243,8 @@ export function calculateReservationEconomics(
   const monthlyReservedCommitmentUSD = hourlyReservedUSD * 730;
   const annualReservedCommitmentUSD = monthlyReservedCommitmentUSD * 12;
 
-  // Break-even operating hours: hourlyReserved * 730 = hourlyPayg * hours
-  // hours = (0.5944 * 730) = 433.912 hours/month (~434 hours)
-  const breakEvenHours = 434;
+  // Dynamic break-even operating hours: hourlyReserved * 730 = hourlyPayg * hours
+  const breakEvenHours = hourlyPaygUSD > 0 ? Math.round((hourlyReservedUSD * 730) / hourlyPaygUSD) : 434;
 
   const unusedHours = Math.max(0, 730 - hours);
   const unusedCommitmentUSD = hourlyReservedUSD * unusedHours;
@@ -691,4 +693,90 @@ export async function fetchAzureRetailFabricPrice(
   } finally {
     clearTimeout(timeout);
   }
+}
+
+export interface F32VsF64TcoInput {
+  regionId: string;
+  currencyCode: string;
+  eaDiscountPercent?: number;
+  billingMode: "reserved" | "payg";
+  operatingHoursPerMonth: number;
+  proLicenseUnitPriceUSD?: number;
+  paidViewerCount: number;
+  oneLakeStorageTb: number;
+  bcdrReplicationEnabled?: boolean;
+  outboundEgressGb?: number;
+}
+
+export interface F32VsF64TcoResult {
+  f32MonthlyComputeUSD: number;
+  f64MonthlyComputeUSD: number;
+  f32MonthlyViewerLicensingUSD: number;
+  f64MonthlyViewerLicensingUSD: number;
+  monthlyStorageUSD: number;
+  monthlyBcdrUSD: number;
+  monthlyOutboundUSD: number;
+  f32MonthlyTotalUSD: number;
+  f64MonthlyTotalUSD: number;
+  breakEvenPaidUsers: number;
+  recommendedTier: "F32" | "F64";
+  monthlyDeltaUSD: number;
+  formattedF32Total: string;
+  formattedF64Total: string;
+  formattedMonthlyDelta: string;
+}
+
+/**
+ * Computes the exact F32 vs. F64 Licensing & Infrastructure TCO Break-Even Point.
+ * Below F64, report viewers require paid Power BI Pro/PPU licenses. At F64+, Free viewers are $0.
+ */
+export function calculateF32VsF64TcoBreakEven(input: F32VsF64TcoInput): F32VsF64TcoResult {
+  const currency = SUPPORTED_CURRENCIES[input.currencyCode] || SUPPORTED_CURRENCIES.USD;
+  const ea = Math.max(0, Math.min(50, input.eaDiscountPercent ?? 0));
+  const f32Econ = calculateReservationEconomics(32, input.regionId, input.currencyCode, input.operatingHoursPerMonth, ea);
+  const f64Econ = calculateReservationEconomics(64, input.regionId, input.currencyCode, input.operatingHoursPerMonth, ea);
+
+  const f32MonthlyComputeUSD =
+    input.billingMode === "reserved" ? f32Econ.monthlyReservedCommitmentUSD : f32Econ.monthlyPaygUSD;
+  const f64MonthlyComputeUSD =
+    input.billingMode === "reserved" ? f64Econ.monthlyReservedCommitmentUSD : f64Econ.monthlyPaygUSD;
+
+  const proPrice = Math.max(1, input.proLicenseUnitPriceUSD ?? 14);
+  const viewers = Math.max(0, Math.round(input.paidViewerCount));
+  const f32MonthlyViewerLicensingUSD = viewers * proPrice;
+  const f64MonthlyViewerLicensingUSD = 0;
+
+  // Indicative OneLake storage ($23.55/TB-mo), optional BCDR geo-replication (+$23.55/TB-mo), outbound (~$0.087/GB after 100 GB free)
+  const tb = Math.max(0, input.oneLakeStorageTb);
+  const monthlyStorageUSD = tb * 23.55;
+  const monthlyBcdrUSD = input.bcdrReplicationEnabled ? tb * 23.55 : 0;
+  const egressBillableGb = Math.max(0, (input.outboundEgressGb ?? 0) - 100);
+  const monthlyOutboundUSD = egressBillableGb * 0.087;
+
+  const sharedInfra = monthlyStorageUSD + monthlyBcdrUSD + monthlyOutboundUSD;
+  const f32MonthlyTotalUSD = f32MonthlyComputeUSD + f32MonthlyViewerLicensingUSD + sharedInfra;
+  const f64MonthlyTotalUSD = f64MonthlyComputeUSD + f64MonthlyViewerLicensingUSD + sharedInfra;
+
+  const computePremiumF64 = Math.max(0, f64MonthlyComputeUSD - f32MonthlyComputeUSD);
+  const breakEvenPaidUsers = Math.ceil(computePremiumF64 / proPrice);
+  const recommendedTier: "F32" | "F64" = f64MonthlyTotalUSD <= f32MonthlyTotalUSD ? "F64" : "F32";
+  const monthlyDeltaUSD = Math.abs(f32MonthlyTotalUSD - f64MonthlyTotalUSD);
+
+  return {
+    f32MonthlyComputeUSD,
+    f64MonthlyComputeUSD,
+    f32MonthlyViewerLicensingUSD,
+    f64MonthlyViewerLicensingUSD,
+    monthlyStorageUSD,
+    monthlyBcdrUSD,
+    monthlyOutboundUSD,
+    f32MonthlyTotalUSD,
+    f64MonthlyTotalUSD,
+    breakEvenPaidUsers,
+    recommendedTier,
+    monthlyDeltaUSD,
+    formattedF32Total: currency.format(f32MonthlyTotalUSD),
+    formattedF64Total: currency.format(f64MonthlyTotalUSD),
+    formattedMonthlyDelta: currency.format(monthlyDeltaUSD),
+  };
 }

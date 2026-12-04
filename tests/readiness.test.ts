@@ -663,7 +663,17 @@ test('PUBLICATIONS_REGISTRY and Community Snapshot contain verified URLs and dat
   }
 });
 
-import { fetchAzureRetailFabricPrice } from '../src/lib/pricing';
+import {
+  fetchAzureRetailFabricPrice,
+  calculateF32VsF64TcoBreakEven,
+} from '../src/lib/pricing';
+import { simulateBurstingAndSmoothing } from '../src/lib/observability';
+import { deriveWorkloadFromArchitecture } from '../src/lib/architecture';
+import {
+  generateMarkdownDecisionBrief,
+  generateBicepTemplate,
+  generateTerraformTemplate,
+} from '../src/lib/reports';
 
 test('fetchAzureRetailFabricPrice falls back safely to verified snapshot with staleWarning when API is unreachable', async () => {
   const offlineFetch = (async () => {
@@ -680,6 +690,87 @@ test('fetchAzureRetailFabricPrice falls back safely to verified snapshot with st
     () => fetchAzureRetailFabricPrice('unknown-region', offlineFetch),
     /Do not silently substitute another region/
   );
+});
+
+test('EA discount and F32 vs F64 licensing break-even compute deterministically', () => {
+  const noEa = calculateReservationEconomics(64, 'eastus', 'USD', 730, 0);
+  const withEa = calculateReservationEconomics(64, 'eastus', 'USD', 730, 15);
+  assert.ok(withEa.monthlyPaygUSD < noEa.monthlyPaygUSD);
+  assert.equal(noEa.breakEvenOperatingHoursPerMonth, 434);
+
+  const tcoLowViewers = calculateF32VsF64TcoBreakEven({
+    regionId: 'eastus',
+    currencyCode: 'USD',
+    billingMode: 'reserved',
+    operatingHoursPerMonth: 730,
+    paidViewerCount: 20,
+    oneLakeStorageTb: 10,
+    bcdrReplicationEnabled: true,
+    outboundEgressGb: 200,
+  });
+  assert.equal(tcoLowViewers.recommendedTier, 'F32');
+  assert.ok(tcoLowViewers.monthlyBcdrUSD > 0);
+  assert.ok(tcoLowViewers.monthlyOutboundUSD > 0);
+
+  const tcoHighViewers = calculateF32VsF64TcoBreakEven({
+    regionId: 'eastus',
+    currencyCode: 'USD',
+    billingMode: 'reserved',
+    operatingHoursPerMonth: 730,
+    paidViewerCount: 400,
+    oneLakeStorageTb: 10,
+  });
+  assert.equal(tcoHighViewers.recommendedTier, 'F64');
+});
+
+test('simulateBurstingAndSmoothing flags 10m delay and 24h rejection under spike pressure', () => {
+  const healthy = simulateBurstingAndSmoothing({
+    capacityCu: 64,
+    backgroundBatchCu: 48,
+    backgroundDurationHours: 4,
+    interactiveBaseCu: 12,
+    interactiveSpikeMultiplier: 1.5,
+    spikeDurationMinutes: 15,
+  });
+  assert.equal(healthy.status, 'Healthy');
+  assert.equal(healthy.interactiveDelay10m, false);
+
+  const overloaded = simulateBurstingAndSmoothing({
+    capacityCu: 32,
+    backgroundBatchCu: 96,
+    backgroundDurationHours: 8,
+    interactiveBaseCu: 20,
+    interactiveSpikeMultiplier: 2.5,
+    spikeDurationMinutes: 30,
+  });
+  assert.equal(overloaded.interactiveDelay10m, true);
+  assert.equal(overloaded.interactiveRejection24h, true);
+  assert.ok(overloaded.backgroundCarryForwardDebtCuHours > 0);
+});
+
+test('deriveWorkloadFromArchitecture derives CU inputs and flags F32 semantic model memory caps', () => {
+  const template = REFERENCE_ARCHITECTURE_TEMPLATES['medallion-lakehouse'];
+  const bigTemplate = {
+    ...template,
+    nodes: template.nodes.map((n) =>
+      n.category === 'analytics' ? { ...n, dataVolumeGb: 120 } : n
+    ),
+  };
+  const derived = deriveWorkloadFromArchitecture(bigTemplate, 32);
+  assert.ok(derived.oneLakeStorageGb > 0);
+  assert.ok(derived.semanticModelMemoryGb > 10);
+  assert.ok(derived.governanceWarnings.some((w) => w.includes('10 GB max memory limit on F32')));
+});
+
+test('Markdown brief, Azure Bicep, and Terraform IaC exports generate valid templates', () => {
+  const scenario = INITIAL_REFERENCE_SCENARIOS[0];
+  const md = generateMarkdownDecisionBrief(scenario);
+  const bicep = generateBicepTemplate(scenario);
+  const tf = generateTerraformTemplate(scenario);
+
+  assert.match(md, /Microsoft Fabric Architecture & FinOps Decision Brief/);
+  assert.match(bicep, /Microsoft\.Fabric\/capacities@2023-11-01/);
+  assert.match(tf, /azapi_resource/);
 });
 
 

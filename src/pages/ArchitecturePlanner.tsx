@@ -36,7 +36,10 @@ import {
   saveDiagramToStorage,
   exportDiagramAsJSON,
   exportDiagramAsSVG,
+  deriveWorkloadFromArchitecture,
 } from "../lib/architecture";
+import { getScenarios, getActiveScenarioId, saveScenario } from "../lib/scenarios";
+import { calculateCapacity } from "../lib/calculator";
 import {
   ARCHITECTURE_STAGES,
   ArchitectureCanvas,
@@ -268,6 +271,43 @@ export function ArchitecturePlanner() {
     });
     showToast("Connection removed.");
   };
+  const syncActiveScenario = () => {
+    const derived = deriveWorkloadFromArchitecture(currentDiagram, 32);
+    const list = getScenarios();
+    const activeId = getActiveScenarioId();
+    const active = list.find((s) => s.id === activeId) || list[0];
+    if (!active) {
+      showToast("Open Engineering Workspace to create a scenario first.");
+      return;
+    }
+    const updatedInputs = {
+      ...active.inputs,
+      dataFactoryInput: {
+        ...active.inputs.dataFactoryInput,
+        monthlyPipelines: derived.estimatedMonthlyPipelines,
+        dataVolumeGb: derived.estimatedDataFactoryVolumeGb,
+      },
+      sparkComputeInput: {
+        ...active.inputs.sparkComputeInput,
+        totalNodes: derived.estimatedSparkNodes,
+      },
+      powerBiInput: {
+        ...active.inputs.powerBiInput,
+        peakConcurrentUsers: derived.estimatedPeakConcurrentUsers,
+      },
+    };
+    const evaluation = calculateCapacity(updatedInputs);
+    saveScenario({
+      ...active,
+      updatedAt: new Date().toISOString(),
+      inputs: updatedInputs,
+      evaluation,
+    });
+    showToast(
+      `Synced to '${active.name}': ${evaluation.targetSkuRecommendation.safeSkuName} (${derived.oneLakeStorageGb} GB OneLake)`,
+    );
+  };
+
   const handleTabKey = (event: React.KeyboardEvent) => {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
@@ -480,6 +520,15 @@ export function ArchitecturePlanner() {
               >
                 <FileJson size={14} />
                 <span>JSON</span>
+              </button>
+              <button
+                type="button"
+                onClick={syncActiveScenario}
+                aria-label={tx("Sync to Capacity Calculator")}
+                title={tx("Push topology workloads & OneLake footprint to active Capacity Scenario")}
+              >
+                <ArrowRight size={14} />
+                <span>{tx("Sync to Calculator")}</span>
               </button>
             </div>
           </div>

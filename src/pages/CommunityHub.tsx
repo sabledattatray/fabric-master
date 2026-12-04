@@ -17,7 +17,7 @@ export function CommunityHub() {
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Microsoft Fabric Community Contributions | Datta Sable | Fabric Master"
+        title="Microsoft Fabric Community Contributions | Fabric Master"
         description="Explore technical discussions, verified accepted solutions, IQ Community Blog publications, and open-source contributions from Datta Sable."
         url="https://fabric.dattasable.com/community"
       />

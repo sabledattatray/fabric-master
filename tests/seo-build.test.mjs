@@ -23,12 +23,15 @@ test("sitemap contains no duplicate or non-canonical URLs", () => {
   for (const url of urls) assert.equal(new URL(url).origin, SITE_ORIGIN);
 });
 
-test("robots.txt and llms.txt are emitted cleanly into dist/", () => {
+test("robots.txt, llms.txt, and ard.json are emitted cleanly into dist/", () => {
   const robots = fs.readFileSync(path.join("dist", "robots.txt"), "utf8");
   const llms = fs.readFileSync(path.join("dist", "llms.txt"), "utf8");
+  const ard = JSON.parse(fs.readFileSync(path.join("dist", ".well-known", "ard.json"), "utf8"));
   assert.match(robots, /Sitemap:\s*https:\/\/fabric\.dattasable\.com\/sitemap\.xml/);
   assert.match(robots, /Disallow:\s*\/api\//);
-  assert.match(llms, /https:\/\/fabric\.dattasable\.com\/blog/);
+  assert.match(llms, /^#\s+Fabric Master/m);
+  assert.match(llms, /\[[^\]]+\]\(https:\/\/fabric\.dattasable\.com\/blog\)/);
+  assert.equal(ard.name, "Fabric Master");
 });
 
 for (const url of urls) {
@@ -46,7 +49,9 @@ for (const url of urls) {
     assert.match(html, /class="skip-link"/i, "pages should expose an accessible skip-to-content link");
     assert.match(html, /name="viewport"/i, "pages should declare responsive viewport metadata");
     assert.ok(title, "search pages should have a title");
+    assert.ok(title.length <= 70, `title too long (${title.length} chars) on ${url}`);
     assert.ok(description, "search pages should have a description");
+    assert.ok(description.length <= 165, `description too long (${description.length} chars) on ${url}`);
     assert.ok(canonical, "search pages should have a canonical URL");
     assert.equal(canonical, url, "canonical should match the exact sitemap URL");
     assert.doesNotMatch(robots, /noindex/, "sitemap pages should be indexable");

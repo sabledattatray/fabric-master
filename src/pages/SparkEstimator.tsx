@@ -58,9 +58,7 @@ export function SparkEstimator() {
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar text-[#c9d1d9]">
       <SEO
-        title={tx(
-          "Microsoft Fabric Spark CU Sizing Estimator & Node Pool Planner",
-        )}
+        title={tx("Fabric Spark CU & Node Pool Estimator")}
         description="Estimate Capacity Units required for Apache Spark notebook & batch ETL jobs in Microsoft Fabric. Formula guidance mapping 2 Spark vCores to 1 CU."
         keywords="Microsoft Fabric Spark Estimator, Fabric Spark CU Calculator, Spark vCore to CU, Fabric Data Engineering Sizing, Spark Auto-Scaling"
         url="https://fabric.dattasable.com/spark-estimator"

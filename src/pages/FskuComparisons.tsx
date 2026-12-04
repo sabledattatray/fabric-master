@@ -50,8 +50,8 @@ export function FskuComparisons() {
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar text-[#c9d1d9]">
       <SEO
-        title={tx("Microsoft Fabric SKU & Architecture Comparison Directory")}
-        description="Comprehensive technical and pricing comparison directory for Microsoft Fabric SKUs. Compare F32 vs F64, Power BI Premium vs Fabric, Synapse vs Fabric, and Warehouse vs Lakehouse."
+        title={tx("Microsoft Fabric SKU Comparison Directory")}
+        description="Technical and pricing comparison directory for Microsoft Fabric SKUs: F32 vs F64, Power BI Premium vs Fabric, Synapse vs Fabric, and Lakehouse vs Warehouse."
         keywords="Microsoft Fabric SKU Comparisons, F32 vs F64, Power BI Premium vs Fabric, Synapse vs Fabric, Warehouse vs Lakehouse, Fabric Capacity Matrix"
         url="https://fabric.dattasable.com/fsku-comparisons"
         schema={[faqSchema]}

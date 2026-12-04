@@ -54,9 +54,7 @@ export function ReservedSavings() {
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar text-[#c9d1d9]">
       <SEO
-        title={tx(
-          "Microsoft Fabric Reserved Instance Savings Calculator (~41% Off)",
-        )}
+        title={tx("Fabric Reserved Capacity Savings Calculator")}
         description="Calculate annual budget savings with Microsoft Fabric 1-Year Reserved Capacity Instances. Compare PAYG vs Reserved pricing for F2 to F2048 SKUs."
         keywords="Microsoft Fabric Reserved Savings, Fabric Reserved Instance Calculator, Fabric 1-Year Commitment Discount, Fabric FinOps Savings"
         url="https://fabric.dattasable.com/reserved-savings"

@@ -19,8 +19,8 @@ export function Methodology() {
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Microsoft Fabric Pricing Sources & Methodology | Fabric Master"
-        description="Inspect Fabric Master's deterministic capacity sizing formulas, FinOps assumptions, known limitations, and verified Microsoft Learn and Azure pricing sources."
+        title="Fabric Master Methodology & Sources | Fabric Master"
+        description="Inspect Fabric Master's deterministic capacity sizing formulas, FinOps assumptions, limitations, and verified Microsoft Learn and Azure pricing sources."
         keywords="Fabric Master methodology, Microsoft Fabric capacity formulas, Fabric pricing sources"
         url="https://fabric.dattasable.com/methodology"
         schema={schema}

@@ -49,7 +49,7 @@ export function ArticlePage() {
   return (
     <div className="h-full overflow-y-auto flex flex-col items-center">
       <SEO
-        title={t(article.title)}
+        title={t(article.metaTitle || article.title)}
         description={t(article.description)}
         keywords={`Microsoft Fabric, ${article.category}, Capacity, Fabric Master, ${t(article.title)}`}
         type="article"

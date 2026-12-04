@@ -31,7 +31,7 @@ export function ChangelogPage() {
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Changelog | Fabric Master"
+        title="Release Changelog & Updates | Fabric Master"
         description="Release history and engineering improvements for Fabric Master, the open-source Microsoft Fabric capacity planning and FinOps workbench."
         url="https://fabric.dattasable.com/changelog"
       />

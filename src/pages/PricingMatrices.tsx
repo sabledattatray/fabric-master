@@ -360,9 +360,9 @@ export function PricingMatrices() {
   return (
     <div className="h-full overflow-y-auto flex flex-col items-center bg-[#0d1117] text-[#c9d1d9] custom-scrollbar">
       <SEO
-        title={t("Microsoft Fabric Pricing Calculator & SKU Cost Guide")}
+        title={t("Microsoft Fabric Pricing & SKU Cost Matrix")}
         description={t(
-          "Compare current Microsoft Fabric pricing across every F-SKU. Instantly estimate Pay-As-You-Go costs, Reserved Capacity savings, and monthly infrastructure expenses.",
+          "Compare Microsoft Fabric pricing across every F-SKU. Estimate Pay-As-You-Go costs, 1-Year Reserved savings, and regional monthly spend.",
         )}
         keywords="Microsoft Fabric Pricing Calculator, Microsoft Fabric Cost, Microsoft Fabric Capacity Units, Microsoft Fabric CU, Microsoft Fabric F64 pricing, Microsoft Fabric Reserved Instance, Microsoft Fabric PAYG"
       />

@@ -3,46 +3,45 @@
 > Fabric Master is an independent, open-source Microsoft Fabric engineering, capacity planning, and FinOps platform created by Datta Sable. It is not affiliated with or endorsed by Microsoft.
 
 ## Founder & Primary Consulting Site
-- Founder: Datta Sable (Independent BI & Automation Consultant)
-- Author Profile: https://fabric.dattasable.com/authors/datta-sable
-- Primary Consulting Website: https://dattasable.com
-- GitHub Repository: https://github.com/sabledattatray/fabric-master
+- [Datta Sable — Author Profile](https://fabric.dattasable.com/authors/datta-sable): Independent BI & Automation Consultant and creator of Fabric Master.
+- [Datta Sable — Consulting Website](https://dattasable.com): Enterprise Microsoft Fabric, Power BI, and automation consulting.
+- [Fabric Master GitHub Repository](https://github.com/sabledattatray/fabric-master): Open-source MIT repository.
 
 ## Interactive Tools & Calculators
-- Capacity Sizing Wizard: https://fabric.dattasable.com/wizard
-- Cost Calculator: https://fabric.dattasable.com/cost-calculator
-- Regional Pricing Explorer: https://fabric.dattasable.com/pricing
-- Reserved Capacity Savings Planner: https://fabric.dattasable.com/reserved-savings
-- Spark CU Estimator: https://fabric.dattasable.com/spark-estimator
-- Power BI Capacity Planner: https://fabric.dattasable.com/power-bi-capacity
-- Total Cost of Ownership (TCO): https://fabric.dattasable.com/tco
-- Migration Planner: https://fabric.dattasable.com/migration-planner
-- Capacity Observability & Diagnostics: https://fabric.dattasable.com/observability
+- [Capacity Sizing Wizard](https://fabric.dattasable.com/wizard): Workload-first CU demand estimator across Data Factory, Spark, and Power BI.
+- [Cost Calculator](https://fabric.dattasable.com/cost-calculator): Multi-region PAYG vs. 1-Year Reserved F-SKU cost calculator.
+- [Regional Pricing Explorer](https://fabric.dattasable.com/pricing): Regional F2–F2048 Azure pricing matrix.
+- [Reserved Capacity Savings Planner](https://fabric.dattasable.com/reserved-savings): Break-even operating hours and commitment savings modeler.
+- [Spark CU Estimator](https://fabric.dattasable.com/spark-estimator): Apache Spark vCore-to-CU pool estimator.
+- [Power BI Capacity Planner](https://fabric.dattasable.com/power-bi-capacity): Concurrent user and Direct Lake capacity sizing.
+- [Total Cost of Ownership (TCO) Planner](https://fabric.dattasable.com/tco): 3-year TCO and F32 vs. F64 licensing break-even calculator.
+- [Migration Planner](https://fabric.dattasable.com/migration-planner): Synapse, Databricks, and Power BI Premium migration sizing.
+- [Capacity Observability & Diagnostics](https://fabric.dattasable.com/observability): Client-side CSV/JSON telemetry ingestion and 24h vs. 5m smoothing simulator.
 
 ## Core Knowledge & Reference Hubs
-- Documentation Hub: https://fabric.dattasable.com/docs
-- F-SKU Comparison Hub: https://fabric.dattasable.com/fsku-comparisons
-- Engineering Glossary: https://fabric.dattasable.com/glossary
-- Methodology & Official Sources: https://fabric.dattasable.com/methodology
-- Publications & Fabric IQ Companion: https://fabric.dattasable.com/publications/fabric-iq-semantic-models-ai-agents-mcp
+- [Documentation Hub](https://fabric.dattasable.com/docs): Technical guides on Fabric capacities, throttling, Spark, and governance.
+- [F-SKU Comparison Hub](https://fabric.dattasable.com/fsku-comparisons): Side-by-side F-SKU and architecture comparisons.
+- [Engineering Glossary](https://fabric.dattasable.com/glossary): Concise definitions for Microsoft Fabric and FinOps terms.
+- [Methodology & Official Sources](https://fabric.dattasable.com/methodology): Deterministic formulas, assumptions, and Microsoft Learn citations.
+- [Fabric IQ & MCP Companion Guide](https://fabric.dattasable.com/publications/fabric-iq-semantic-models-ai-agents-mcp): From Power BI semantic models to governed AI agents.
 
-## Engineering Blog (15 Long-Form Guides)
-- Blog Index: https://fabric.dattasable.com/blog
-- Capacity Planning (Workload-First): https://fabric.dattasable.com/blog/microsoft-fabric-capacity-planning-workload-first
-- Throttling & Smoothing Metrics: https://fabric.dattasable.com/blog/fabric-throttling-smoothing-carryforward-metrics
-- Lakehouse vs. Warehouse: https://fabric.dattasable.com/blog/fabric-lakehouse-vs-warehouse-decision-guide
-- Direct Lake Query Modes: https://fabric.dattasable.com/blog/direct-lake-fabric-query-modes-fallback-capacity
-- Data Factory Pipeline Costs: https://fabric.dattasable.com/blog/fabric-data-factory-pipeline-cost-estimation
-- Workspace Monitoring: https://fabric.dattasable.com/blog/microsoft-fabric-workspace-monitoring-operational-telemetry
-- Spark Environments & Libraries: https://fabric.dattasable.com/blog/fabric-spark-environments-python-library-management
-- Dataflow Gen2 Performance: https://fabric.dattasable.com/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy
-- Metadata-Driven Pipelines: https://fabric.dattasable.com/blog/metadata-driven-fabric-data-factory-pipelines
-- Lakehouse Data Quality Gates: https://fabric.dattasable.com/blog/fabric-lakehouse-data-quality-gates-schema-validation
-- Fabric Mirroring & CDC: https://fabric.dattasable.com/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost
-- Reserved Capacity vs. PAYG Math: https://fabric.dattasable.com/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even
-- OneLake Shortcuts & Federation: https://fabric.dattasable.com/blog/onelake-shortcuts-adls-s3-zero-copy-governance
-- Fabric Git Integration (PBIP & TMDL): https://fabric.dattasable.com/blog/microsoft-fabric-git-integration-branching-strategy
-- Fabric Activator & Event Alerts: https://fabric.dattasable.com/blog/microsoft-fabric-activator-event-driven-alerts-automation
+## Engineering Blog
+- [Microsoft Fabric Engineering Blog](https://fabric.dattasable.com/blog): All 15 long-form engineering guides.
+- [Microsoft Fabric Capacity Planning: Workload-First Method](https://fabric.dattasable.com/blog/microsoft-fabric-capacity-planning-workload-first)
+- [Fabric Throttling Explained: Smoothing & Carryforward](https://fabric.dattasable.com/blog/fabric-throttling-smoothing-carryforward-metrics)
+- [Fabric Lakehouse vs. Warehouse Decision Guide](https://fabric.dattasable.com/blog/fabric-lakehouse-vs-warehouse-decision-guide)
+- [Direct Lake Query Modes & Fallback](https://fabric.dattasable.com/blog/direct-lake-fabric-query-modes-fallback-capacity)
+- [Fabric Data Factory Pipeline Cost Estimation](https://fabric.dattasable.com/blog/fabric-data-factory-pipeline-cost-estimation)
+- [Microsoft Fabric Workspace Monitoring](https://fabric.dattasable.com/blog/microsoft-fabric-workspace-monitoring-operational-telemetry)
+- [Fabric Spark Environments & Library Management](https://fabric.dattasable.com/blog/fabric-spark-environments-python-library-management)
+- [Dataflow Gen2 Query Folding & Fast Copy](https://fabric.dattasable.com/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy)
+- [Metadata-Driven Fabric Pipelines](https://fabric.dattasable.com/blog/metadata-driven-fabric-data-factory-pipelines)
+- [Lakehouse Data Quality Gates](https://fabric.dattasable.com/blog/fabric-lakehouse-data-quality-gates-schema-validation)
+- [Microsoft Fabric Mirroring & CDC](https://fabric.dattasable.com/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost)
+- [Reserved Capacity vs. Pay-As-You-Go Math](https://fabric.dattasable.com/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even)
+- [OneLake Shortcuts & Cross-Cloud Federation](https://fabric.dattasable.com/blog/onelake-shortcuts-adls-s3-zero-copy-governance)
+- [Microsoft Fabric Git Integration: Branching, PBIP & TMDL](https://fabric.dattasable.com/blog/microsoft-fabric-git-integration-branching-strategy)
+- [Microsoft Fabric Activator: Event Alerts & Automation](https://fabric.dattasable.com/blog/microsoft-fabric-activator-event-driven-alerts-automation)
 
-## Sitemap
-- XML Sitemap: https://fabric.dattasable.com/sitemap.xml
+## Sitemaps & Discovery
+- [XML Sitemap](https://fabric.dattasable.com/sitemap.xml)

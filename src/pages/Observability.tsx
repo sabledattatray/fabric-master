@@ -13,6 +13,8 @@ import { useEnglishText } from "../lib/english";
 import React, { useState, useMemo, useRef } from "react";
 import { SEO } from "../components/SEO";
 import { Link } from "react-router-dom";
+import { FormulaCitationDrawer } from "../components/FormulaCitationDrawer";
+import { simulateBurstingAndSmoothing } from "../lib/observability";
 import {
   Activity,
   Cpu,
@@ -90,6 +92,10 @@ export function Observability() {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [showQualityModal, setShowQualityModal] = useState<boolean>(false);
   const [showSmoothingHelp, setShowSmoothingHelp] = useState<boolean>(false);
+  const [simBgCu, setSimBgCu] = useState<number>(48);
+  const [simBgHours, setSimBgHours] = useState<number>(4);
+  const [simInterCu, setSimInterCu] = useState<number>(18);
+  const [simSpikeMult, setSimSpikeMult] = useState<number>(2.5);
   const fileInputRef = useRef<HTMLInputElement>(null);
   // Active planning scenarios for comparison
   const scenarios = useMemo(() => getScenarios(), []);
@@ -104,6 +110,19 @@ export function Observability() {
     const found = CAPACITY_SKUS.find((s) => s.sku === selectedSku);
     return found ? found.cu : 64;
   }, [selectedSku]);
+
+  const burstingSim = useMemo(
+    () =>
+      simulateBurstingAndSmoothing({
+        capacityCu: evaluatedCapacityLimit,
+        backgroundBatchCu: simBgCu,
+        backgroundDurationHours: simBgHours,
+        interactiveBaseCu: simInterCu,
+        interactiveSpikeMultiplier: simSpikeMult,
+        spikeDurationMinutes: 15,
+      }),
+    [evaluatedCapacityLimit, simBgCu, simBgHours, simInterCu, simSpikeMult],
+  );
   // Telemetry comparison against active scenario
   const scenarioComparison = useMemo(() => {
     const plannedSku =
@@ -214,8 +233,8 @@ export function Observability() {
   return (
     <div className="min-h-screen bg-[#0d1117] text-[#c9d1d9] pb-16">
       <SEO
-        title="Capacity Observability"
-        description="Analyze capacity metrics and inspect workload assumptions."
+        title="Fabric Capacity Observability & Diagnostics"
+        description="Analyze Microsoft Fabric Capacity Metrics CSV/JSON telemetry, model 24-hour vs. 5-minute smoothing, and diagnose throttling risks locally."
       />
 
       {/* Hero Header */}
@@ -697,6 +716,92 @@ export function Observability() {
               </AreaChart>
             </ResponsiveContainer>
           </div>
+        </div>
+
+        {/* Interactive Stress Test & Bursting Simulator */}
+        <div className="bg-[#161b22] border border-[#30363d] rounded-xl p-6 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <Zap className="w-4 h-4 text-[#58a6ff]" />
+                {tx("Stress Test & Bursting Simulator (24h vs. 5m Smoothing)")}
+              </h2>
+              <p className="text-xs text-[#8b949e] mt-1">
+                Model 24-hour background smoothing against 5-minute interactive query spikes on {selectedSku} ({evaluatedCapacityLimit} CUs).
+              </p>
+            </div>
+            <span
+              className={`text-xs font-semibold px-3 py-1 rounded-full border ${
+                burstingSim.status === "Healthy"
+                  ? "bg-[#238636]/20 text-[#3fb950] border-[#238636]/40"
+                  : burstingSim.status === "Interactive Delay (10m)"
+                    ? "bg-[#d29922]/20 text-[#e3b341] border-[#d29922]/40"
+                    : "bg-[#da3633]/20 text-[#f85149] border-[#da3633]/40"
+              }`}
+            >
+              {burstingSim.status} ({burstingSim.peakUtilizationPercent}% peak)
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <label className="space-y-1.5 text-[#c9d1d9]">
+              <div className="flex justify-between">
+                <span>Background Batch Burst</span>
+                <span className="font-mono text-[#58a6ff]">{simBgCu} CU</span>
+              </div>
+              <input type="range" min={0} max={256} step={4} value={simBgCu} onChange={(e) => setSimBgCu(Number(e.target.value))} className="w-full" />
+            </label>
+            <label className="space-y-1.5 text-[#c9d1d9]">
+              <div className="flex justify-between">
+                <span>Batch Window Duration</span>
+                <span className="font-mono text-[#58a6ff]">{simBgHours} hrs</span>
+              </div>
+              <input type="range" min={1} max={24} step={1} value={simBgHours} onChange={(e) => setSimBgHours(Number(e.target.value))} className="w-full" />
+            </label>
+            <label className="space-y-1.5 text-[#c9d1d9]">
+              <div className="flex justify-between">
+                <span>Interactive Base Demand</span>
+                <span className="font-mono text-[#58a6ff]">{simInterCu} CU</span>
+              </div>
+              <input type="range" min={2} max={128} step={2} value={simInterCu} onChange={(e) => setSimInterCu(Number(e.target.value))} className="w-full" />
+            </label>
+            <label className="space-y-1.5 text-[#c9d1d9]">
+              <div className="flex justify-between">
+                <span>Concurrent User Spike</span>
+                <span className="font-mono text-[#58a6ff]">{simSpikeMult.toFixed(1)}x</span>
+              </div>
+              <input type="range" min={1} max={5} step={0.2} value={simSpikeMult} onChange={(e) => setSimSpikeMult(Number(e.target.value))} className="w-full" />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+            <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+              <div className="text-[#8b949e]">24h Smoothed Background</div>
+              <div className="text-base font-bold text-white mt-0.5">{burstingSim.smoothedBackgroundCu} CU</div>
+            </div>
+            <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+              <div className="text-[#8b949e]">5m Peak Interactive</div>
+              <div className="text-base font-bold text-white mt-0.5">{burstingSim.peakInteractiveCu} CU</div>
+            </div>
+            <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+              <div className="text-[#8b949e]">10m Delay / 24h Rejection</div>
+              <div className="text-base font-bold text-white mt-0.5">
+                {burstingSim.interactiveRejection24h ? "Rejection Risk" : burstingSim.interactiveDelay10m ? "10m Delay Risk" : "None"}
+              </div>
+            </div>
+            <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+              <div className="text-[#8b949e]">Carry-Forward Debt</div>
+              <div className="text-base font-bold text-white mt-0.5">{burstingSim.backgroundCarryForwardDebtCuHours} CU-hrs</div>
+            </div>
+          </div>
+
+          <FormulaCitationDrawer
+            title="Fabric Smoothing & Throttling Windows"
+            formula={`Smoothed_Background_CU = (${simBgCu} CU × ${simBgHours}h) / 24h = ${burstingSim.smoothedBackgroundCu} CU\nPeak_5m_Total_CU = ${burstingSim.smoothedBackgroundCu} + (${simInterCu} × ${simSpikeMult.toFixed(1)}) = ${burstingSim.totalPeakSmoothedCu} CU (${burstingSim.peakUtilizationPercent}% of ${evaluatedCapacityLimit} CU)`}
+            citationLabel="Microsoft Fabric Throttling & Smoothing Documentation"
+            citationUrl="https://learn.microsoft.com/en-us/fabric/enterprise/throttling"
+            notes="Background jobs smooth over 24 hours; interactive operations smooth over 5 minutes and trigger 10-minute delay or 24-hour rejection when sustained overage builds."
+          />
         </div>
 
         {/* Breakdown by Workload Engine & Throttling Diagnostics */}

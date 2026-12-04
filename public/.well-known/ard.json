@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "name": "Fabric Master",
+  "description": "Independent open-source Microsoft Fabric capacity planning, SKU sizing, pricing, architecture, and FinOps engineering platform.",
+  "url": "https://fabric.dattasable.com",
+  "documentation": "https://fabric.dattasable.com/docs",
+  "llms_txt": "https://fabric.dattasable.com/llms.txt",
+  "sitemap": "https://fabric.dattasable.com/sitemap.xml",
+  "license": "MIT",
+  "author": {
+    "name": "Datta Sable",
+    "url": "https://dattasable.com"
+  },
+  "resources": [
+    {
+      "name": "Capacity Sizing Wizard",
+      "type": "tool",
+      "url": "https://fabric.dattasable.com/wizard"
+    },
+    {
+      "name": "Cost Calculator",
+      "type": "tool",
+      "url": "https://fabric.dattasable.com/cost-calculator"
+    },
+    {
+      "name": "Total Cost of Ownership Planner",
+      "type": "tool",
+      "url": "https://fabric.dattasable.com/tco"
+    },
+    {
+      "name": "Capacity Observability & Diagnostics",
+      "type": "tool",
+      "url": "https://fabric.dattasable.com/observability"
+    },
+    {
+      "name": "Engineering Blog",
+      "type": "collection",
+      "url": "https://fabric.dattasable.com/blog"
+    },
+    {
+      "name": "Capacity Evaluation API",
+      "type": "api",
+      "url": "https://fabric.dattasable.com/api/v1/capacity-evaluation",
+      "method": "POST"
+    }
+  ]
+}

@@ -50,9 +50,9 @@ export function Documentation() {
   return (
     <div className="documentation-page">
       <SEO
-        title={t("Documentation & Articles")}
+        title={t("Microsoft Fabric Documentation & Guides")}
         description={t(
-          "Learn how to optimize your Microsoft Fabric workloads, understand capacity units, and manage your FinOps.",
+          "Learn how to size Microsoft Fabric capacities, optimize Spark and Power BI workloads, avoid throttling, and manage FinOps costs.",
         )}
         keywords="Microsoft Fabric, Documentation, Articles, FinOps, Capacity Planning"
       />

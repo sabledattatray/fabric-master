@@ -107,7 +107,7 @@ export function Landing() {
   return (
     <div className="landing-page">
       <SEO
-        title="Microsoft Fabric Capacity Planner & Cost Calculator"
+        title="Microsoft Fabric Capacity & Cost Planner"
         description="Plan Microsoft Fabric capacity, estimate regional costs, compare F-SKUs and design data architectures with Fabric Master's free open-source tools."
         keywords="Microsoft Fabric capacity planning, Microsoft Fabric engineering tools, Microsoft Fabric architecture planner"
         url="https://fabric.dattasable.com"
@@ -445,15 +445,18 @@ export function Landing() {
             {ARTICLES.slice(0, 3).map((guide, i) => {
               const guideImages = [
                 {
-                  src: "/images/docs/getting-started-fabric-master.webp",
+                  src: "/images/docs/getting-started-fabric-master-sm.webp",
+                  srcSet: "/images/docs/getting-started-fabric-master-sm.webp 780w, /images/docs/getting-started-fabric-master.webp 1672w",
                   alt: "Microsoft Fabric Capacity Estimation Guide diagram",
                 },
                 {
-                  src: "/images/docs/understanding-fabric-capacities.webp",
+                  src: "/images/docs/understanding-fabric-capacities-sm.webp",
+                  srcSet: "/images/docs/understanding-fabric-capacities-sm.webp 780w, /images/docs/understanding-fabric-capacities.webp 1672w",
                   alt: "Microsoft Fabric Capacity Units Explained diagram",
                 },
                 {
-                  src: "/images/docs/optimizing-spark-workloads.webp",
+                  src: "/images/docs/optimizing-spark-workloads-sm.webp",
+                  srcSet: "/images/docs/optimizing-spark-workloads-sm.webp 780w, /images/docs/optimizing-spark-workloads.webp 1672w",
                   alt: "Measuring Spark Workloads Before Scaling diagram",
                 },
               ];
@@ -467,6 +470,10 @@ export function Landing() {
                 <div className="w-full overflow-hidden border-b border-[var(--color-border)] bg-[#090D14]">
                   <img
                     src={img.src}
+                    srcSet={img.srcSet}
+                    sizes="(max-width: 768px) 100vw, 389px"
+                    width="780"
+                    height="439"
                     alt={img.alt}
                     className="w-full aspect-video object-cover block"
                     loading="lazy"
@@ -600,7 +607,11 @@ export function Landing() {
               <article className="grid gap-6 md:grid-cols-12 items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] overflow-hidden p-4 sm:p-6">
                 <div className="md:col-span-6 rounded-lg overflow-hidden border border-[var(--color-border)] bg-[#090D14]">
                   <img
-                    src={pub.featuredImage}
+                    src={pub.featuredImage.replace(".webp", "-sm.webp")}
+                    srcSet={`${pub.featuredImage.replace(".webp", "-sm.webp")} 960w, ${pub.featuredImage} 1672w`}
+                    sizes="(max-width: 768px) 100vw, 531px"
+                    width="960"
+                    height="540"
                     alt={pub.featuredImageAlt}
                     className="w-full aspect-video object-contain block"
                     loading="lazy"
@@ -610,7 +621,7 @@ export function Landing() {
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
                     <span className="font-semibold text-[var(--color-accent-primary)]">{pub.publisherName}</span>
                     <span>·</span>
-                    <span>By <Link to="/authors/datta-sable" className="underline">{AUTHOR_PROFILE.name}</Link></span>
+                    <span>By <Link to="/authors/datta-sable" className="underline" aria-label="Datta Sable — Fabric Master Author Profile">{AUTHOR_PROFILE.name} (Author profile)</Link></span>
                     <span>·</span>
                     <time dateTime={pub.publicationDate}>{pub.publicationDate}</time>
                     <span>·</span>

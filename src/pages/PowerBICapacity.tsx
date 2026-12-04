@@ -56,7 +56,7 @@ export function PowerBICapacity() {
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar text-[#c9d1d9]">
       <SEO
-        title={tx("Power BI Capacity Sizing & User Concurrency Estimator")}
+        title={tx("Power BI Capacity & Concurrency Estimator")}
         description="Estimate Microsoft Fabric Capacity Units needed to support concurrent Power BI users, Direct Lake semantic models, and DAX query rendering."
         keywords="Power BI Capacity Estimator, Fabric Power BI Sizing, Direct Lake Mode, Power BI Concurrency Calculator, Fabric F64 Power BI Free Users"
         url="https://fabric.dattasable.com/power-bi-capacity"

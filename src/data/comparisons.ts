@@ -23,7 +23,7 @@ export const COMPARISONS_DATA: ComparisonData[] = [
     slug: "f32-vs-f64",
     title: "F32 vs F64 Capacity Comparison",
     subtitle: "The Critical Decision: Standard Production vs. Enterprise Copilot & Free Licensing",
-    description: "Compare Microsoft Fabric F32 and F64 capacities. Understand the crucial differences in compute power, Power BI free user distribution, Microsoft Fabric Copilot support, and monthly cost impact.",
+    description: "Compare Microsoft Fabric F32 vs. F64 capacities across compute units, Power BI free viewer licensing, Copilot support, and monthly cost.",
     leftName: "F32 (32 CU)",
     rightName: "F64 (64 CU)",
     specs: [

@@ -9,8 +9,8 @@ export function CommunitySolutions() {
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Verified Accepted Solutions | Microsoft Fabric Community | Fabric Master"
-        description="Verified accepted solutions contributed by Datta Sable on the Microsoft Fabric Community forum for workspace permissions, SQLMI CDC mirroring, and OneLake storage."
+        title="Verified Fabric Accepted Solutions | Fabric Master"
+        description="Verified accepted solutions by Datta Sable on the Microsoft Fabric Community forum for workspace permissions, SQLMI CDC mirroring, and OneLake."
         url="https://fabric.dattasable.com/community/solutions"
       />
       <main id="main-content" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">

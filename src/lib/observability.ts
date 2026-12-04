@@ -959,3 +959,96 @@ export function getSampleSparkBatchBurn(): ObservabilitySummary {
     16
   );
 }
+
+export interface BurstingSimulatorInput {
+  capacityCu: number;
+  backgroundBatchCu: number;
+  backgroundDurationHours: number;
+  interactiveBaseCu: number;
+  interactiveSpikeMultiplier: number;
+  spikeDurationMinutes: number;
+}
+
+export interface BurstingSimulatorPoint {
+  windowLabel: string;
+  smoothedBackgroundCu: number;
+  smoothedInteractiveCu: number;
+  totalSmoothedCu: number;
+  utilizationPercent: number;
+}
+
+export interface BurstingSimulatorResult {
+  capacityCu: number;
+  smoothedBackgroundCu: number;
+  peakInteractiveCu: number;
+  totalPeakSmoothedCu: number;
+  peakUtilizationPercent: number;
+  interactiveDelay10m: boolean;
+  interactiveRejection24h: boolean;
+  backgroundCarryForwardDebtCuHours: number;
+  status: "Healthy" | "Interactive Delay (10m)" | "24h Interactive Rejection & Debt";
+  timeline: BurstingSimulatorPoint[];
+}
+
+/**
+ * Deterministically models Microsoft Fabric 24-hour background smoothing
+ * (Spark/Data Factory) vs. 5-minute interactive smoothing (Power BI Direct Lake/Import).
+ */
+export function simulateBurstingAndSmoothing(
+  input: BurstingSimulatorInput
+): BurstingSimulatorResult {
+  const cap = Math.max(2, input.capacityCu);
+  const bgHours = Math.max(0, Math.min(24, input.backgroundDurationHours));
+  const bgBurstCu = Math.max(0, input.backgroundBatchCu);
+  const smoothedBackgroundCu = Number(((bgBurstCu * bgHours) / 24).toFixed(2));
+
+  const interactiveBase = Math.max(0, input.interactiveBaseCu);
+  const spikeMult = Math.max(1, input.interactiveSpikeMultiplier);
+  const spikeMins = Math.max(5, Math.min(180, input.spikeDurationMinutes));
+  const peakInteractiveCu = Number((interactiveBase * spikeMult).toFixed(2));
+  const totalPeakSmoothedCu = Number((smoothedBackgroundCu + peakInteractiveCu).toFixed(2));
+  const peakUtilizationPercent = Math.round((totalPeakSmoothedCu / cap) * 100);
+
+  const excessPeakCu = Math.max(0, totalPeakSmoothedCu - cap);
+  const backgroundCarryForwardDebtCuHours = Number(
+    ((excessPeakCu * spikeMins) / 60 + Math.max(0, smoothedBackgroundCu - cap) * 24).toFixed(2)
+  );
+
+  const interactiveDelay10m = peakUtilizationPercent >= 100;
+  const interactiveRejection24h = peakUtilizationPercent >= 120 || backgroundCarryForwardDebtCuHours > cap * 0.25;
+
+  const status: BurstingSimulatorResult["status"] = interactiveRejection24h
+    ? "24h Interactive Rejection & Debt"
+    : interactiveDelay10m
+      ? "Interactive Delay (10m)"
+      : "Healthy";
+
+  // Build 12 5-minute windows around the spike (0m..55m)
+  const timeline: BurstingSimulatorPoint[] = [];
+  const spikeWindows = Math.max(1, Math.round(spikeMins / 5));
+  for (let i = 0; i < 12; i++) {
+    const inSpike = i >= 2 && i < 2 + spikeWindows;
+    const inter = Number((inSpike ? peakInteractiveCu : interactiveBase).toFixed(2));
+    const total = Number((smoothedBackgroundCu + inter).toFixed(2));
+    timeline.push({
+      windowLabel: `${i * 5}m`,
+      smoothedBackgroundCu,
+      smoothedInteractiveCu: inter,
+      totalSmoothedCu: total,
+      utilizationPercent: Math.round((total / cap) * 100),
+    });
+  }
+
+  return {
+    capacityCu: cap,
+    smoothedBackgroundCu,
+    peakInteractiveCu,
+    totalPeakSmoothedCu,
+    peakUtilizationPercent,
+    interactiveDelay10m,
+    interactiveRejection24h,
+    backgroundCarryForwardDebtCuHours,
+    status,
+    timeline,
+  };
+}

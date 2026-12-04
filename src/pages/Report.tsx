@@ -32,6 +32,10 @@ import {
   generatePrintableHTMLReport,
   downloadHTMLReport,
   downloadCSVReport,
+  generateMarkdownDecisionBrief,
+  generateBicepTemplate,
+  generateTerraformTemplate,
+  downloadTextArtifact,
   REPORT_DISCLAIMER_TEXT,
 } from "../lib/reports";
 import { calculateCapacity } from "../lib/calculator";
@@ -162,6 +166,45 @@ export function Report() {
             >
               <FileText className="w-3.5 h-3.5" />
               {tx("Download CSV")}
+            </button>
+            <button
+              onClick={() =>
+                downloadTextArtifact(
+                  generateMarkdownDecisionBrief(activeScenario),
+                  `fabric-master-brief-${activeScenario.name.replace(/\s+/g, "-").toLowerCase()}.md`,
+                  "text/markdown",
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#21262d] text-[#c9d1d9] hover:bg-[#30363d] border border-[#30363d] transition"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              {tx("Markdown Brief")}
+            </button>
+            <button
+              onClick={() =>
+                downloadTextArtifact(
+                  generateBicepTemplate(activeScenario),
+                  `fabric-capacity-${activeScenario.name.replace(/\s+/g, "-").toLowerCase()}.bicep`,
+                  "text/plain",
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#21262d] text-[#c9d1d9] hover:bg-[#30363d] border border-[#30363d] transition"
+            >
+              <FolderDown className="w-3.5 h-3.5" />
+              {tx("Bicep IaC")}
+            </button>
+            <button
+              onClick={() =>
+                downloadTextArtifact(
+                  generateTerraformTemplate(activeScenario),
+                  `fabric-capacity-${activeScenario.name.replace(/\s+/g, "-").toLowerCase()}.tf`,
+                  "text/plain",
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#21262d] text-[#c9d1d9] hover:bg-[#30363d] border border-[#30363d] transition"
+            >
+              <FolderDown className="w-3.5 h-3.5" />
+              {tx("Terraform IaC")}
             </button>
           </div>
         </div>

@@ -9,8 +9,8 @@ export function CommunityDiscussions() {
   return (
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
       <SEO
-        title="Microsoft Fabric Technical Discussions | Datta Sable | Fabric Master"
-        description="Selected Microsoft Fabric Community architectural discussions by Datta Sable covering Direct Lake vs Import Mode, Warehouse Polaris architecture, and Data Science."
+        title="Fabric Technical Discussions | Fabric Master"
+        description="Microsoft Fabric Community architectural discussions by Datta Sable on Direct Lake vs Import Mode, Warehouse Polaris architecture, and Data Science."
         url="https://fabric.dattasable.com/community/discussions"
       />
       <main id="main-content" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">

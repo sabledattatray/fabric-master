@@ -60,9 +60,7 @@ export function CostCalculator() {
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar text-[#c9d1d9]">
       <SEO
-        title={tx(
-          "Microsoft Fabric Cost Calculator & FinOps Pricing Estimator",
-        )}
+        title={tx("Microsoft Fabric Cost & FinOps Calculator")}
         description="Calculate Microsoft Fabric costs across Pay-As-You-Go and 1-Year Reserved Instance tiers. Sizing guidance for F2 to F2048 SKUs with annual savings models."
         keywords="Microsoft Fabric Cost Calculator, Fabric Pricing Estimator, Fabric Capacity Pricing, Microsoft Fabric FinOps, Fabric Reserved Instance Savings"
         url="https://fabric.dattasable.com/cost-calculator"
