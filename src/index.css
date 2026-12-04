@@ -6,10 +6,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", sans-serif;
-  --font-display: "Inter", "Segoe UI Variable", "Segoe UI", sans-serif;
-  --font-hero: "Inter", "Segoe UI Variable", "Segoe UI", sans-serif;
-  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --font-sans: "Segoe UI", system-ui;
+  --font-display: "Segoe UI", system-ui;
+  --font-hero: "Segoe UI", system-ui;
+  --font-mono: "Segoe UI", system-ui;
   --color-blue-50: #effcf7;
   --color-blue-100: #d4f7e9;
   --color-blue-200: #a8eed6;

@@ -112,7 +112,7 @@ export function generatePrintableHTMLReport(
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Segoe UI", system-ui;
       color: #0f172a;
       background: #ffffff;
       line-height: 1.5;
