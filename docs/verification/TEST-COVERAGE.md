@@ -1,22 +1,25 @@
 # Test Coverage & Code Quality Report (`docs/verification/TEST-COVERAGE.md`)
 
-**Date:** 2026-12-04  
-**Command:** `npx tsx --test --experimental-test-coverage tests/readiness.test.ts` (**41/41** passing)  
-**Lint & Typecheck:** `npm run lint` (**0 errors**, 109 unused-import warnings in legacy UI files) · `npm run typecheck` (**0 errors**)
+**Date:** 2026-12-04 (`v5.0.1`)  
+**Unit/Readiness Command:** `npx tsx --test --experimental-test-coverage tests/readiness.test.ts` (**47/47** passing)  
+**SEO & Perf Command:** `npm run test:seo` (**71/71** passing) · `npm run test:performance` (**5/5** passing)  
+**E2E & Accessibility Command:** `npm run test:e2e` (**18/18** passing via Playwright + `@axe-core/playwright`)  
+**Lint & Typecheck:** `npm run lint` (**0 errors, 0 warnings**) · `npm run typecheck` (**0 errors**)
 
 ## Measured Coverage (Actual Output)
 
 | Module | Line % | Branch % | Function % |
 | :--- | ---: | ---: | ---: |
-| `src/lib/calculator.ts` | 90.21% | 88.24% | 100.00% |
-| `src/lib/pricing.ts` | 97.06% | 69.81% | 90.48% |
-| `src/lib/observability.ts` | 91.94% | 77.06% | 94.87% |
-| `src/lib/architecture.ts` | 94.01% | 75.51% | 83.33% |
-| `src/lib/reports.ts` | 97.09% | 54.72% | 73.33% |
-| `src/lib/governance.ts` | 100.00% | 55.56% | 66.67% |
-| `src/lib/semanticModel.ts` | 88.81% | 37.14% | 100.00% |
+| `src/lib/calculator.ts` | 100.00% | 94.44% | 100.00% |
+| `src/lib/governance.ts` | 100.00% | 94.12% | 100.00% |
+| `src/lib/migration.ts` | 100.00% | 88.89% | 100.00% |
+| `src/lib/pricing.ts` | 99.49% | 85.07% | 95.24% |
+| `src/lib/semanticModel.ts` | 98.51% | 84.78% | 100.00% |
+| `src/lib/observability.ts` | 92.69% | 78.16% | 94.87% |
+| `src/lib/architecture.ts` | 93.66% | 75.51% | 83.33% |
+| `src/lib/reports.ts` | 96.22% | 58.49% | 73.33% |
 | `src/lib/scenarios.ts` | 62.46% | 59.38% | 23.53% |
 | `src/types.ts` | 97.62% | 87.50% | 100.00% |
-| **All Files (Measured Total)** | **91.65%** | **67.97%** | **79.43%** |
+| **All Files (Measured Total)** | **92.48%** | **76.28%** | **81.25%** |
 
-**Note:** `scenarios.ts` has lower function coverage (`23.53%`) because `localStorage` CRUD helpers are browser-bound; core schema & import guards are covered.
+**Note:** Browser `localStorage` CRUD and DOM download helpers are additionally exercised in live Chromium via Playwright (`tests/e2e/functional-and-a11y.spec.ts`).

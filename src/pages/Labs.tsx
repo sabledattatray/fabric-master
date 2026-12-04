@@ -6,16 +6,13 @@ import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 import {
   Beaker,
-  Sparkles,
   ArrowRight,
-  Zap,
   CheckCircle2,
   ShieldAlert,
 } from "lucide-react";
 import { useEnglishText } from "../lib/english";
 export function Labs() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   return (
     <div className="h-full overflow-y-auto flex flex-col bg-[#0d1117] custom-scrollbar">
       <SEO

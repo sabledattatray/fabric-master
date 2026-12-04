@@ -21,8 +21,7 @@ import { calculateCapacity } from "./calculator";
 import {
   calculateReservationEconomics,
   SUPPORTED_CURRENCIES,
-  REGIONAL_PRICING_CATALOG,
-  PRICING_PROVENANCE_METADATA
+  REGIONAL_PRICING_CATALOG
 } from "./pricing";
 import { ADVISOR_ENGINE_VERSION } from "./fabric/advisor/recommendations";
 
@@ -54,7 +53,6 @@ export function generatePrintableHTMLReport(
   options: ReportOptions = {}
 ): string {
   const projectName = escapeHtml(options.projectName || "Enterprise Microsoft Fabric Initiative");
-  const preparedBy = escapeHtml(options.preparedBy || "Lead Cloud Data Architect");
   const organization = escapeHtml(options.organization || "Enterprise Data Platform");
   const scenarioName = escapeHtml(scenario.name || "Untitled Scenario");
   const scenarioDescription = escapeHtml(

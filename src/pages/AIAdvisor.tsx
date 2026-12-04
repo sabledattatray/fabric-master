@@ -22,20 +22,14 @@ import {
   ShieldCheck,
   CheckCircle2,
   DollarSign,
-  Cpu,
-  Layers,
   ExternalLink,
   BookOpen,
   FolderDown,
-  Sparkles,
   HelpCircle,
-  Clock,
-  Database,
 } from "lucide-react";
 import {
   generateScenarioExplanation,
   generateRecommendation,
-  sanitizeAdvisorInput,
 } from "../lib/fabric/advisor/recommendations";
 import {
   AdvisorTaskType,
@@ -51,7 +45,6 @@ import {
 import { Scenario } from "../types";
 export function AIAdvisor() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   // Load available scenarios
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string>("");
@@ -68,7 +61,7 @@ export function AIAdvisor() {
     primaryWorkload: "bi",
     sourceSystems: 3,
   });
-  const [legacyRec, setLegacyRec] = useState<FabricRecommendation | null>(null);
+  const [_legacyRec, setLegacyRec] = useState<FabricRecommendation | null>(null);
   useEffect(() => {
     const list = getScenarios();
     setScenarios(list);

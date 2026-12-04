@@ -473,7 +473,7 @@ export function getSavedDiagrams(): ArchitectureDiagram[] {
     }
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) && parsed.length > 0 ? parsed : Object.values(REFERENCE_ARCHITECTURE_TEMPLATES);
-  } catch (err) {
+  } catch {
     return Object.values(REFERENCE_ARCHITECTURE_TEMPLATES);
   }
 }

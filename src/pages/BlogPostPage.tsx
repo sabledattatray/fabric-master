@@ -254,11 +254,11 @@ export function BlogPostPage() {
                     const headingId = headingSlug(plainText(children));
                     return <h2 id={headingId} {...props}>{children}</h2>;
                   },
-                  h3: ({ node, ...props }) => <h3 {...props} />,
-                  p: ({ node, ...props }) => <p {...props} />,
-                  ul: ({ node, ...props }) => <ul {...props} />,
-                  ol: ({ node, ...props }) => <ol {...props} />,
-                  a: ({ node, href, ...props }) => (
+                  h3: ({ node: _node, ...props }) => <h3 {...props} />,
+                  p: ({ node: _node, ...props }) => <p {...props} />,
+                  ul: ({ node: _node, ...props }) => <ul {...props} />,
+                  ol: ({ node: _node, ...props }) => <ol {...props} />,
+                  a: ({ node: _node, href, ...props }) => (
                     <a
                       href={href}
                       target={href?.startsWith("http") ? "_blank" : undefined}

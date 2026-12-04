@@ -6,11 +6,12 @@ import { Step3PowerBI } from "../components/wizard/Step3PowerBI";
 import { Step4Existing } from "../components/wizard/Step4Existing";
 import { useWizard } from "../context/WizardContext";
 import { Button } from "../components/ui/Button";
-import { ArrowRight, ArrowLeft, Loader2, Database } from "lucide-react";
+import { ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import { Footer } from "../components/Footer";
 import { SEO } from "../components/SEO";
 import { useEnglishText } from "../lib/english";
 import { calculateCapacity } from "../lib/calculator";
+import { trackProductEvent } from "../lib/analytics";
 export function Wizard() {
   const tx = useEnglishText().t;
   const [currentStep, setCurrentStep] = useState(0);
@@ -58,10 +59,11 @@ export function Wizard() {
         navigate("/results", {
           state: { evaluation: result, inputData: data },
         });
+        trackProductEvent("calculation_completed", { category: "wizard" });
       } else {
         alert("Failed to calculate capacity: " + result.error);
       }
-    } catch (err) {
+    } catch {
       alert("Error computing workloads.");
     } finally {
       setIsSubmitting(false);
@@ -87,7 +89,7 @@ export function Wizard() {
               {STEPS.map((step, index) => (
                 <li
                   key={step.id}
-                  className={`flex items-center ${index > currentStep ? "opacity-50" : ""}`}
+                  className={`flex items-center ${index > currentStep ? "opacity-80" : ""}`}
                 >
                   <span
                     className={`text-sm rounded-xl px-2 py-1.5 w-full transition-colors ${index === currentStep ? "font-semibold text-[#58a6ff] bg-[#1f6feb]/10" : index < currentStep ? "font-medium text-[#c9d1d9] hover:bg-[#21262d]" : "text-[#8b949e]"}`}

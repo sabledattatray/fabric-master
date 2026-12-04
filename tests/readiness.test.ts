@@ -820,6 +820,241 @@ test('evaluateGovernanceReadiness computes maturity bands and prioritized gaps d
   assert.equal(partialRes.gaps[0].priority, 'High');
 });
 
+import { evaluateMigrationReadiness, PLATFORM_GUIDANCE, type SourcePlatform } from '../src/lib/migration';
+
+test('evaluateMigrationReadiness scores all platforms across Not Started, In Progress, and Cutover Ready', () => {
+  for (const platform of Object.keys(PLATFORM_GUIDANCE) as SourcePlatform[]) {
+    const empty = evaluateMigrationReadiness(platform, {});
+    assert.equal(empty.status, 'Not Started');
+    assert.equal(empty.percentComplete, 0);
+
+    const firstItem = PLATFORM_GUIDANCE[platform].checklist[0];
+    const partial = evaluateMigrationReadiness(platform, { [firstItem]: true });
+    assert.equal(partial.status, 'In Progress');
+    assert.equal(partial.completedCount, 1);
+
+    const allDone = Object.fromEntries(
+      PLATFORM_GUIDANCE[platform].checklist.map((item) => [item, true]),
+    );
+    const complete = evaluateMigrationReadiness(platform, allDone);
+    assert.equal(complete.status, 'Cutover Ready');
+    assert.equal(complete.percentComplete, 100);
+  }
+});
+
+test('analyzeSemanticModelMetadata handles invalid inputs, DirectQuery, and BIM defaultMode branches', () => {
+  assert.throws(() => analyzeSemanticModelMetadata('   '), /Empty model metadata/);
+  assert.throws(() => analyzeSemanticModelMetadata('{bad json'), /Invalid \.bim JSON/);
+  assert.throws(() => analyzeSemanticModelMetadata('{"model":{"tables":[]}}'), /No tables array/);
+  assert.throws(() => analyzeSemanticModelMetadata('not a tmdl model'), /Unrecognized TMDL/);
+
+  const tmdlDq = analyzeSemanticModelMetadata(`
+table FactLogs
+  partition P1 = entity
+    mode: directQuery
+  column EventId
+`);
+  assert.equal(tmdlDq.directQueryPartitionCount, 1);
+  assert.equal(tmdlDq.calculatedColumnCount, 0);
+
+  const bimDefaultDl = analyzeSemanticModelMetadata(
+    JSON.stringify({
+      model: {
+        defaultMode: 'directLake',
+        tables: [
+          {
+            name: 'Sales',
+            columns: [{ name: 'A' }, { name: 'B', type: 'calculated' }],
+            partitions: [{ name: 'P1' }, { name: 'P2', mode: 'directQuery' }],
+          },
+        ],
+      },
+    }),
+  );
+  assert.equal(bimDefaultDl.directLakePartitionCount, 1);
+  assert.equal(bimDefaultDl.directQueryPartitionCount, 1);
+  assert.equal(bimDefaultDl.calculatedColumnCount, 1);
+  assert.ok(bimDefaultDl.warnings.some((w) => w.includes('DirectQuery')));
+});
+
+test('evaluateGovernanceReadiness covers Initial, Developing, Defined, and clamping branches', () => {
+  const initial = evaluateGovernanceReadiness({});
+  assert.equal(initial.maturityBand, 'Initial');
+  assert.equal(initial.overallScorePercent, 0);
+
+  const oneInputs = Object.fromEntries(GOVERNANCE_CONTROLS.map((c) => [c.id, 1 as const]));
+  const oneScore = evaluateGovernanceReadiness(oneInputs);
+  assert.equal(oneScore.maturityBand, 'Initial');
+  assert.ok(oneScore.gaps.every((g) => g.priority === 'Medium'));
+
+  const devInputs = Object.fromEntries(
+    GOVERNANCE_CONTROLS.map((c, idx) => [c.id, (idx % 2 === 0 ? 1 : 2) as 1 | 2]),
+  );
+  const developing = evaluateGovernanceReadiness(devInputs);
+  assert.equal(developing.maturityBand, 'Developing');
+
+  const defInputs = Object.fromEntries(GOVERNANCE_CONTROLS.map((c) => [c.id, 2 as const]));
+  const defined = evaluateGovernanceReadiness(defInputs);
+  assert.equal(defined.maturityBand, 'Defined');
+  assert.ok(defined.gaps.every((g) => g.priority === 'Low'));
+
+  const clamped = evaluateGovernanceReadiness({
+    [GOVERNANCE_CONTROLS[0].id]: -5 as unknown as 0,
+    [GOVERNANCE_CONTROLS[1].id]: 99 as unknown as 3,
+  });
+  assert.ok(clamped.overallScorePercent > 0 && clamped.overallScorePercent < 100);
+});
+
+test('pricing helpers cover live Azure API success, HTTP fallback, regional comparison, headroom, and PAYG TCO', async () => {
+  const liveFetch = (async () => ({
+    ok: true,
+    json: async () => ({
+      Items: [{ retailPrice: 0.19, unitOfMeasure: '1 Hour', meterName: 'F64 Capacity Usage' }],
+    }),
+  })) as unknown as typeof fetch;
+  const live = await fetchAzureRetailFabricPrice('eastus', liveFetch);
+  assert.equal(live.source, 'azure-retail-api');
+  assert.equal(live.staleWarning, false);
+  assert.equal(live.ratePerCuHourUSD, 0.19);
+
+  const httpErrFetch = (async () => ({
+    ok: false,
+    status: 503,
+  })) as unknown as typeof fetch;
+  const httpErrFallback = await fetchAzureRetailFabricPrice('eastus', httpErrFetch);
+  assert.equal(httpErrFallback.source, 'verified-snapshot');
+  assert.equal(httpErrFallback.staleWarning, true);
+
+  const emptyFetch = (async () => ({
+    ok: true,
+    json: async () => ({ Items: [] }),
+  })) as unknown as typeof fetch;
+  const emptyFallback = await fetchAzureRetailFabricPrice('eastus', emptyFetch);
+  assert.equal(emptyFallback.source, 'verified-snapshot');
+  assert.equal(emptyFallback.staleWarning, true);
+
+  const meta = getFinOpsResultMetadata('eastus', 'USD', 'F64', 64, 730);
+  assert.equal(meta.regionId, 'eastus');
+  assert.ok(meta.warningsAndExclusions.length >= 2);
+  const fallbackMeta = getFinOpsResultMetadata('nonexistent-region', 'ZZZ', 'F64', 64, 200);
+  assert.equal(fallbackMeta.regionName, 'US East (Virginia)');
+
+  const regions = getRegionalComparison(64, 'EUR', 400);
+  assert.ok(regions.length >= 5);
+  assert.ok(regions.every((r) => r.monthlyPayg >= 0 && r.formattedReserved.length > 0));
+  const fallbackRegions = getRegionalComparison(64, 'ZZZ', 730);
+  assert.ok(fallbackRegions.length >= 5);
+
+  const headroom = calculateConfiguredHeadroom(40, 20);
+  assert.ok(headroom.recommendedSkuCu >= 40);
+
+  const sensitivity = calculateSensitivityAnalysis(INITIAL_REFERENCE_SCENARIOS[0].inputs);
+  assert.ok(sensitivity.conservative.evaluation.calculatedCuBaseline <= sensitivity.baseline.evaluation.calculatedCuBaseline);
+  assert.ok(sensitivity.peak.evaluation.calculatedCuBaseline >= sensitivity.baseline.evaluation.calculatedCuBaseline);
+
+  const explanation = getStepByStepExplanation(INITIAL_REFERENCE_SCENARIOS[0].inputs);
+  assert.ok(explanation.recommendedSkuCu >= 2);
+
+  const zeroHoursEcon = calculateReservationEconomics(64, 'nonexistent-region', 'ZZZ', 0, -5);
+  assert.equal(zeroHoursEcon.monthlyPaygUSD, 0);
+  assert.equal(zeroHoursEcon.effectiveSavingsPercent, 0);
+
+  const paygTco = calculateF32VsF64TcoBreakEven({
+    regionId: 'westeurope',
+    currencyCode: 'EUR',
+    eaDiscountPercent: 10,
+    billingMode: 'payg',
+    operatingHoursPerMonth: 200,
+    proLicenseUnitPriceUSD: 14,
+    paidViewerCount: 0,
+    oneLakeStorageTb: 0,
+    bcdrReplicationEnabled: false,
+    outboundEgressGb: 50,
+  });
+  assert.equal(paygTco.recommendedTier, 'F32');
+  assert.equal(paygTco.monthlyBcdrUSD, 0);
+  assert.equal(paygTco.monthlyOutboundUSD, 0);
+});
+
+test('calculator and observability handle zero, negative, and extreme inputs safely', () => {
+  const invalid = calculateCapacity({
+    ...INITIAL_REFERENCE_SCENARIOS[0].inputs,
+    powerBiInput: {
+      ...INITIAL_REFERENCE_SCENARIOS[0].inputs.powerBiInput,
+      peakConcurrentUsers: -5,
+    },
+  });
+  assert.equal(invalid.success, false);
+
+  const massive = calculateCapacity({
+    ...INITIAL_REFERENCE_SCENARIOS[0].inputs,
+    dataFactoryInput: { monthlyPipelines: 500000, avgActivities: 40, dataVolumeGb: 500000 },
+    sparkComputeInput: { totalNodes: 200, vCoresPerNode: 16, dailyRuntimeHours: 24 },
+    powerBiInput: { peakConcurrentUsers: 50000, queryComplexityScale: 5, semanticModelSizeGb: 200 },
+  });
+  assert.equal(massive.success, true);
+  assert.equal(massive.targetSkuRecommendation.safeSkuCu, 2048);
+
+  const zeroCapBurst = simulateBurstingAndSmoothing({
+    capacityCu: 0,
+    backgroundBatchCu: 10,
+    backgroundDurationHours: 1,
+    interactiveBaseCu: 5,
+    interactiveSpikeMultiplier: 1,
+    spikeDurationMinutes: 10,
+  });
+  assert.equal(zeroCapBurst.interactiveRejection24h, true);
+
+  const htmlReport = generatePrintableHTMLReport(INITIAL_REFERENCE_SCENARIOS[0], {
+    projectName: 'Test <Project>',
+    preparedBy: 'Architect',
+    organization: 'Contoso',
+    includeArchitectureDiagram: true,
+  });
+  assert.match(htmlReport, /Test &lt;Project&gt;/);
+
+  const emptyCsv = parseTelemetryCSV('');
+  assert.equal(emptyCsv.records.length, 0);
+  assert.equal(emptyCsv.summary.validRecords, 0);
+
+  const badJson = parseTelemetryJSON('{bad');
+  assert.equal(badJson.records.length, 0);
+  assert.equal(badJson.summary.validRecords, 0);
+
+  const sample = getSampleMedallionLakehouse();
+  const cmp = compareTelemetryWithScenario(sample, 'F64');
+  assert.ok(cmp.observedPeakCu >= 0);
+  assert.equal(cmp.scenarioSkuCu, 64);
+
+  const fallbackMigration = evaluateMigrationReadiness('unknown' as SourcePlatform, {});
+  assert.equal(fallbackMigration.status, 'Not Started');
+});
+
+import { sanitizeAnalyticsMetadata, trackProductEvent, getLocalProductEventCounts } from '../src/lib/analytics';
+import { BUILD_INFO } from '../src/lib/buildInfo';
+
+test('privacy-conscious analytics strips confidential keys and buildInfo exposes safe metadata', () => {
+  const clean = sanitizeAnalyticsMetadata({
+    category: 'wizard',
+    format: 'csv',
+    secretInput: 'should-not-appear',
+    bimContent: 'confidential-schema',
+  });
+  assert.deepEqual(clean, { category: 'wizard', format: 'csv' });
+  assert.equal(sanitizeAnalyticsMetadata({ confidential: 'x' }), undefined);
+
+  const evt = trackProductEvent('calculation_completed', { category: 'wizard', secret: 'drop-me' });
+  assert.equal(evt.event, 'calculation_completed');
+  assert.equal(evt.category, 'wizard');
+
+  const counts = getLocalProductEventCounts();
+  assert.equal(counts.tool_visit, 0);
+
+  assert.equal(BUILD_INFO.calculationEngineVersion, '4.0.2026.10');
+  assert.ok(BUILD_INFO.appVersion.startsWith('5.0.'));
+});
+
+
 
 
 

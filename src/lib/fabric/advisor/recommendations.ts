@@ -27,7 +27,6 @@ import { Scenario, WorkloadCalculationInput } from "../../../types";
 import { calculateCapacity } from "../../calculator";
 import {
   calculateReservationEconomics,
-  REGIONAL_PRICING_CATALOG,
   SUPPORTED_CURRENCIES,
   PRICING_PROVENANCE_METADATA
 } from "../../pricing";

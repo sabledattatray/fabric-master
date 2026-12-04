@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Award, ExternalLink, ArrowRight, BookOpen } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
+import { trackProductEvent } from "../lib/analytics";
 
 interface CertTrack {
   code: string;
@@ -114,6 +115,7 @@ export function Certifications() {
                   href={track.studyGuideUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackProductEvent("certification_visit", { exam: track.code })}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] px-3 py-1.5 text-xs font-semibold hover:text-[var(--color-accent-primary)]"
                 >
                   Official Microsoft Learn Study Guide <ExternalLink size={12} />

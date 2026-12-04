@@ -3,72 +3,17 @@ import { Link } from "react-router-dom";
 import { Compass, CheckCircle2, ArrowRight } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
-
-type SourcePlatform = "powerbi-premium" | "synapse" | "sql-ssis" | "databricks";
-
-const PLATFORM_GUIDANCE: Record<
-  SourcePlatform,
-  {
-    label: string;
-    targetPattern: string;
-    skuMappingNote: string;
-    checklist: string[];
-  }
-> = {
-  "powerbi-premium": {
-    label: "Power BI Premium (P1–P5)",
-    targetPattern: "Direct F-SKU capacity transition (P1 ≈ F64 baseline CUs)",
-    skuMappingNote:
-      "F64+ preserves Power BI Free viewer access. Validate peak semantic model refresh overlap and Direct Lake readiness before cutover.",
-    checklist: [
-      "Audit workspace count, semantic model memory footprint, and refresh schedules.",
-      "Verify Power BI Pro/PPU licenses for all content publishers.",
-      "Pilot Direct Lake on OneLake vs Import mode on representative queries.",
-      "Monitor 30-second CU intervals in the Fabric Capacity Metrics app for 14 days.",
-    ],
-  },
-  synapse: {
-    label: "Azure Synapse Analytics",
-    targetPattern: "Fabric Data Warehouse + Lakehouse + Data Factory Pipelines",
-    skuMappingNote:
-      "Separate Dedicated SQL Pool DWU concurrency from Spark ETL jobs; Fabric unifies both on one shared CU pool with 24h background smoothing.",
-    checklist: [
-      "Inventory Dedicated SQL Pool stored procedures, T-SQL syntax differences, and Serverless views.",
-      "Convert Synapse Pipelines to Fabric Data Factory pipelines or metadata-driven ELT.",
-      "Migrate ADLS Gen2 Parquet/Delta data using OneLake Shortcuts for zero-copy staging.",
-      "Validate multi-table ACID transaction boundaries in Fabric Warehouse.",
-    ],
-  },
-  "sql-ssis": {
-    label: "On-Premises SQL Server / SSIS",
-    targetPattern: "On-Premises Data Gateway + Fabric Lakehouse / Warehouse",
-    skuMappingNote:
-      "Refactor legacy SSIS packages into Fabric Data Factory Copy/Fast Copy activities and Dataflow Gen2 or Spark notebooks.",
-    checklist: [
-      "Deploy high-availability On-Premises Data Gateway or Virtual Network Data Gateway.",
-      "Replace row-by-row SSIS transformations with query-folded Dataflow Gen2 or Spark.",
-      "Implement Bronze/Silver/Gold Medallion tables with automated data quality gates.",
-      "Establish incremental watermark control tables before retiring legacy jobs.",
-    ],
-  },
-  databricks: {
-    label: "Azure Databricks + Power BI",
-    targetPattern: "Fabric Spark + OneLake Delta Shortcuts + Direct Lake",
-    skuMappingNote:
-      "You can keep existing Delta tables in ADLS Gen2 and expose them via OneLake Shortcuts to eliminate dual storage copies during phased migration.",
-    checklist: [
-      "Audit Python/Conda dependencies and create versioned Fabric Spark Environments.",
-      "Test Native Execution Engine and V-Order optimization on large fact tables.",
-      "Verify Unity Catalog / OneLake security permission parity.",
-      "Benchmark Direct Lake semantic models against existing Import or DirectQuery reports.",
-    ],
-  },
-};
+import {
+  PLATFORM_GUIDANCE,
+  evaluateMigrationReadiness,
+  type SourcePlatform,
+} from "../lib/migration";
 
 export function MigrationPlanner() {
   const [platform, setPlatform] = useState<SourcePlatform>("powerbi-premium");
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const info = PLATFORM_GUIDANCE[platform];
+  const readiness = evaluateMigrationReadiness(platform, checked);
 
   const toggle = (item: string) =>
     setChecked((prev) => ({ ...prev, [item]: !prev[item] }));
@@ -119,9 +64,14 @@ export function MigrationPlanner() {
           </div>
 
           <div className="space-y-2">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-              Pre-Cutover Engineering Checklist
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                Pre-Cutover Engineering Checklist
+              </h3>
+              <span className="text-xs font-mono text-[var(--color-text-secondary)]">
+                {readiness.completedCount}/{readiness.totalCount} complete ({readiness.percentComplete}% · {readiness.status})
+              </span>
+            </div>
             <ul className="space-y-2">
               {info.checklist.map((item) => {
                 const isDone = !!checked[item];

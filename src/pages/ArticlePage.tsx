@@ -96,34 +96,34 @@ export function ArticlePage() {
           <div className="markdown-body text-[#c9d1d9] leading-relaxed space-y-6">
             <Markdown
               components={{
-                h2: ({ node, ...props }) => (
+                h2: ({ node: _node, ...props }) => (
                   <h2
                     className="text-2xl font-display font-bold text-white mt-10 mb-4 border-b border-[#30363d] pb-2"
                     {...props}
                   />
                 ),
-                h3: ({ node, ...props }) => (
+                h3: ({ node: _node, ...props }) => (
                   <h3
                     className="text-xl font-display font-semibold text-white mt-8 mb-4"
                     {...props}
                   />
                 ),
-                p: ({ node, ...props }) => (
+                p: ({ node: _node, ...props }) => (
                   <p className="mb-4 text-base" {...props} />
                 ),
-                ul: ({ node, ...props }) => (
+                ul: ({ node: _node, ...props }) => (
                   <ul className="list-disc pl-6 mb-6 space-y-2" {...props} />
                 ),
-                ol: ({ node, ...props }) => (
+                ol: ({ node: _node, ...props }) => (
                   <ol className="list-decimal pl-6 mb-6 space-y-2" {...props} />
                 ),
-                li: ({ node, ...props }) => (
+                li: ({ node: _node, ...props }) => (
                   <li className="text-base" {...props} />
                 ),
-                strong: ({ node, ...props }) => (
+                strong: ({ node: _node, ...props }) => (
                   <strong className="font-semibold text-white" {...props} />
                 ),
-                em: ({ node, ...props }) => (
+                em: ({ node: _node, ...props }) => (
                   <em className="italic" {...props} />
                 ),
               }}

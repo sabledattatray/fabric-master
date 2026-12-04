@@ -3,14 +3,10 @@ import React, { useState } from "react";
 import { SEO } from "../components/SEO";
 import {
   DollarSign,
-  ArrowRight,
   Calculator,
-  CheckCircle2,
   HelpCircle,
-  ShieldCheck,
   Clock,
   Layers,
-  Sparkles,
 } from "lucide-react";
 import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
@@ -19,7 +15,6 @@ import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 import { FABRIC_SKU_DATA } from "../data/fskus";
 export function CostCalculator() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   const [selectedSkuSlug, setSelectedSkuSlug] = useState("f64");
   const selectedSku =
     FABRIC_SKU_DATA.find((s) => s.slug === selectedSkuSlug) ||

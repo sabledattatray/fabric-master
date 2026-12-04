@@ -7,14 +7,10 @@ import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 import {
   GitCompare,
-  CheckCircle2,
-  XCircle,
-  ArrowRight,
   Calculator,
   HelpCircle,
   Layers,
   Award,
-  Sparkles,
 } from "lucide-react";
 import { useEnglishText } from "../lib/english";
 export function SkuComparisonDetail() {
@@ -22,7 +18,6 @@ export function SkuComparisonDetail() {
   const { pair } = useParams<{
     pair: string;
   }>();
-  const { t } = useEnglishText();
   const comparison = COMPARISONS_DATA.find(
     (c) => c.slug.toLowerCase() === pair?.toLowerCase(),
   );

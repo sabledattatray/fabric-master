@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   Sparkles,
   TrendingDown,
-  Zap,
   BookOpen,
   Calculator,
   Github,

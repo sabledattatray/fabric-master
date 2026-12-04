@@ -18,25 +18,20 @@ import {
   Info,
   CheckCircle2,
   ArrowRight,
-  TrendingDown,
   Database,
   Users,
   Activity,
-  Zap,
   ChevronRight,
   ExternalLink,
   X,
   AlertTriangle,
-  HelpCircle,
   Clock,
   Bot,
   FileText,
-  Printer,
 } from "lucide-react";
 import { Scenario, WorkloadCalculationInput } from "../types";
 import {
   getScenarios,
-  getScenario,
   saveScenario,
   createScenario,
   duplicateScenario,
@@ -52,7 +47,6 @@ import { calculateCapacity } from "../lib/calculator";
 import {
   REGIONAL_PRICING_CATALOG,
   SUPPORTED_CURRENCIES,
-  PRICING_PROVENANCE_METADATA,
   OPERATING_HOURS_PROFILES,
   OperatingProfileKey,
   calculateReservationEconomics,
@@ -65,7 +59,6 @@ import {
   getStepByStepExplanation,
 } from "../lib/pricing";
 import {
-  ObservabilitySummary,
   getSampleMedallionLakehouse,
   getSampleThrottledWorkload,
   getSampleSparkBatchBurn,

@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   AlertTriangle,
   TrendingDown,
-  Database,
   Download,
   Check,
   X,
@@ -18,7 +17,6 @@ import {
   Link as LinkIcon,
   Linkedin,
   Twitter,
-  BarChart as BarChartIcon,
 } from "lucide-react";
 import { SEO } from "../components/SEO";
 import {
@@ -30,7 +28,6 @@ import {
   ResponsiveContainer,
   Cell,
   CartesianGrid,
-  Legend,
   PieChart,
   Pie,
 } from "recharts";
@@ -747,7 +744,7 @@ export function Dashboard() {
                   try {
                     await navigator.clipboard.writeText(url);
                     alert(t("Share link copied to clipboard!"));
-                  } catch (err) {
+                  } catch {
                     prompt(t("Copy this link to share:"), url);
                   }
                 }}

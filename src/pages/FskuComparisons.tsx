@@ -3,11 +3,7 @@ import { SEO } from "../components/SEO";
 import {
   GitCompare,
   ArrowRight,
-  BookOpen,
-  Layers,
-  CheckCircle2,
   HelpCircle,
-  ShieldCheck,
   Clock,
   Sparkles,
   ExternalLink,
@@ -20,7 +16,6 @@ import { COMPARISONS_DATA } from "../data/comparisons";
 import { FABRIC_SKU_DATA } from "../data/fskus";
 export function FskuComparisons() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   const comparisonFaqs = [
     {
       q: "Why compare Microsoft Fabric SKUs before purchasing?",

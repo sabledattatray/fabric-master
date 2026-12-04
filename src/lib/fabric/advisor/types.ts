@@ -1,4 +1,4 @@
-import { Scenario, EvaluationResponse } from "../../../types";
+import { EvaluationResponse } from "../../../types";
 import { ReservationEconomics } from "../../pricing";
 
 export type ArchitectureRecommendation = {

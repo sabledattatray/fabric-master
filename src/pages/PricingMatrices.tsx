@@ -6,23 +6,18 @@ import {
   Search,
   Copy,
   Check,
-  ExternalLink,
   Info,
   TrendingUp,
   ArrowUpDown,
   ChevronDown,
   ChevronUp,
-  DollarSign,
   Calculator,
-  Percent,
   Layers,
   Award,
   Sparkles,
-  BookOpen,
   ArrowRight,
   HelpCircle,
   Clock,
-  Calendar,
 } from "lucide-react";
 import { SEO } from "../components/SEO";
 import { Footer } from "../components/Footer";
@@ -244,7 +239,6 @@ export function PricingMatrices() {
       return budgetInput.toString();
     });
   }, [budgetInput]);
-  const [budgetType, setBudgetType] = useState<"PAYG" | "Reserved">("PAYG");
   // Dynamic calculations for selected SKU
   const activeSku = useMemo(() => {
     return (

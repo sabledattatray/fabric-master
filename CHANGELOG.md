@@ -2,6 +2,20 @@
 
 All notable changes to **Fabric Master** are documented in this file.
 
+## [5.0.1] - 2026-12-04
+
+### Added
+- Automated Playwright functional browser tests & `@axe-core/playwright` WCAG 2.1/2.2 AA accessibility tests (`tests/e2e/functional-and-a11y.spec.ts`, `playwright.config.ts`) integrated into GitHub Actions CI.
+- Public build-information mechanism (`src/lib/buildInfo.ts`, `dist/build-info.json`, and Footer badge) exposing application version, short Git commit hash, build timestamp, and calculation engine version without exposing secrets.
+- Extracted Migration Planner readiness heuristic module (`src/lib/migration.ts`) with live checklist completion metrics and unit tests.
+- Privacy-conscious, local-first product event telemetry (`src/lib/analytics.ts`) stripping confidential user inputs and uploaded file contents.
+- Production 69-route verification matrix (`docs/verification/PRODUCTION-ROUTE-MATRIX.csv`) and stabilization report (`docs/verification/V5.0.1-STABILIZATION-REPORT.md`).
+
+### Fixed
+- **Technical Debt:** Resolved all 109 legacy `@typescript-eslint/no-unused-vars` ESLint warnings across `src/` (now 0 errors, 0 warnings).
+- **Accessibility:** Fixed unlabeled `<select>` on `/power-bi-capacity` (`htmlFor`/`id`) and improved step indicator contrast in `/wizard` (`opacity-80`) for WCAG 2.2 AA compliance.
+- **PRD Traceability:** Reconciled v5.0.0 completion metrics (corrected 15 vs. 16 typo) and expanded `docs/PRD-TRACEABILITY-MATRIX.md` across all 40 Master PRD sections.
+
 ## [5.0.0] - 2026-12-04
 
 ### Added

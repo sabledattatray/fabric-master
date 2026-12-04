@@ -2,16 +2,11 @@ import React from "react";
 import { PlanningAssumptions } from "../components/PlanningAssumptions";
 import { SEO } from "../components/SEO";
 import {
-  DollarSign,
-  ArrowRight,
   TrendingDown,
   Calculator,
   CheckCircle2,
   HelpCircle,
-  ShieldCheck,
   Clock,
-  Award,
-  Layers,
 } from "lucide-react";
 import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
@@ -20,7 +15,6 @@ import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 import { FABRIC_SKU_DATA } from "../data/fskus";
 export function ReservedSavings() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   const reservedFaqs = [
     {
       q: "What is a Microsoft Fabric Reserved Instance?",

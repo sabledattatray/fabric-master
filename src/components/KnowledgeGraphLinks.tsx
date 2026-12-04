@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import {
   Calculator,
   GitCompare,
-  BookOpen,
   ExternalLink,
   Sparkles,
   ArrowRight,
@@ -20,7 +19,7 @@ interface KnowledgeGraphLinksProps {
   className?: string;
 }
 export function KnowledgeGraphLinks({
-  currentCategory,
+  currentCategory: _currentCategory,
   currentSku,
   currentComparison,
   className = "",

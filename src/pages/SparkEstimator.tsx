@@ -2,12 +2,8 @@ import React, { useState } from "react";
 import { SEO } from "../components/SEO";
 import {
   Zap,
-  ArrowRight,
-  Server,
   Calculator,
-  CheckCircle2,
   HelpCircle,
-  ShieldCheck,
   Clock,
   Layers,
   ExternalLink,
@@ -18,7 +14,6 @@ import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
 export function SparkEstimator() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   const [nodes, setNodes] = useState(4);
   const [vCores, setVCores] = useState(8);
   const [hours, setHours] = useState(4);

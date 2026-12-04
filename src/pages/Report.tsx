@@ -15,12 +15,6 @@ import {
   FolderDown,
   ArrowLeft,
   ShieldCheck,
-  CheckCircle2,
-  DollarSign,
-  Cpu,
-  Layers,
-  ExternalLink,
-  BookOpen,
 } from "lucide-react";
 import {
   getScenarios,
@@ -38,10 +32,10 @@ import {
   downloadTextArtifact,
   REPORT_DISCLAIMER_TEXT,
 } from "../lib/reports";
+import { trackProductEvent } from "../lib/analytics";
 import { calculateCapacity } from "../lib/calculator";
 import {
   calculateReservationEconomics,
-  SUPPORTED_CURRENCIES,
   REGIONAL_PRICING_CATALOG,
 } from "../lib/pricing";
 export function Report() {
@@ -109,9 +103,6 @@ export function Report() {
   const safeSku = evalResult.targetSkuRecommendation.safeSkuName;
   const safeSkuCu = evalResult.targetSkuRecommendation.safeSkuCu;
   const baselineCu = evalResult.calculatedCuBaseline;
-  const currDef =
-    SUPPORTED_CURRENCIES[activeScenario.currency || "USD"] ||
-    SUPPORTED_CURRENCIES.USD;
   const regionInfo =
     REGIONAL_PRICING_CATALOG[activeScenario.region || "eastus"] ||
     REGIONAL_PRICING_CATALOG.eastus;
@@ -168,39 +159,42 @@ export function Report() {
               {tx("Download CSV")}
             </button>
             <button
-              onClick={() =>
+              onClick={() => {
                 downloadTextArtifact(
                   generateMarkdownDecisionBrief(activeScenario),
                   `fabric-master-brief-${activeScenario.name.replace(/\s+/g, "-").toLowerCase()}.md`,
                   "text/markdown",
-                )
-              }
+                );
+                trackProductEvent("report_exported", { format: "markdown" });
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#21262d] text-[#c9d1d9] hover:bg-[#30363d] border border-[#30363d] transition"
             >
               <FileText className="w-3.5 h-3.5" />
               {tx("Markdown Brief")}
             </button>
             <button
-              onClick={() =>
+              onClick={() => {
                 downloadTextArtifact(
                   generateBicepTemplate(activeScenario),
                   `fabric-capacity-${activeScenario.name.replace(/\s+/g, "-").toLowerCase()}.bicep`,
                   "text/plain",
-                )
-              }
+                );
+                trackProductEvent("report_exported", { format: "bicep" });
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#21262d] text-[#c9d1d9] hover:bg-[#30363d] border border-[#30363d] transition"
             >
               <FolderDown className="w-3.5 h-3.5" />
               {tx("Bicep IaC")}
             </button>
             <button
-              onClick={() =>
+              onClick={() => {
                 downloadTextArtifact(
                   generateTerraformTemplate(activeScenario),
                   `fabric-capacity-${activeScenario.name.replace(/\s+/g, "-").toLowerCase()}.tf`,
                   "text/plain",
-                )
-              }
+                );
+                trackProductEvent("report_exported", { format: "terraform" });
+              }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#21262d] text-[#c9d1d9] hover:bg-[#30363d] border border-[#30363d] transition"
             >
               <FolderDown className="w-3.5 h-3.5" />

@@ -9,10 +9,7 @@ import {
   CheckCircle2,
   DollarSign,
   Zap,
-  ShieldCheck,
-  ArrowRight,
   Calculator,
-  Sparkles,
   HelpCircle,
   Layers,
   Award,
@@ -23,7 +20,6 @@ export function FskuDetailPage() {
   const { sku } = useParams<{
     sku: string;
   }>();
-  const { t } = useEnglishText();
   const skuInfo = FABRIC_SKU_DATA.find(
     (s) => s.slug.toLowerCase() === sku?.toLowerCase(),
   );
@@ -34,7 +30,7 @@ export function FskuDetailPage() {
   const annualReserved = skuInfo.monthlyReserved * 12;
   const annualSavings = annualPayg - annualReserved;
   // Custom Product & FAQ Schemas
-  const productSchema = {
+  const _productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: `Microsoft Fabric ${skuInfo.name} Capacity`,

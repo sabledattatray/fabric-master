@@ -1,15 +1,10 @@
 import { useEnglishText } from "../lib/english";
 import React, { useState } from "react";
 import {
-  Sparkles,
-  MessageSquare,
   Send,
   Bot,
   User,
-  CheckCircle2,
   ArrowRight,
-  Zap,
-  RefreshCw,
 } from "lucide-react";
 interface Message {
   id: string;

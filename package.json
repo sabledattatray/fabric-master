@@ -1,7 +1,7 @@
 {
   "name": "fabric-master",
   "private": true,
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Independent open-source Microsoft Fabric capacity planning, SKU sizing, pricing, workload assessment, and FinOps optimization toolkit.",
   "author": {
     "name": "Datta Sable",
@@ -32,7 +32,8 @@
     "test": "node --test tests/seo-build.test.mjs tests/performance-build.test.mjs && node scripts/test-readiness.mjs",
     "test:readiness": "node scripts/test-readiness.mjs",
     "test:seo": "node --test tests/seo-build.test.mjs",
-    "test:performance": "node --test tests/performance-build.test.mjs"
+    "test:performance": "node --test tests/performance-build.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -54,8 +55,10 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
     "@fabric-msft/svg-icons": "^11.1.0",
+    "@playwright/test": "^1.65.2",
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@vercel/node": "^5.8.21",

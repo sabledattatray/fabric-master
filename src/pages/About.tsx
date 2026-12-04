@@ -6,7 +6,6 @@ import {
   Coffee,
   Github,
   Linkedin,
-  MessageSquare,
   Shield,
 } from "lucide-react";
 import { Footer } from "../components/Footer";

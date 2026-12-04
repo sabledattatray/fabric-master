@@ -8,6 +8,7 @@ import {
   evaluateGovernanceReadiness,
 } from "../lib/governance";
 import { downloadTextArtifact } from "../lib/reports";
+import { trackProductEvent } from "../lib/analytics";
 
 const LEVEL_LABELS: Record<GovernanceMaturityLevel, string> = {
   0: "Not Implemented",
@@ -38,6 +39,7 @@ export function GovernanceAssessment() {
       `> ${result.disclaimer}`,
     ];
     downloadTextArtifact(lines.join("\n"), "fabric-governance-assessment.md", "text/markdown");
+    trackProductEvent("governance_completed", { category: result.maturityBand });
   };
 
   return (

@@ -3,6 +3,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { FabricMasterLogo } from "./FabricMasterLogo";
+import { BUILD_INFO } from "../lib/buildInfo";
+import { trackProductEvent } from "../lib/analytics";
 export function Footer() {
   const tx = useEnglishText().t;
   return (
@@ -39,6 +41,7 @@ export function Footer() {
               href="https://github.com/sabledattatray/fabric-master"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackProductEvent("github_outbound_click", { category: "footer" })}
             >
               GitHub ↗
             </a>
@@ -47,6 +50,7 @@ export function Footer() {
               href="https://dattasable.com"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackProductEvent("consulting_inquiry_click", { category: "footer" })}
             >
               Datta Sable Consulting ↗
             </a>
@@ -67,11 +71,15 @@ export function Footer() {
               href="https://dattasable.com"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackProductEvent("consulting_inquiry_click", { category: "footer-legal" })}
               className="underline hover:text-[var(--color-text-primary)]"
             >
               Datta Sable Consulting
             </a>
-            .
+            .{" "}
+            <span className="font-mono text-xs text-[var(--color-text-muted)]" data-testid="build-info-badge">
+              v{BUILD_INFO.appVersion} ({BUILD_INFO.commitHash}) · Engine {BUILD_INFO.calculationEngineVersion}
+            </span>
           </span>
           <div>
             <Link to="/terms">{tx("Terms")}</Link>

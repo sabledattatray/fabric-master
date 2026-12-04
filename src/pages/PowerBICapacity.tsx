@@ -2,12 +2,8 @@ import React, { useState } from "react";
 import { SEO } from "../components/SEO";
 import {
   BarChart3,
-  ArrowRight,
-  Users,
   Calculator,
-  CheckCircle2,
   HelpCircle,
-  ShieldCheck,
   Clock,
   Layers,
   ExternalLink,
@@ -36,7 +32,6 @@ relationship Rel_Orders_Customer`;
 
 export function PowerBICapacity() {
   const tx = useEnglishText().t;
-  const { t } = useEnglishText();
   const [concurrentUsers, setConcurrentUsers] = useState(50);
   const [complexity, setComplexity] = useState(2);
   const [modelMetaText, setModelMetaText] = useState(SAMPLE_TMDL);
@@ -136,10 +131,11 @@ export function PowerBICapacity() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-[#8b949e] uppercase">
+              <label htmlFor="pbi-concurrent-users" className="text-xs font-semibold text-[#8b949e] uppercase">
                 {tx("Peak Concurrent Viewers")}
               </label>
               <input
+                id="pbi-concurrent-users"
                 type="number"
                 min="1"
                 max="50000"
@@ -157,10 +153,11 @@ export function PowerBICapacity() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-[#8b949e] uppercase">
+              <label htmlFor="dax-complexity-select" className="text-xs font-semibold text-[#8b949e] uppercase">
                 {tx("DAX & Query Complexity")}
               </label>
               <select
+                id="dax-complexity-select"
                 value={complexity}
                 onChange={(e) => setComplexity(parseInt(e.target.value))}
                 className="w-full bg-[#0d1117] border border-[#30363d] text-[#a371f7] font-bold text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-[#a371f7]"
