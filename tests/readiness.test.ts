@@ -568,8 +568,8 @@ test('generatePrintableHTMLReport produces clean multi-page document with exact 
   assert.ok(html.includes('@page {'), 'HTML must include CSS @page declaration');
   assert.ok(html.includes('@media print {'), 'HTML must include @media print media queries');
   assert.ok(html.includes('class="page-break"'), 'HTML must include page break dividers');
-  assert.ok(html.includes('Page 1 of 5'), 'HTML must include 5-page pagination');
-  assert.ok(html.includes('Page 5 of 5'), 'HTML must include final page pagination');
+  assert.ok(html.includes('Page 1 of 4'), 'HTML must include 4-page pagination');
+  assert.ok(html.includes('Page 4 of 4'), 'HTML must include final page pagination');
 
   // Mandatory Independent Disclaimer
   assert.ok(html.includes(REPORT_DISCLAIMER_TEXT), 'HTML must include exact mandatory legal disclaimer');
@@ -1105,6 +1105,60 @@ table FactSales
   const migUnknownKeys = evaluateMigrationReadiness('synapse', { 'nonexistent-item': true });
   assert.equal(migUnknownKeys.completedCount, 0);
   assert.equal(migUnknownKeys.status, 'Not Started');
+});
+
+import { buildReconciledReportModel } from '../src/lib/reports';
+
+test('v5.0.2 enterprise report reconciles workloads, buffers, headroom, scores, growth, and 4-page SVG PDF across F8/F32/F64/F128', () => {
+  const base = INITIAL_REFERENCE_SCENARIOS[0];
+  const tiers = [
+    { label: 'F8', expectedMinCu: 8, pipelines: 200, nodes: 1, vcores: 8, users: 10 },
+    { label: 'F32', expectedMinCu: 32, pipelines: 1000, nodes: 4, vcores: 8, users: 25 },
+    { label: 'F64', expectedMinCu: 64, pipelines: 5000, nodes: 4, vcores: 16, users: 50 },
+    { label: 'F128', expectedMinCu: 128, pipelines: 10000, nodes: 8, vcores: 16, users: 120 },
+  ];
+
+  for (const tier of tiers) {
+    const scenario = {
+      ...base,
+      id: `sample-${tier.label.toLowerCase()}`,
+      name: `${tier.label} Enterprise Reference`,
+      inputs: {
+        ...base.inputs,
+        dataFactoryInput: { monthlyPipelines: tier.pipelines, avgActivities: 10, dataVolumeGb: 100 },
+        sparkComputeInput: { totalNodes: tier.nodes, vCoresPerNode: tier.vcores as 8 | 16, dailyRuntimeHours: 24 },
+        powerBiInput: { peakConcurrentUsers: tier.users, queryComplexityScale: 2 },
+      },
+    };
+    const model = buildReconciledReportModel(scenario);
+    const componentSum = Number((model.dataFactoryCu + model.sparkCu + model.powerBiCu).toFixed(2));
+    assert.ok(
+      Math.abs(componentSum - model.rawDemandCu) <= 0.02,
+      `${tier.label}: component sum ${componentSum} must reconcile with rawDemandCu ${model.rawDemandCu}`,
+    );
+    assert.ok(Math.abs(model.backgroundCu + model.interactiveCu - model.rawDemandCu) <= 0.02);
+    assert.ok(Math.abs(model.rawDemandCu + model.safetyBufferCu - model.adjustedDemandCu) <= 0.02);
+    assert.equal(model.recommendedSkuCu >= tier.expectedMinCu, true);
+    assert.equal(
+      Number((model.recommendedSkuCu - model.rawDemandCu).toFixed(2)),
+      model.remainingCapacityCu,
+    );
+    assert.equal(model.growthM6Cu, Number((model.rawDemandCu * 1.2).toFixed(2)));
+    assert.equal(model.growthM12Cu, Number((model.rawDemandCu * 1.5).toFixed(2)));
+    assert.equal(model.growthM24Cu, Number((model.rawDemandCu * 2.0).toFixed(2)));
+    assert.ok(model.modelHeuristicScore >= 0 && model.modelHeuristicScore <= 100);
+    assert.ok(model.estimatedHeadroomScore >= 0 && model.estimatedHeadroomScore <= 100);
+    assert.ok(model.finopsAlignmentScore >= 0 && model.finopsAlignmentScore <= 100);
+    assert.ok(!model.preparedBy.includes('Datta Sable'), 'Default preparedBy must not imply personal approval');
+
+    const html = generatePrintableHTMLReport(scenario, { preparedBy: 'Platform Architect' });
+    assert.ok(html.includes('Platform Architect'));
+    assert.ok(html.includes('Capacity allocation donut chart'));
+    assert.ok(html.includes('Workload contribution bar chart'));
+    assert.ok(html.includes('PAYG versus 1-year reserved annual cost comparison'));
+    assert.ok(html.includes('Capacity growth forecast line chart with SKU threshold'));
+    assert.ok(html.includes('Page 1 of 4') && html.includes('Page 4 of 4'));
+  }
 });
 
 

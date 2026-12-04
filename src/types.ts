@@ -44,6 +44,18 @@ export interface ThrottlingAnalysis {
   mitigationSmoothingHours: number;
 }
 
+export interface WorkloadBreakdown {
+  dataFactoryCu: number;
+  sparkCu: number;
+  powerBiCu: number;
+  backgroundCu: number;
+  interactiveCu: number;
+  rawDemandCu: number;
+  safetyBufferPercent: number;
+  safetyBufferCu: number;
+  adjustedDemandCu: number;
+}
+
 export interface EvaluationResponse {
   success: boolean;
   calculatedCuBaseline: number;
@@ -60,6 +72,7 @@ export interface EvaluationResponse {
   targetSkuRecommendation: SkuRecommendation;
   financialSummary: FinancialSummary;
   throttlingAnalysis: ThrottlingAnalysis;
+  workloadBreakdown?: WorkloadBreakdown;
   error?: string;
 }
 

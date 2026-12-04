@@ -1,70 +1,70 @@
 url,http_status,title,has_meta_description,canonical_matches,has_json_ld,robots_indexable,soft_404,body_bytes
-"https://fabric.dattasable.com",200,"Microsoft Fabric Capacity &amp; Cost Planner | Fabric Master",true,true,true,true,false,58927
-"https://fabric.dattasable.com/wizard",200,"Fabric Capacity Calculator &amp; SKU Sizing | Fabric Master",true,true,true,true,false,48712
-"https://fabric.dattasable.com/cost-calculator",200,"Microsoft Fabric Cost &amp; FinOps Calculator | Fabric Master",true,true,true,true,false,70031
-"https://fabric.dattasable.com/reserved-savings",200,"Fabric Reserved Capacity Savings Calculator | Fabric Master",true,true,true,true,false,74513
-"https://fabric.dattasable.com/spark-estimator",200,"Fabric Spark CU &amp; Node Pool Estimator | Fabric Master",true,true,true,true,false,66860
-"https://fabric.dattasable.com/power-bi-capacity",200,"Power BI Capacity &amp; Concurrency Estimator | Fabric Master",true,true,true,true,false,70143
-"https://fabric.dattasable.com/pricing",200,"Microsoft Fabric Pricing &amp; SKU Cost Matrix | Fabric Master",true,true,true,true,false,93500
-"https://fabric.dattasable.com/fsku-comparisons",200,"Microsoft Fabric SKU Comparison Directory | Fabric Master",true,true,true,true,false,74606
+"https://fabric.dattasable.com",200,"Microsoft Fabric Capacity &amp; Cost Planner | Fabric Master",true,true,true,true,false,59110
+"https://fabric.dattasable.com/wizard",200,"Fabric Capacity Calculator &amp; SKU Sizing | Fabric Master",true,true,true,true,false,48895
+"https://fabric.dattasable.com/cost-calculator",200,"Microsoft Fabric Cost &amp; FinOps Calculator | Fabric Master",true,true,true,true,false,70214
+"https://fabric.dattasable.com/reserved-savings",200,"Fabric Reserved Capacity Savings Calculator | Fabric Master",true,true,true,true,false,74696
+"https://fabric.dattasable.com/spark-estimator",200,"Fabric Spark CU &amp; Node Pool Estimator | Fabric Master",true,true,true,true,false,67043
+"https://fabric.dattasable.com/power-bi-capacity",200,"Power BI Capacity &amp; Concurrency Estimator | Fabric Master",true,true,true,true,false,70434
+"https://fabric.dattasable.com/pricing",200,"Microsoft Fabric Pricing &amp; SKU Cost Matrix | Fabric Master",true,true,true,true,false,93683
+"https://fabric.dattasable.com/fsku-comparisons",200,"Microsoft Fabric SKU Comparison Directory | Fabric Master",true,true,true,true,false,74789
 "https://fabric.dattasable.com/observability",200,"Fabric Capacity Observability &amp; Diagnostics | Fabric Master",true,true,true,true,false,69728
-"https://fabric.dattasable.com/docs",200,"Microsoft Fabric Documentation &amp; Guides | Fabric Master",true,true,true,true,false,81750
-"https://fabric.dattasable.com/blog",200,"Microsoft Fabric Engineering Blog | Fabric Master",true,true,true,true,false,60249
-"https://fabric.dattasable.com/methodology",200,"Fabric Master Methodology &amp; Sources | Fabric Master",true,true,true,true,false,39924
-"https://fabric.dattasable.com/glossary",200,"Microsoft Fabric Engineering Glossary | Fabric Master",true,true,true,true,false,41842
-"https://fabric.dattasable.com/tco",200,"Microsoft Fabric TCO &amp; 3-Year Forecast | Fabric Master",true,true,true,true,false,54852
-"https://fabric.dattasable.com/migration-planner",200,"Microsoft Fabric Migration Planner | Fabric Master",true,true,true,true,false,47748
-"https://fabric.dattasable.com/changelog",200,"Release Changelog &amp; Updates | Fabric Master",true,true,true,true,false,27207
-"https://fabric.dattasable.com/roadmap",200,"Public Engineering Roadmap | Fabric Master",true,true,true,true,false,26961
-"https://fabric.dattasable.com/publications",200,"Microsoft Fabric Technical Publications | Fabric Master",true,true,true,true,false,37685
-"https://fabric.dattasable.com/publications/fabric-iq-semantic-models-ai-agents-mcp",200,"Power BI Semantic Models to AI Agents (Fabric IQ) | Fabric Master",true,true,true,true,false,37234
-"https://fabric.dattasable.com/community",200,"Microsoft Fabric Community Contributions | Fabric Master",true,true,true,true,false,32616
-"https://fabric.dattasable.com/community/discussions",200,"Fabric Technical Discussions | Fabric Master",true,true,true,true,false,36316
-"https://fabric.dattasable.com/community/solutions",200,"Verified Fabric Accepted Solutions | Fabric Master",true,true,true,true,false,36761
-"https://fabric.dattasable.com/authors/datta-sable",200,"Datta Sable — Creator of Fabric Master",true,true,true,true,false,35702
-"https://fabric.dattasable.com/governance",200,"Microsoft Fabric Governance Readiness Assessment | Fabric Master",true,true,true,true,false,65578
-"https://fabric.dattasable.com/certifications",200,"Fabric Certifications (DP-600, DP-700, DP-800) | Fabric Master",true,true,true,true,false,54903
-"https://fabric.dattasable.com/about",200,"About Datta Sable - Creator of Fabric Master",true,true,true,true,false,33926
-"https://fabric.dattasable.com/fsku/f2",200,"Fabric F2 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67452
-"https://fabric.dattasable.com/fsku/f4",200,"Fabric F4 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,66850
-"https://fabric.dattasable.com/fsku/f8",200,"Fabric F8 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,66840
-"https://fabric.dattasable.com/fsku/f16",200,"Fabric F16 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,66910
-"https://fabric.dattasable.com/fsku/f32",200,"Fabric F32 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,66963
-"https://fabric.dattasable.com/fsku/f64",200,"Fabric F64 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67659
-"https://fabric.dattasable.com/fsku/f128",200,"Fabric F128 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,66916
-"https://fabric.dattasable.com/fsku/f256",200,"Fabric F256 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67014
-"https://fabric.dattasable.com/fsku/f512",200,"Fabric F512 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,66922
-"https://fabric.dattasable.com/fsku/f1024",200,"Fabric F1024 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67079
-"https://fabric.dattasable.com/fsku/f2048",200,"Fabric F2048 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67011
-"https://fabric.dattasable.com/compare/f32-vs-f64",200,"F32 vs F64 Capacity Comparison | Fabric Master",true,true,true,true,false,68071
-"https://fabric.dattasable.com/compare/f64-vs-f128",200,"F64 vs F128 Capacity Comparison | Fabric Master",true,true,true,true,false,65749
-"https://fabric.dattasable.com/compare/power-bi-premium-vs-fabric",200,"Power BI Premium vs Microsoft Fabric Capacity | Fabric Master",true,true,true,true,false,66365
-"https://fabric.dattasable.com/compare/synapse-vs-fabric",200,"Azure Synapse Analytics vs Microsoft Fabric | Fabric Master",true,true,true,true,false,66240
-"https://fabric.dattasable.com/compare/warehouse-vs-lakehouse",200,"Fabric Warehouse vs Fabric Lakehouse | Fabric Master",true,true,true,true,false,66006
-"https://fabric.dattasable.com/docs/getting-started-fabric-master",200,"Getting Started: Build a Checkable Capacity Estimate | Fabric Master",true,true,true,true,false,47031
-"https://fabric.dattasable.com/docs/understanding-fabric-capacities",200,"Understanding Fabric Capacities (F-SKUs) | Fabric Master",true,true,true,true,false,47204
-"https://fabric.dattasable.com/docs/optimizing-spark-workloads",200,"Spark Workloads: Measure Before Changing Capacity | Fabric Master",true,true,true,true,false,49182
-"https://fabric.dattasable.com/docs/power-bi-concurrency-limits",200,"Power BI Concurrency: Build a Representative Test | Fabric Master",true,true,true,true,false,48093
-"https://fabric.dattasable.com/docs/fabric-throttling-mechanisms",200,"Fabric Throttling &amp; Smoothing Mechanisms | Fabric Master",true,true,true,true,false,48817
-"https://fabric.dattasable.com/docs/data-factory-pipeline-costs",200,"Estimating Fabric Pipeline Costs | Fabric Master",true,true,true,true,false,48306
-"https://fabric.dattasable.com/docs/fabric-master-api",200,"Fabric Master API: Validate an Illustrative Estimate",true,true,true,true,false,46259
-"https://fabric.dattasable.com/docs/security-and-governance",200,"Fabric Planning: Check Access and Data Boundaries | Fabric Master",true,true,true,true,false,47981
-"https://fabric.dattasable.com/docs/cost-efficiency-strategies",200,"Top 5 Fabric Cost Efficiency Strategies | Fabric Master",true,true,true,true,false,48175
-"https://fabric.dattasable.com/docs/migrating-to-fabric",200,"Migrating from Synapse to Fabric | Fabric Master",true,true,true,true,false,48218
-"https://fabric.dattasable.com/docs/payg-vs-reserved",200,"Pay-As-You-Go or Reservation: Compare the Commitment | Fabric Master",true,true,true,true,false,46291
-"https://fabric.dattasable.com/docs/sku-selection-guide",200,"Microsoft Fabric SKU Selection Guide | Fabric Master",true,true,true,true,false,46114
-"https://fabric.dattasable.com/blog/microsoft-fabric-capacity-planning-workload-first",200,"Fabric Capacity Planning: A Workload-First Method | Fabric Master",true,true,true,true,false,42169
-"https://fabric.dattasable.com/blog/fabric-throttling-smoothing-carryforward-metrics",200,"Fabric Throttling: Smoothing &amp; Diagnosis | Fabric Master",true,true,true,true,false,42450
-"https://fabric.dattasable.com/blog/fabric-lakehouse-vs-warehouse-decision-guide",200,"Fabric Lakehouse vs Warehouse: Decision Guide | Fabric Master",true,true,true,true,false,43559
-"https://fabric.dattasable.com/blog/direct-lake-fabric-query-modes-fallback-capacity",200,"Direct Lake in Fabric: Modes &amp; Capacity | Fabric Master",true,true,true,true,false,41659
-"https://fabric.dattasable.com/blog/fabric-data-factory-pipeline-cost-estimation",200,"Fabric Pipeline Cost: Estimate &amp; Validate Usage | Fabric Master",true,true,true,true,false,43074
-"https://fabric.dattasable.com/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",200,"Fabric Workspace Monitoring Guide | Fabric Master",true,true,true,true,false,49621
-"https://fabric.dattasable.com/blog/fabric-spark-environments-python-library-management",200,"Fabric Spark Environments &amp; Libraries | Fabric Master",true,true,true,true,false,49601
-"https://fabric.dattasable.com/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",200,"Dataflow Gen2 Performance Guide | Fabric Master",true,true,true,true,false,49044
-"https://fabric.dattasable.com/blog/metadata-driven-fabric-data-factory-pipelines",200,"Metadata-Driven Fabric Pipelines | Fabric Master",true,true,true,true,false,51480
-"https://fabric.dattasable.com/blog/fabric-lakehouse-data-quality-gates-schema-validation",200,"Fabric Lakehouse Data Quality Gates | Fabric Master",true,true,true,true,false,48004
-"https://fabric.dattasable.com/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost",200,"Microsoft Fabric Mirroring: CDC, Latency &amp; Cost | Fabric Master",true,true,true,true,false,48243
-"https://fabric.dattasable.com/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even",200,"Fabric Reserved Capacity vs Pay-As-You-Go Math | Fabric Master",true,true,true,true,false,48563
-"https://fabric.dattasable.com/blog/onelake-shortcuts-adls-s3-zero-copy-governance",200,"OneLake Shortcuts: ADLS Gen2, S3 &amp; Governance | Fabric Master",true,true,true,true,false,48849
-"https://fabric.dattasable.com/blog/microsoft-fabric-git-integration-branching-strategy",200,"Fabric Git Integration: Branching, PBIP &amp; TMDL | Fabric Master",true,true,true,true,false,49017
-"https://fabric.dattasable.com/blog/microsoft-fabric-activator-event-driven-alerts-automation",200,"Microsoft Fabric Activator: Event Alerts Guide | Fabric Master",true,true,true,true,false,48544
+"https://fabric.dattasable.com/docs",200,"Microsoft Fabric Documentation &amp; Guides | Fabric Master",true,true,true,true,false,81933
+"https://fabric.dattasable.com/blog",200,"Microsoft Fabric Engineering Blog | Fabric Master",true,true,true,true,false,60432
+"https://fabric.dattasable.com/methodology",200,"Fabric Master Methodology &amp; Sources | Fabric Master",true,true,true,true,false,40107
+"https://fabric.dattasable.com/glossary",200,"Microsoft Fabric Engineering Glossary | Fabric Master",true,true,true,true,false,42025
+"https://fabric.dattasable.com/tco",200,"Microsoft Fabric TCO &amp; 3-Year Forecast | Fabric Master",true,true,true,true,false,55035
+"https://fabric.dattasable.com/migration-planner",200,"Microsoft Fabric Migration Planner | Fabric Master",true,true,true,true,false,48161
+"https://fabric.dattasable.com/changelog",200,"Release Changelog &amp; Updates | Fabric Master",true,true,true,true,false,27390
+"https://fabric.dattasable.com/roadmap",200,"Public Engineering Roadmap | Fabric Master",true,true,true,true,false,27144
+"https://fabric.dattasable.com/publications",200,"Microsoft Fabric Technical Publications | Fabric Master",true,true,true,true,false,37868
+"https://fabric.dattasable.com/publications/fabric-iq-semantic-models-ai-agents-mcp",200,"Power BI Semantic Models to AI Agents (Fabric IQ) | Fabric Master",true,true,true,true,false,37417
+"https://fabric.dattasable.com/community",200,"Microsoft Fabric Community Contributions | Fabric Master",true,true,true,true,false,32799
+"https://fabric.dattasable.com/community/discussions",200,"Fabric Technical Discussions | Fabric Master",true,true,true,true,false,36499
+"https://fabric.dattasable.com/community/solutions",200,"Verified Fabric Accepted Solutions | Fabric Master",true,true,true,true,false,36944
+"https://fabric.dattasable.com/authors/datta-sable",200,"Datta Sable — Creator of Fabric Master",true,true,true,true,false,35885
+"https://fabric.dattasable.com/governance",200,"Microsoft Fabric Governance Readiness Assessment | Fabric Master",true,true,true,true,false,65761
+"https://fabric.dattasable.com/certifications",200,"Fabric Certifications (DP-600, DP-700, DP-800) | Fabric Master",true,true,true,true,false,55086
+"https://fabric.dattasable.com/about",200,"About Datta Sable - Creator of Fabric Master",true,true,true,true,false,34109
+"https://fabric.dattasable.com/fsku/f2",200,"Fabric F2 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67635
+"https://fabric.dattasable.com/fsku/f4",200,"Fabric F4 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67033
+"https://fabric.dattasable.com/fsku/f8",200,"Fabric F8 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67023
+"https://fabric.dattasable.com/fsku/f16",200,"Fabric F16 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67093
+"https://fabric.dattasable.com/fsku/f32",200,"Fabric F32 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67146
+"https://fabric.dattasable.com/fsku/f64",200,"Fabric F64 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67842
+"https://fabric.dattasable.com/fsku/f128",200,"Fabric F128 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67099
+"https://fabric.dattasable.com/fsku/f256",200,"Fabric F256 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67197
+"https://fabric.dattasable.com/fsku/f512",200,"Fabric F512 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67105
+"https://fabric.dattasable.com/fsku/f1024",200,"Fabric F1024 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67262
+"https://fabric.dattasable.com/fsku/f2048",200,"Fabric F2048 Capacity: Sizing &amp; Pricing | Fabric Master",true,true,true,true,false,67194
+"https://fabric.dattasable.com/compare/f32-vs-f64",200,"F32 vs F64 Capacity Comparison | Fabric Master",true,true,true,true,false,68254
+"https://fabric.dattasable.com/compare/f64-vs-f128",200,"F64 vs F128 Capacity Comparison | Fabric Master",true,true,true,true,false,65932
+"https://fabric.dattasable.com/compare/power-bi-premium-vs-fabric",200,"Power BI Premium vs Microsoft Fabric Capacity | Fabric Master",true,true,true,true,false,66548
+"https://fabric.dattasable.com/compare/synapse-vs-fabric",200,"Azure Synapse Analytics vs Microsoft Fabric | Fabric Master",true,true,true,true,false,66423
+"https://fabric.dattasable.com/compare/warehouse-vs-lakehouse",200,"Fabric Warehouse vs Fabric Lakehouse | Fabric Master",true,true,true,true,false,66189
+"https://fabric.dattasable.com/docs/getting-started-fabric-master",200,"Getting Started: Build a Checkable Capacity Estimate | Fabric Master",true,true,true,true,false,47214
+"https://fabric.dattasable.com/docs/understanding-fabric-capacities",200,"Understanding Fabric Capacities (F-SKUs) | Fabric Master",true,true,true,true,false,47387
+"https://fabric.dattasable.com/docs/optimizing-spark-workloads",200,"Spark Workloads: Measure Before Changing Capacity | Fabric Master",true,true,true,true,false,49365
+"https://fabric.dattasable.com/docs/power-bi-concurrency-limits",200,"Power BI Concurrency: Build a Representative Test | Fabric Master",true,true,true,true,false,48276
+"https://fabric.dattasable.com/docs/fabric-throttling-mechanisms",200,"Fabric Throttling &amp; Smoothing Mechanisms | Fabric Master",true,true,true,true,false,49000
+"https://fabric.dattasable.com/docs/data-factory-pipeline-costs",200,"Estimating Fabric Pipeline Costs | Fabric Master",true,true,true,true,false,48489
+"https://fabric.dattasable.com/docs/fabric-master-api",200,"Fabric Master API: Validate an Illustrative Estimate",true,true,true,true,false,46442
+"https://fabric.dattasable.com/docs/security-and-governance",200,"Fabric Planning: Check Access and Data Boundaries | Fabric Master",true,true,true,true,false,48164
+"https://fabric.dattasable.com/docs/cost-efficiency-strategies",200,"Top 5 Fabric Cost Efficiency Strategies | Fabric Master",true,true,true,true,false,48358
+"https://fabric.dattasable.com/docs/migrating-to-fabric",200,"Migrating from Synapse to Fabric | Fabric Master",true,true,true,true,false,48401
+"https://fabric.dattasable.com/docs/payg-vs-reserved",200,"Pay-As-You-Go or Reservation: Compare the Commitment | Fabric Master",true,true,true,true,false,46474
+"https://fabric.dattasable.com/docs/sku-selection-guide",200,"Microsoft Fabric SKU Selection Guide | Fabric Master",true,true,true,true,false,46297
+"https://fabric.dattasable.com/blog/microsoft-fabric-capacity-planning-workload-first",200,"Fabric Capacity Planning: A Workload-First Method | Fabric Master",true,true,true,true,false,42352
+"https://fabric.dattasable.com/blog/fabric-throttling-smoothing-carryforward-metrics",200,"Fabric Throttling: Smoothing &amp; Diagnosis | Fabric Master",true,true,true,true,false,42633
+"https://fabric.dattasable.com/blog/fabric-lakehouse-vs-warehouse-decision-guide",200,"Fabric Lakehouse vs Warehouse: Decision Guide | Fabric Master",true,true,true,true,false,43742
+"https://fabric.dattasable.com/blog/direct-lake-fabric-query-modes-fallback-capacity",200,"Direct Lake in Fabric: Modes &amp; Capacity | Fabric Master",true,true,true,true,false,41842
+"https://fabric.dattasable.com/blog/fabric-data-factory-pipeline-cost-estimation",200,"Fabric Pipeline Cost: Estimate &amp; Validate Usage | Fabric Master",true,true,true,true,false,43257
+"https://fabric.dattasable.com/blog/microsoft-fabric-workspace-monitoring-operational-telemetry",200,"Fabric Workspace Monitoring Guide | Fabric Master",true,true,true,true,false,49804
+"https://fabric.dattasable.com/blog/fabric-spark-environments-python-library-management",200,"Fabric Spark Environments &amp; Libraries | Fabric Master",true,true,true,true,false,49784
+"https://fabric.dattasable.com/blog/fabric-dataflow-gen2-query-folding-staging-fast-copy",200,"Dataflow Gen2 Performance Guide | Fabric Master",true,true,true,true,false,49227
+"https://fabric.dattasable.com/blog/metadata-driven-fabric-data-factory-pipelines",200,"Metadata-Driven Fabric Pipelines | Fabric Master",true,true,true,true,false,51663
+"https://fabric.dattasable.com/blog/fabric-lakehouse-data-quality-gates-schema-validation",200,"Fabric Lakehouse Data Quality Gates | Fabric Master",true,true,true,true,false,48187
+"https://fabric.dattasable.com/blog/microsoft-fabric-mirroring-cdc-latency-capacity-cost",200,"Microsoft Fabric Mirroring: CDC, Latency &amp; Cost | Fabric Master",true,true,true,true,false,48426
+"https://fabric.dattasable.com/blog/microsoft-fabric-reserved-capacity-vs-payg-break-even",200,"Fabric Reserved Capacity vs Pay-As-You-Go Math | Fabric Master",true,true,true,true,false,48746
+"https://fabric.dattasable.com/blog/onelake-shortcuts-adls-s3-zero-copy-governance",200,"OneLake Shortcuts: ADLS Gen2, S3 &amp; Governance | Fabric Master",true,true,true,true,false,49032
+"https://fabric.dattasable.com/blog/microsoft-fabric-git-integration-branching-strategy",200,"Fabric Git Integration: Branching, PBIP &amp; TMDL | Fabric Master",true,true,true,true,false,49200
+"https://fabric.dattasable.com/blog/microsoft-fabric-activator-event-driven-alerts-automation",200,"Microsoft Fabric Activator: Event Alerts Guide | Fabric Master",true,true,true,true,false,48727

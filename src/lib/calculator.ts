@@ -79,16 +79,28 @@ export function calculateCapacity(data: any): EvaluationResponse {
         : `Cost-effective entry tier for small-to-medium team operations.`
     ];
 
-    // Forecast upgrade timeline (assuming 25% annual data growth)
-    const growthCuYear1 = calculatedCuBaseline * 1.25;
-    const upgradeTimeline = growthCuYear1 > optimizedSku.cu
-      ? "Estimated Upgrade Milestone: Q1 2027 (Within 12 Months)"
-      : "Estimated Upgrade Milestone: Q2 2028 (2+ Years Capacity Headroom)";
+    // Forecast upgrade timeline (unified illustrative +50% 12-month / +100% 24-month growth curve)
+    const growthCuMonth12 = calculatedCuBaseline * 1.5;
+    const growthCuMonth24 = calculatedCuBaseline * 2.0;
+    const upgradeTimeline = growthCuMonth12 > optimizedSku.cu
+      ? "Estimated Upgrade Milestone: Within 12 Months (at +50% illustrative growth)"
+      : growthCuMonth24 > optimizedSku.cu
+        ? "Estimated Upgrade Milestone: 12–24 Months (at +100% illustrative growth)"
+        : "Estimated Upgrade Milestone: Beyond 24 Months (2+ Years Headroom)";
+
+    const dataFactoryCu = Number(dfCu.toFixed(2));
+    const sparkCuRounded = Number(sparkCu.toFixed(2));
+    const powerBiCu = Number(pbiCu.toFixed(2));
+    const backgroundCu = Number((dataFactoryCu + sparkCuRounded).toFixed(2));
+    const interactiveCu = powerBiCu;
+    const rawDemandCu = Number(calculatedCuBaseline.toFixed(2));
+    const safetyBufferCu = Number((rawDemandCu * 0.5).toFixed(2));
+    const adjustedDemandCu = Number((rawDemandCu + safetyBufferCu).toFixed(2));
 
     const assumptions = [
       "Heuristic planning outputs: confidence and risk scores are not measured probabilities, guarantees, or a Microsoft quote.",
       "Microsoft Fabric PAYG baseline pricing at $0.18/CU/hour (US East / West region standard).",
-      "1-Year Reserved Capacity pricing calculated with standard ~41% commitment discount.",
+      "1-Year Reserved Capacity pricing calculated with standard 40.56% commitment discount.",
       "Background job (Spark / Data Factory) smoothing window of 24 hours.",
       "Interactive Power BI DAX query smoothing window of 5 minutes.",
       "Monthly operating estimate calculated at 730 hours/month."
@@ -96,7 +108,7 @@ export function calculateCapacity(data: any): EvaluationResponse {
 
     return {
       success: true,
-      calculatedCuBaseline: Number(calculatedCuBaseline.toFixed(2)),
+      calculatedCuBaseline: rawDemandCu,
       confidenceScore,
       reasons,
       upgradeTimeline,
@@ -123,6 +135,17 @@ export function calculateCapacity(data: any): EvaluationResponse {
       throttlingAnalysis: {
         optimizedTierRiskPercentage,
         mitigationSmoothingHours: 24,
+      },
+      workloadBreakdown: {
+        dataFactoryCu,
+        sparkCu: sparkCuRounded,
+        powerBiCu,
+        backgroundCu,
+        interactiveCu,
+        rawDemandCu,
+        safetyBufferPercent: 50,
+        safetyBufferCu,
+        adjustedDemandCu,
       },
     };
   } catch (error: any) {

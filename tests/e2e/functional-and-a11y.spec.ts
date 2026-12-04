@@ -13,7 +13,7 @@ test.describe("Fabric Master v5.0.1 Functional & Accessibility Suite", () => {
 
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.getByTestId("build-info-badge")).toContainText("v5.0.1");
+    await expect(page.getByTestId("build-info-badge")).toContainText(/v5\.0\.\d+/);
     await expect(page.getByTestId("build-info-badge")).toContainText("Engine 4.0.2026.10");
 
     // Local-first privacy: no third-party telemetry/analytics requests on load

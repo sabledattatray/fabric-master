@@ -138,13 +138,28 @@ export function Dashboard() {
     month: "long",
     year: "numeric",
   });
-  const monthlyPipelines = inputData?.monthlyPipelines || 100;
-  const dfCu = Number(((monthlyPipelines / 730) * 0.5).toFixed(2));
-  const totalNodes = inputData?.sparkNodes || 4;
-  const totalVCores = totalNodes * (inputData?.sparkVCoresPerNode || 8);
-  const sparkCu = Number((totalVCores * 0.5).toFixed(2));
-  const peakConcurrentUsers = inputData?.peakConcurrentUsers || 50;
-  const pbiCu = Number((peakConcurrentUsers * 0.2).toFixed(2));
+  const monthlyPipelines = inputData?.dataFactoryInput?.monthlyPipelines ?? inputData?.monthlyPipelines ?? 0;
+  const avgActivities = inputData?.dataFactoryInput?.avgActivities ?? 0;
+  const dataVolumeGb = inputData?.dataFactoryInput?.dataVolumeGb ?? 0;
+  const dfCu =
+    evaluation.workloadBreakdown?.dataFactoryCu ??
+    Number(((monthlyPipelines / 730) * avgActivities * 0.005 + dataVolumeGb * 0.002).toFixed(2));
+  const totalNodes = inputData?.sparkComputeInput?.totalNodes ?? inputData?.sparkNodes ?? 0;
+  const vCoresPerNode = inputData?.sparkComputeInput?.vCoresPerNode ?? inputData?.sparkVCoresPerNode ?? 0;
+  const dailyRuntimeHours = inputData?.sparkComputeInput?.dailyRuntimeHours ?? 24;
+  const totalVCores = totalNodes * vCoresPerNode;
+  const sparkCu =
+    evaluation.workloadBreakdown?.sparkCu ??
+    Number((totalVCores * (dailyRuntimeHours / 24) * 0.5).toFixed(2));
+  const peakConcurrentUsers = inputData?.powerBiInput?.peakConcurrentUsers ?? inputData?.peakConcurrentUsers ?? 0;
+  const queryComplexityScale = inputData?.powerBiInput?.queryComplexityScale ?? 1;
+  const pbiCu =
+    evaluation.workloadBreakdown?.powerBiCu ??
+    Number((peakConcurrentUsers * (queryComplexityScale * 0.2)).toFixed(2));
+  const backgroundCu = evaluation.workloadBreakdown?.backgroundCu ?? Number((dfCu + sparkCu).toFixed(2));
+  const interactiveCu = evaluation.workloadBreakdown?.interactiveCu ?? pbiCu;
+  const safetyBufferCu = evaluation.workloadBreakdown?.safetyBufferCu ?? Number((baseCu * 0.5).toFixed(2));
+  const adjustedDemandCu = evaluation.workloadBreakdown?.adjustedDemandCu ?? Number((baseCu + safetyBufferCu).toFixed(2));
   const costComparisonData = [
     {
       name: "PAYG",
@@ -370,7 +385,7 @@ export function Dashboard() {
                 </div>
                 <div className="text-sm font-bold text-slate-900 mt-0.5">
                   {reportDetails.consultantName ||
-                    "Datta Sable (Microsoft Fabric Engineer)"}
+                    "Self-Service Assessment (Fabric Master)"}
                 </div>
                 <div className="text-[11px] text-[#0284C7] font-semibold">
                   https://fabric.dattasable.com
@@ -394,7 +409,7 @@ export function Dashboard() {
                 </span>
                 <span className="px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">
                   {evaluation?.confidenceScore || 92}
-                  {tx("% Confidence Score")}
+                  {tx("% Model Heuristic Score")}
                 </span>
               </div>
 
@@ -455,7 +470,7 @@ export function Dashboard() {
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
                 <div className="text-[10px] font-bold uppercase text-slate-500">
-                  {tx("Capacity Health Score")}
+                  {tx("Estimated Headroom Score")}
                 </div>
                 <div className="text-2xl font-extrabold text-[#166534]">
                   {healthScore} / 100
@@ -562,16 +577,32 @@ export function Dashboard() {
                     </tr>
                     <tr className="bg-sky-50 font-bold text-sky-950">
                       <td className="p-3" colSpan={3}>
-                        {tx("Calculated Workload Demand Subtotal")}
+                        {tx("Raw Workload Demand Subtotal (Background: ")}{backgroundCu.toFixed(2)} CU · {tx("Interactive: ")}{interactiveCu.toFixed(2)} CU)
                       </td>
                       <td className="p-3 text-right font-mono text-[#0369A1]">
                         {baseCu.toFixed(2)} CU
                       </td>
                     </tr>
+                    <tr className="bg-slate-50 text-slate-700">
+                      <td className="p-3" colSpan={3}>
+                        {tx("Safety Headroom Buffer (+50% Planning Margin)")}
+                      </td>
+                      <td className="p-3 text-right font-mono">
+                        +{safetyBufferCu.toFixed(2)} CU
+                      </td>
+                    </tr>
+                    <tr className="bg-slate-50 font-semibold text-slate-900">
+                      <td className="p-3" colSpan={3}>
+                        {tx("Adjusted Demand Target (Raw + 50% Buffer)")}
+                      </td>
+                      <td className="p-3 text-right font-mono">
+                        {adjustedDemandCu.toFixed(2)} CU
+                      </td>
+                    </tr>
                     <tr className="bg-emerald-50 font-bold text-emerald-950">
                       <td className="p-3" colSpan={3}>
                         {tx("Recommended Capacity Allocation (")}
-                        {targetSkuRecommendation.costOptimizedSkuName})
+                        {targetSkuRecommendation.costOptimizedSkuName} · {utilPct}% {tx("Utilized")} · {remaining.toFixed(2)} CU {tx("Remaining)")}
                       </td>
                       <td className="p-3 text-right font-mono text-[#166534]">
                         {cu} CU

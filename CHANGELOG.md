@@ -2,6 +2,17 @@
 
 All notable changes to **Fabric Master** are documented in this file.
 
+## [5.0.2] - 2026-12-04
+
+### Fixed
+- **Enterprise PDF Report Reconciliation (8.28 CU Root Cause):** Fixed `src/pages/Dashboard.tsx` using flat fallback formulas instead of nested `dataFactoryInput`, `sparkComputeInput`, and `powerBiInput` fields. Added `workloadBreakdown` directly to `calculateCapacity()` (`src/lib/calculator.ts`, `src/types.ts`) so Data Factory, Spark, Power BI, Background/Interactive totals, +50% safety buffer, and adjusted demand reconcile within `<= 0.02 CU`.
+- **Explainable Heuristic Scores & Growth Model:** Documented exact formulas and limitations for `Model Heuristic Score`, `Estimated Headroom Score`, and `FinOps Utilization Alignment` (never presenting estimated headroom as observed telemetry or a throttling guarantee). Unified the illustrative growth curve (`+20% @ 6m`, `+50% @ 12m`, `+100% @ 24m`) across `calculator.ts`, `Dashboard.tsx`, and `reports.ts`.
+- **Configurable Prepared-By & Independent Disclaimer:** Default `preparedBy` no longer implies personal creator review; updated disclaimer text to standard v5.0.2 wording.
+
+### Added
+- **4-Page Enterprise PDF Report & SVG Charts (`src/lib/reports.ts`):** Added `buildReconciledReportModel()` and 4 pure SVG charts (Capacity Allocation Donut, Workload Contribution Bar, PAYG vs. 1-Year Reserved Cost Bar, Capacity Growth Forecast Line with SKU Threshold), full financial transparency/exclusions, unique Report ID, and 4 sample PDFs (`docs/reports/samples/fabric-master-{f8,f32,f64,f128}-sample.pdf`).
+- **Regression Tests:** Added v5.0.2 reconciliation, buffer, headroom, score, growth, and 4-page SVG PDF tests (`tests/readiness.test.ts`, `49/49` passing).
+
 ## [5.0.1] - 2026-12-04
 
 ### Added
