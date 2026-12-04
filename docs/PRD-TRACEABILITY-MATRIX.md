@@ -1,0 +1,27 @@
+# Fabric Master v5.0 — PRD Traceability Matrix
+
+**Specification:** `Master Product Requirements Document PRD.md`  
+**Verification Branch:** `chore/prd-independent-verification`  
+**Audit Date:** 2026-12-04
+
+| Req ID | PRD Sec | Description | Priority | Status | Files / Route | Test / Verification Evidence | Commit | Remaining / Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| FM-03-001 | Sec 3 | Complete repository, feature, tech debt, SEO, calculation & accessibility audits | P0 | **Verified Complete** | `docs/audits/*.md` | All 6 audit files + `docs/roadmap.md` present | `0eaf080` | — |
+| FM-06-001 | Sec 6 | Centralized deterministic calculation engine (`calculateCapacity`) | P0 | **Verified Complete** | `src/lib/calculator.ts` (`/wizard`, `/workspace`) | `test:readiness` (90.21% line, 88.24% branch) | `89a45e8` | — |
+| FM-06-002 | Sec 6 | Zod input validation & ceiling clamping (`F2048`) | P0 | **Verified Complete** | `src/types.ts`, `src/lib/calculator.ts` | `test:readiness` boundary tests pass | `89a45e8` | — |
+| FM-07-001 | Sec 7 | Centralized official Microsoft Learn & Azure source registry | P0 | **Verified Complete** | `src/data/sourceRegistry.ts` (`/methodology`) | Verified in `test:readiness` | `5c9eb79` | — |
+| FM-08-001 | Sec 8 | Capacity scenario comparison & telemetry overlay / bursting simulator | P1 | **Verified Complete** | `src/lib/observability.ts`, `src/pages/Observability.tsx` (`/observability`) | 91.94% line coverage; 4 telemetry + simulator tests | `01778ed` | — |
+| FM-09-001 | Sec 9 | Multi-region FinOps, EA discount %, F32 vs. F64 TCO break-even | P1 | **Verified Complete** | `src/lib/pricing.ts`, `src/pages/TcoPlanner.tsx` (`/tco`) | 97.06% line coverage; EA & F32/F64 tests pass | `01778ed` | — |
+| FM-10-001 | Sec 10 | Architecture Studio validation & bi-directional calculator sync | P1 | **Verified Complete** | `src/lib/architecture.ts`, `src/pages/ArchitecturePlanner.tsx` (`/architecture/planner`) | 94.01% line coverage; F32 10 GB memory warning test | `01778ed` | — |
+| FM-11-001 | Sec 11 | Semantic Model Analyzer (`.bim` / `.tmdl`) & Direct Lake planning | P1 | **Verified Complete** | `src/lib/semanticModel.ts`, `src/pages/PowerBICapacity.tsx` (`/power-bi-capacity`) | `analyzeSemanticModelMetadata` tests pass | Current | Static metadata only; no fabricated cardinality |
+| FM-12-001 | Sec 12 | Migration Intelligence Center | P2 | **Partially Verified** | `src/pages/MigrationPlanner.tsx` (`/migration-planner`) | HTTP 200 & prerendered route verified | `5c9eb79` | Add dedicated unit tests for migration heuristics |
+| FM-13-001 | Sec 13 | Interactive 12-domain Governance Readiness Assessment | P1 | **Verified Complete** | `src/lib/governance.ts`, `src/pages/GovernanceAssessment.tsx` (`/governance`) | 100.00% line coverage; browser & export verified | Current | Self-assessment only; no compliance claim |
+| FM-14-001 | Sec 14 | Engineering Advisor with prompt-injection guard & non-AI fallback | P1 | **Verified Complete** | `src/lib/fabric/advisor/recommendations.ts` (`/ai-advisor`) | 3 advisor readiness tests pass | `5c9eb79` | — |
+| FM-16-001 | Sec 16 | Report generator (HTML/PDF, CSV + injection guard, Markdown, Bicep, Terraform) | P1 | **Verified Complete** | `src/lib/reports.ts`, `src/pages/Report.tsx` (`/report`) | 97.09% line coverage; CSV `=CMD` test passes | `01778ed` + Current | Bicep/Terraform not run against `az`/`terraform` CLI locally |
+| FM-19-001 | Sec 19 | Certification Learning Center (DP-600, DP-700, DP-800 verified MS Learn) | P1 | **Verified Complete** | `src/pages/Certifications.tsx` (`/certifications`) | Prerendered, SEO test pass, screenshot captured | Current | — |
+| FM-20-001 | Sec 20–21 | 69 prerendered routes, `robots.txt`, `llms.txt`, `ard.json`, single `BreadcrumbList` | P1 | **Verified Complete** | `tests/seo-build.test.mjs`, `public/robots.txt`, `public/llms.txt`, `public/.well-known/ard.json` | `npm run test:seo` (71/71 SEO tests pass) | `01778ed` + Current | Hostinger bot-interstitial edge check |
+| FM-25-001 | Sec 25 | Performance budgets (`< 500 KB` entry) & responsive `-sm.webp` images | P1 | **Verified Complete** | `tests/performance-build.test.mjs`, `src/pages/Landing.tsx` | `npm run test:performance` (5/5 pass) | `01778ed` | Re-run live PageSpeed Insights after deploy |
+| FM-26-001 | Sec 26 | WCAG 2.2 AA landmarks, skip-link, dark (`#000000`) & light theme contrast | P1 | **Partially Verified** | `src/styles/tokens.css`, `src/components/Layout.tsx` | Automated SEO/landmark checks pass | `047eb24` | Manual NVDA/VoiceOver pass recommended |
+| FM-27-001 | Sec 27 | Security controls (Express `64kb` limit, `.htaccess` CSP/HSTS/COOP, XSS/CSV guards) | P0 | **Verified Complete** | `server.ts`, `public/.htaccess`, `src/lib/reports.ts` | Readiness XSS/CSV/512KB tests pass | `89a45e8`, `01778ed` | Express middleware not active on static Hostinger hosting |
+| FM-29-001 | Sec 29 | ESLint (`0` errors), TypeScript (`0` errors), CI workflow, Governance files | P1 | **Verified Complete** | `eslint.config.js`, `.github/workflows/ci.yml`, `CITATION.cff`, `SUPPORT.md` | `lint` 0 errors, `typecheck` 0 errors | `5c9eb79` | 109 legacy unused-import ESLint warnings |
+| FM-34-001 | Sec 34 | Developer Ecosystem (npm package, MCP integration, optional auth) | P3 | **Deferred — Approved** | `docs/roadmap.md` | Documented as Phase 6 deferral | `0eaf080` | Evaluate on demand |

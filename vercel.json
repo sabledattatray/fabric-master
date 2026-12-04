@@ -185,6 +185,14 @@
       "destination": "/authors/datta-sable/index.html"
     },
     {
+      "source": "/governance",
+      "destination": "/governance/index.html"
+    },
+    {
+      "source": "/certifications",
+      "destination": "/certifications/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },

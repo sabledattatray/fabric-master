@@ -87,6 +87,7 @@ const navigationGroups = [
         icon: Activity,
       },
       { name: "Engineering Advisor", href: "/ai-advisor", icon: Bot },
+      { name: "Governance Readiness", href: "/governance", icon: ShieldCheck },
       { name: "Labs & Experiments", href: "/labs", icon: Beaker },
     ],
   },
@@ -94,6 +95,7 @@ const navigationGroups = [
     title: "Knowledge",
     items: [
       { name: "Documentation", href: "/docs", icon: BookOpen },
+      { name: "Certifications", href: "/certifications", icon: BookOpen },
       { name: "Engineering Blog", href: "/blog", icon: FileText },
       { name: "Publications", href: "/publications", icon: FileText },
       { name: "Engineering Glossary", href: "/glossary", icon: BookOpen },

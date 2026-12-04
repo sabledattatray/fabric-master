@@ -57,6 +57,8 @@ const indexableStaticRoutes = [
   { url: 'community/discussions', priority: '0.7', changefreq: 'monthly', lastmod: TODAY },
   { url: 'community/solutions', priority: '0.7', changefreq: 'monthly', lastmod: TODAY },
   { url: 'authors/datta-sable', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'governance', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'certifications', priority: '0.9', changefreq: 'monthly', lastmod: TODAY },
   { url: 'about', priority: '0.7', changefreq: 'monthly' }
 ];
 

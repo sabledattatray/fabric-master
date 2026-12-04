@@ -51,6 +51,8 @@ const CommunityHub = lazy(() => import("./pages/CommunityHub").then((page) => ({
 const CommunityDiscussions = lazy(() => import("./pages/CommunityDiscussions").then((page) => ({ default: page.CommunityDiscussions })));
 const CommunitySolutions = lazy(() => import("./pages/CommunitySolutions").then((page) => ({ default: page.CommunitySolutions })));
 const AuthorProfile = lazy(() => import("./pages/AuthorProfile").then((page) => ({ default: page.AuthorProfile })));
+const GovernanceAssessment = lazy(() => import("./pages/GovernanceAssessment").then((page) => ({ default: page.GovernanceAssessment })));
+const Certifications = lazy(() => import("./pages/Certifications").then((page) => ({ default: page.Certifications })));
 
 function RouteLoading() {
   return (
@@ -131,6 +133,8 @@ function Application({ initialPath, helmetContext }: AppProps) {
                   <Route path="/community/discussions" element={<CommunityDiscussions />} />
                   <Route path="/community/solutions" element={<CommunitySolutions />} />
                   <Route path="/authors/datta-sable" element={<AuthorProfile />} />
+                  <Route path="/governance" element={<GovernanceAssessment />} />
+                  <Route path="/certifications" element={<Certifications />} />
                 </Routes>
               </Suspense>
             </Layout>

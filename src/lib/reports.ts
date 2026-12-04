@@ -728,7 +728,11 @@ export function generateScenarioReportCSV(scenario: Scenario): string {
     ["Report Timestamp", new Date().toISOString(), "ISO 8601"]
   ];
 
-  return rows.map(r => r.map(c => `"${c.replace(/"/g, '""')}"`).join(",")).join("\n");
+  const sanitizeCsvCell = (cell: string) => {
+    const safe = /^[=+\-@\t\r]/.test(cell) ? `'${cell}` : cell;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+  return rows.map(r => r.map(sanitizeCsvCell).join(",")).join("\n");
 }
 
 /**

@@ -16,11 +16,45 @@ import { useEnglishText } from "../lib/english";
 import { Link } from "react-router-dom";
 import { Footer } from "../components/Footer";
 import { KnowledgeGraphLinks } from "../components/KnowledgeGraphLinks";
+import { analyzeSemanticModelMetadata, type SemanticModelAnalysis } from "../lib/semanticModel";
+
+const SAMPLE_TMDL = `model SalesDirectLake
+table FactOrders
+  partition FactOrders-Partition = entity
+    mode: directLake
+  column OrderKey
+  column CustomerKey
+  column NetAmount
+  column OrderMargin = [NetAmount] * 0.22
+  measure Total Sales = SUM(FactOrders[NetAmount])
+table DimCustomer
+  partition DimCustomer-Partition = entity
+    mode: directLake
+  column CustomerKey
+  column Region
+relationship Rel_Orders_Customer`;
+
 export function PowerBICapacity() {
   const tx = useEnglishText().t;
   const { t } = useEnglishText();
   const [concurrentUsers, setConcurrentUsers] = useState(50);
   const [complexity, setComplexity] = useState(2);
+  const [modelMetaText, setModelMetaText] = useState(SAMPLE_TMDL);
+  const [modelAnalysis, setModelAnalysis] = useState<SemanticModelAnalysis | null>(() =>
+    analyzeSemanticModelMetadata(SAMPLE_TMDL),
+  );
+  const [modelError, setModelError] = useState<string | null>(null);
+
+  const handleAnalyzeModel = (raw: string) => {
+    setModelMetaText(raw);
+    try {
+      setModelAnalysis(analyzeSemanticModelMetadata(raw));
+      setModelError(null);
+    } catch (err: any) {
+      setModelAnalysis(null);
+      setModelError(err?.message || "Failed to parse model metadata.");
+    }
+  };
   // Power BI CU Formula: Peak Users * (Complexity * 0.2)
   const pbiCuBaseline = concurrentUsers * (complexity * 0.2);
   const pbiFaqs = [
@@ -256,6 +290,83 @@ export function PowerBICapacity() {
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Semantic Model (.bim / .tmdl) Metadata Analyzer */}
+        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-6 sm:p-8 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold text-[#f0f6fc]">
+                Semantic Model Analyzer (.bim / .tmdl)
+              </h2>
+              <p className="text-xs text-[#8b949e] mt-1">
+                Paste TMSL (.bim JSON) or TMDL metadata to inspect tables, measures, relationships, and Direct Lake fallback risks locally.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleAnalyzeModel(SAMPLE_TMDL)}
+              className="px-3 py-1.5 rounded-lg border border-[#30363d] bg-[#0d1117] text-xs font-medium text-[#58a6ff] hover:border-[#58a6ff]"
+            >
+              Load Sample TMDL
+            </button>
+          </div>
+
+          <textarea
+            aria-label="Semantic model BIM or TMDL metadata"
+            rows={7}
+            value={modelMetaText}
+            onChange={(e) => handleAnalyzeModel(e.target.value)}
+            className="w-full rounded-xl border border-[#30363d] bg-[#0d1117] p-3 font-mono text-xs text-[#e6edf3] focus:outline-none focus:border-[#58a6ff]"
+          />
+
+          {modelError && (
+            <div className="rounded-lg border border-[#da3633]/40 bg-[#da3633]/10 p-3 text-xs text-[#f85149]">
+              {modelError}
+            </div>
+          )}
+
+          {modelAnalysis && (
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+                  <div className="text-[#8b949e]">Tables</div>
+                  <div className="text-lg font-bold text-white mt-0.5">{modelAnalysis.tableCount}</div>
+                </div>
+                <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+                  <div className="text-[#8b949e]">Columns (Calc)</div>
+                  <div className="text-lg font-bold text-white mt-0.5">
+                    {modelAnalysis.columnCount} ({modelAnalysis.calculatedColumnCount})
+                  </div>
+                </div>
+                <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+                  <div className="text-[#8b949e]">Measures</div>
+                  <div className="text-lg font-bold text-white mt-0.5">{modelAnalysis.measureCount}</div>
+                </div>
+                <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+                  <div className="text-[#8b949e]">Relationships</div>
+                  <div className="text-lg font-bold text-white mt-0.5">{modelAnalysis.relationshipCount}</div>
+                </div>
+                <div className="rounded-lg border border-[#30363d] bg-[#0d1117] p-3">
+                  <div className="text-[#8b949e]">Direct Lake / Import</div>
+                  <div className="text-lg font-bold text-white mt-0.5">
+                    {modelAnalysis.directLakePartitionCount} / {modelAnalysis.importPartitionCount}
+                  </div>
+                </div>
+              </div>
+
+              {modelAnalysis.warnings.map((w) => (
+                <div key={w} className="rounded-lg border border-[#d29922]/40 bg-[#d29922]/10 p-3 text-xs text-[#e3b341]">
+                  {w}
+                </div>
+              ))}
+              <ul className="list-disc pl-5 text-xs text-[#8b949e] space-y-1">
+                {modelAnalysis.recommendations.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* E-E-A-T Author Spotlight */}

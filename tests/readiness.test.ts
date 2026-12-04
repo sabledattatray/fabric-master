@@ -674,6 +674,8 @@ import {
   generateBicepTemplate,
   generateTerraformTemplate,
 } from '../src/lib/reports';
+import { analyzeSemanticModelMetadata } from '../src/lib/semanticModel';
+import { evaluateGovernanceReadiness, GOVERNANCE_CONTROLS } from '../src/lib/governance';
 
 test('fetchAzureRetailFabricPrice falls back safely to verified snapshot with staleWarning when API is unreachable', async () => {
   const offlineFetch = (async () => {
@@ -762,7 +764,7 @@ test('deriveWorkloadFromArchitecture derives CU inputs and flags F32 semantic mo
   assert.ok(derived.governanceWarnings.some((w) => w.includes('10 GB max memory limit on F32')));
 });
 
-test('Markdown brief, Azure Bicep, and Terraform IaC exports generate valid templates', () => {
+test('Markdown brief, Azure Bicep, Terraform IaC, and CSV injection guard work safely', () => {
   const scenario = INITIAL_REFERENCE_SCENARIOS[0];
   const md = generateMarkdownDecisionBrief(scenario);
   const bicep = generateBicepTemplate(scenario);
@@ -771,6 +773,51 @@ test('Markdown brief, Azure Bicep, and Terraform IaC exports generate valid temp
   assert.match(md, /Microsoft Fabric Architecture & FinOps Decision Brief/);
   assert.match(bicep, /Microsoft\.Fabric\/capacities@2023-11-01/);
   assert.match(tf, /azapi_resource/);
+
+  const maliciousCsvScenario = { ...scenario, name: '=CMD|"/C calc"!A0' };
+  const csv = generateScenarioReportCSV(maliciousCsvScenario);
+  assert.match(csv, /"'=CMD\|/);
+});
+
+test('analyzeSemanticModelMetadata parses .bim JSON and .tmdl and flags Direct Lake calculated columns', () => {
+  const tmdlRes = analyzeSemanticModelMetadata(`
+table FactSales
+  partition FactSales-P = entity
+    mode: directLake
+  column NetAmount
+  column Margin = [NetAmount] * 0.2
+  measure Total = SUM(FactSales[NetAmount])
+`);
+  assert.equal(tmdlRes.format, 'tmdl');
+  assert.equal(tmdlRes.tableCount, 1);
+  assert.equal(tmdlRes.calculatedColumnCount, 1);
+  assert.ok(tmdlRes.warnings.some((w) => w.includes('DirectQuery')));
+
+  const bimRes = analyzeSemanticModelMetadata(JSON.stringify({
+    name: 'TestBIM',
+    model: {
+      tables: [
+        { name: 'Orders', columns: [{ name: 'Id' }], measures: [{ name: 'Count' }], partitions: [{ mode: 'import' }] },
+      ],
+      relationships: [{ name: 'R1' }],
+    },
+  }));
+  assert.equal(bimRes.format, 'bim');
+  assert.equal(bimRes.importPartitionCount, 1);
+  assert.equal(bimRes.relationshipCount, 1);
+});
+
+test('evaluateGovernanceReadiness computes maturity bands and prioritized gaps deterministically', () => {
+  const full = Object.fromEntries(GOVERNANCE_CONTROLS.map((c) => [c.id, 3 as const]));
+  const fullRes = evaluateGovernanceReadiness(full);
+  assert.equal(fullRes.overallScorePercent, 100);
+  assert.equal(fullRes.maturityBand, 'Managed');
+  assert.equal(fullRes.gaps.length, 0);
+
+  const partial = { ...full, 'gov-iam': 0 as const };
+  const partialRes = evaluateGovernanceReadiness(partial);
+  assert.ok(partialRes.overallScorePercent < 100);
+  assert.equal(partialRes.gaps[0].priority, 'High');
 });
 
 
