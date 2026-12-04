@@ -25,6 +25,7 @@ import { Footer } from "../components/Footer";
 import { ARTICLES } from "../data/articles";
 import { SEO } from "../components/SEO";
 import { FABRIC_SKU_DATA } from "../data/fskus";
+import { PUBLICATIONS_REGISTRY, AUTHOR_PROFILE } from "../data/publications";
 const tools = [
   {
     number: "01",
@@ -568,6 +569,77 @@ export function Landing() {
             ))}
           </div>
         </section>
+        <section className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8 space-y-6 my-12" aria-labelledby="community-publications-heading">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <div className="eyebrow">{tx("COMMUNITY PUBLICATIONS")}</div>
+              <h2 id="community-publications-heading" className="text-2xl sm:text-3xl font-bold tracking-tight">
+                {tx("Engineering Knowledge. Shared with the Community.")}
+              </h2>
+              <p className="text-sm text-[var(--color-text-secondary)]">
+                {tx("Explore original technical insights, practical architecture patterns and engineering guidance contributed by the creator of Fabric Master to the Microsoft Fabric Community.")}
+              </p>
+            </div>
+            <Link to="/publications" className="text-link">
+              {tx("Explore all publications") + " "}
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          {(() => {
+            const pub = PUBLICATIONS_REGISTRY[0];
+            return (
+              <article className="grid gap-6 md:grid-cols-12 items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-elevated)] overflow-hidden">
+                <div className="md:col-span-5 h-full">
+                  <img
+                    src={pub.featuredImage}
+                    alt={pub.featuredImageAlt}
+                    className="w-full h-full aspect-video object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="md:col-span-7 p-6 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-muted)]">
+                    <span className="font-semibold text-[var(--color-accent-primary)]">{pub.publisherName}</span>
+                    <span>·</span>
+                    <span>By <Link to="/authors/datta-sable" className="underline">{AUTHOR_PROFILE.name}</Link></span>
+                    <span>·</span>
+                    <time dateTime={pub.publicationDate}>{pub.publicationDate}</time>
+                    <span>·</span>
+                    <span className="px-2 py-0.5 rounded bg-[var(--color-accent-soft)] text-[var(--color-success)] font-medium">Published</span>
+                  </div>
+                  <h3 className="text-xl font-bold leading-snug">{pub.title}</h3>
+                  <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">{pub.summary}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {pub.topics.slice(0, 5).map((topic) => (
+                      <span key={topic} className="text-[11px] px-2 py-0.5 rounded bg-[var(--color-surface)] border border-[var(--color-border)] text-[var(--color-text-muted)]">
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <a
+                      href={pub.originalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="premium-button primary"
+                    >
+                      {tx("Read original article") + " "}
+                      <ArrowUpRight size={15} />
+                    </a>
+                    {pub.companionPath && (
+                      <Link to={pub.companionPath} className="premium-button secondary">
+                        {tx("Companion Architecture Brief") + " "}
+                        <ArrowRight size={15} />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })()}
+        </section>
+
         <section className="closing-cta">
           <div>
             <div className="eyebrow">

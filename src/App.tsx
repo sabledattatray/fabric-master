@@ -45,6 +45,12 @@ const TcoPlanner = lazy(() => import("./pages/TcoPlanner").then((page) => ({ def
 const MigrationPlanner = lazy(() => import("./pages/MigrationPlanner").then((page) => ({ default: page.MigrationPlanner })));
 const ChangelogPage = lazy(() => import("./pages/ChangelogPage").then((page) => ({ default: page.ChangelogPage })));
 const RoadmapPage = lazy(() => import("./pages/RoadmapPage").then((page) => ({ default: page.RoadmapPage })));
+const PublicationsHub = lazy(() => import("./pages/PublicationsHub").then((page) => ({ default: page.PublicationsHub })));
+const PublicationCompanion = lazy(() => import("./pages/PublicationCompanion").then((page) => ({ default: page.PublicationCompanion })));
+const CommunityHub = lazy(() => import("./pages/CommunityHub").then((page) => ({ default: page.CommunityHub })));
+const CommunityDiscussions = lazy(() => import("./pages/CommunityDiscussions").then((page) => ({ default: page.CommunityDiscussions })));
+const CommunitySolutions = lazy(() => import("./pages/CommunitySolutions").then((page) => ({ default: page.CommunitySolutions })));
+const AuthorProfile = lazy(() => import("./pages/AuthorProfile").then((page) => ({ default: page.AuthorProfile })));
 
 function RouteLoading() {
   return (
@@ -119,6 +125,12 @@ function Application({ initialPath, helmetContext }: AppProps) {
                   <Route path="/migration-planner" element={<MigrationPlanner />} />
                   <Route path="/changelog" element={<ChangelogPage />} />
                   <Route path="/roadmap" element={<RoadmapPage />} />
+                  <Route path="/publications" element={<PublicationsHub />} />
+                  <Route path="/publications/fabric-iq-semantic-models-ai-agents-mcp" element={<PublicationCompanion />} />
+                  <Route path="/community" element={<CommunityHub />} />
+                  <Route path="/community/discussions" element={<CommunityDiscussions />} />
+                  <Route path="/community/solutions" element={<CommunitySolutions />} />
+                  <Route path="/authors/datta-sable" element={<AuthorProfile />} />
                 </Routes>
               </Suspense>
             </Layout>

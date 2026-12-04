@@ -51,6 +51,12 @@ const indexableStaticRoutes = [
   { url: 'migration-planner', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
   { url: 'changelog', priority: '0.6', changefreq: 'monthly', lastmod: TODAY },
   { url: 'roadmap', priority: '0.6', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'publications', priority: '0.9', changefreq: 'weekly', lastmod: TODAY },
+  { url: 'publications/fabric-iq-semantic-models-ai-agents-mcp', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'community', priority: '0.8', changefreq: 'weekly', lastmod: TODAY },
+  { url: 'community/discussions', priority: '0.7', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'community/solutions', priority: '0.7', changefreq: 'monthly', lastmod: TODAY },
+  { url: 'authors/datta-sable', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
   { url: 'about', priority: '0.7', changefreq: 'monthly' }
 ];
 

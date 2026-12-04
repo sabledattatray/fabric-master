@@ -95,6 +95,7 @@ const navigationGroups = [
     items: [
       { name: "Documentation", href: "/docs", icon: BookOpen },
       { name: "Engineering Blog", href: "/blog", icon: FileText },
+      { name: "Publications", href: "/publications", icon: FileText },
       { name: "Engineering Glossary", href: "/glossary", icon: BookOpen },
       { name: "Methodology & Sources", href: "/methodology", icon: ShieldCheck },
     ],
@@ -102,9 +103,10 @@ const navigationGroups = [
   {
     title: "Community",
     items: [
+      { name: "Fabric Community", href: "/community", icon: Sparkles },
       { name: "Roadmap", href: "/roadmap", icon: Map },
       { name: "Open Source", href: "/resources/open-source", icon: Github },
-      { name: "About the Creator", href: "/about", icon: User },
+      { name: "About Datta Sable", href: "/authors/datta-sable", icon: User },
     ],
   },
 ];

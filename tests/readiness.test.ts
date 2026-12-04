@@ -634,6 +634,35 @@ test('OFFICIAL_SOURCE_REGISTRY contains verified Microsoft and Azure sources', (
   }
 });
 
+// Phase 8: Community Authority & Publications Registry Tests
+import {
+  PUBLICATIONS_REGISTRY,
+  COMMUNITY_PROFILE_SNAPSHOT,
+  ACCEPTED_SOLUTIONS,
+  TECHNICAL_DISCUSSIONS,
+} from '../src/data/publications';
+
+test('PUBLICATIONS_REGISTRY and Community Snapshot contain verified URLs and dates', () => {
+  assert.equal(COMMUNITY_PROFILE_SNAPSHOT.rank, 'Advocate II');
+  assert.equal(COMMUNITY_PROFILE_SNAPSHOT.acceptedSolutions, 4);
+  assert.equal(COMMUNITY_PROFILE_SNAPSHOT.totalPosts, 39);
+  assert.ok(COMMUNITY_PROFILE_SNAPSHOT.lastVerifiedDate);
+  assert.match(COMMUNITY_PROFILE_SNAPSHOT.profileUrl, /^https:\/\/community\.fabric\.microsoft\.com\//);
+
+  assert.ok(PUBLICATIONS_REGISTRY.length >= 3);
+  for (const pub of PUBLICATIONS_REGISTRY) {
+    assert.ok(pub.id && pub.title && pub.summary);
+    assert.match(pub.originalUrl, /^https:\/\//);
+    assert.ok(pub.sourceVerifiedAt);
+  }
+
+  assert.equal(ACCEPTED_SOLUTIONS.length, 4);
+  assert.equal(TECHNICAL_DISCUSSIONS.length, 5);
+  for (const sol of ACCEPTED_SOLUTIONS) {
+    assert.match(sol.originalUrl, /^https:\/\/community\.fabric\.microsoft\.com\//);
+  }
+});
+
 
 
 

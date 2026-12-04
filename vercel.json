@@ -161,6 +161,30 @@
       "destination": "/roadmap/index.html"
     },
     {
+      "source": "/publications",
+      "destination": "/publications/index.html"
+    },
+    {
+      "source": "/publications/fabric-iq-semantic-models-ai-agents-mcp",
+      "destination": "/publications/fabric-iq-semantic-models-ai-agents-mcp/index.html"
+    },
+    {
+      "source": "/community",
+      "destination": "/community/index.html"
+    },
+    {
+      "source": "/community/discussions",
+      "destination": "/community/discussions/index.html"
+    },
+    {
+      "source": "/community/solutions",
+      "destination": "/community/solutions/index.html"
+    },
+    {
+      "source": "/authors/datta-sable",
+      "destination": "/authors/datta-sable/index.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },
