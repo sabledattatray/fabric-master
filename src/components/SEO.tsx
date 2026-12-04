@@ -31,7 +31,7 @@ export function SEO({
   keywords,
   type = "website",
   url = "https://fabric.dattasable.com",
-  image = "https://fabric.dattasable.com/og-image.jpg",
+  image = "https://fabric.dattasable.com/og-image.webp",
   imageAlt,
   publishedAt,
   modifiedAt,
