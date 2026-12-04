@@ -15,6 +15,10 @@
   RewriteRule ^(en|es|ja|pt|zh|ru|fr|ko|de)/?$ / [R=308,L]
   RewriteRule ^(en|es|ja|pt|zh|ru|fr|ko|de)/(.*)$ /$2 [R=308,L]
 
+  # 2b. Serve Markdown representation of homepage when agent requests Accept: text/markdown
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ /index.md [L,T=text/markdown; charset=utf-8]
+
   # 3. Block unavailable Express /api/* routes from falling back to SPA index.html (200 HTML)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^api(/.*)?$ - [R=404,L]
@@ -28,8 +32,8 @@
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # 6. SPA Fallback: Route all other requests to root index.html
-  RewriteRule ^ index.html [L]
+  # 6. Return real HTTP 404 for missing pages instead of soft-200 SPA fallback
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # Security Headers
@@ -54,7 +58,17 @@
   </FilesMatch>
 </IfModule>
 
-# Compression
+# Compression & Media Types
+AddType "text/markdown; charset=utf-8" .md
+AddType "application/json; charset=utf-8" .json
+
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/markdown\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    Header append Vary "Accept"
+  </Files>
+</IfModule>
+
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
 </IfModule>

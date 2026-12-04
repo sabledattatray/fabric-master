@@ -95,6 +95,17 @@ export function SEO({
     name: "Fabric Master",
     url: "https://fabric.dattasable.com",
     logo: "https://fabric.dattasable.com/favicon.svg",
+    email: "info@dattasable.com",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "IN",
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "technical support",
+      email: "info@dattasable.com",
+      url: "https://dattasable.com",
+    },
     sameAs: [
       "https://github.com/sabledattatray/fabric-master",
       "https://dattasable.com",

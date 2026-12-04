@@ -82,6 +82,8 @@ export function Footer() {
             </span>
           </span>
           <div>
+            <Link to="/about">{tx("About")}</Link>
+            <a href="mailto:info@dattasable.com">{tx("Contact")}</a>
             <Link to="/terms">{tx("Terms")}</Link>
             <Link to="/privacy">{tx("Privacy")}</Link>
             <a

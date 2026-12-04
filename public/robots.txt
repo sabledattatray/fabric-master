@@ -1,5 +1,6 @@
 # Robots directives for Fabric Master (https://fabric.dattasable.com)
 # Note: robots.txt guides crawler behavior and is not an access-control mechanism.
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 
 User-agent: Googlebot
 Allow: /

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/server-card/2025-03-26/server-card.json",
+  "serverInfo": {
+    "name": "fabric-master",
+    "title": "Fabric Master",
+    "version": "5.0.2"
+  },
+  "protocolVersion": "2025-03-26",
+  "description": "Independent open-source Microsoft Fabric capacity planning, FinOps pricing, architecture, governance, and semantic model analysis workbench.",
+  "documentationUrl": "https://fabric.dattasable.com/llms.txt",
+  "endpoint": "https://fabric.dattasable.com/.well-known/mcp/server-card.json",
+  "transport": {
+    "type": "http",
+    "url": "https://fabric.dattasable.com/.well-known/mcp/server-card.json"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "resources": [
+    {
+      "uri": "https://fabric.dattasable.com/llms.txt",
+      "name": "LLM Discovery Index",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://fabric.dattasable.com/index.md",
+      "name": "Homepage Markdown",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://fabric.dattasable.com/.well-known/ard.json",
+      "name": "Agentic Readiness Descriptor",
+      "mimeType": "application/json"
+    }
+  ]
+}
