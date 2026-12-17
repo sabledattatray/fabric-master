@@ -72,7 +72,7 @@ export function FabricAIAdvisor() {
         lower.includes("sku should i choose")
       ) {
         aiText =
-          "For 150 concurrent Power BI users, **F64** (64 Capacity Units) is highly recommended. F64 is the minimum SKU that enables free Power BI report viewing for your 150 users without requiring individual Power BI Pro licenses for everyone, saving significant licensing costs.";
+          "For 150 concurrent Power BI users, **F64** (64 Capacity Units) or higher is commonly evaluated because F64+ capacities conditionally allow organizational Power BI Free viewers on assigned workspaces (content creators/publishers still require Power BI Pro or PPU, and actual CU adequacy depends on query complexity and smoothing).";
         actions = [
           { label: "Launch Capacity Calculator", path: "/wizard" },
           { label: "View F64 Specification Page", path: "/fsku/f64" },
@@ -83,7 +83,7 @@ export function FabricAIAdvisor() {
         lower.includes("pay-as-you-go")
       ) {
         aiText =
-          "1-Year Reserved Instances offer approximately **41% savings** compared to Pay-As-You-Go. For example, F64 drops from $8,409.60/mo (PAYG) to $4,961.66/mo (Reserved), saving $41,375 annually per capacity.";
+          "1-Year Reserved Instances offer a published **40.56% discount** compared to continuous 730h/mo Pay-As-You-Go in US East. For example, F64 drops from $8,409.60/mo (PAYG) to $4,998.67/mo (Reserved), saving ~$40,931.20 annually per capacity (break-even ~434 active hours/month).";
         actions = [
           { label: "Calculate Reserved Savings", path: "/reserved-savings" },
           { label: "View Pricing Matrices", path: "/pricing" },

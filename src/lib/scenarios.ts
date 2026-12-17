@@ -355,3 +355,52 @@ export function importScenarioFromJSON(jsonString: string): { success: boolean; 
   }
 }
 
+export interface ScenarioComparisonResult {
+  baselineId: string;
+  candidateId: string;
+  currencyMatch: boolean;
+  warnings: string[];
+  cuDelta: number;
+  cuDeltaPercent: string; // "N/A" when baseline CU is 0
+  monthlyPaygDelta: number;
+  monthlyPaygDeltaPercent: string;
+}
+
+export function compareScenarios(baseline: Scenario, candidate: Scenario): ScenarioComparisonResult {
+  const baseEval = calculateCapacity(baseline.inputs, baseline.id);
+  const candEval = calculateCapacity(candidate.inputs, candidate.id);
+  const baseCu = baseEval.calculatedCuBaseline;
+  const candCu = candEval.calculatedCuBaseline;
+  const cuDelta = Number((candCu - baseCu).toFixed(2));
+  const cuDeltaPercent =
+    baseCu === 0 ? "N/A" : `${(((candCu - baseCu) / baseCu) * 100).toFixed(2)}%`;
+
+  const basePayg = baseEval.financialSummary.payAsYouGoMonthlyEstimate;
+  const candPayg = candEval.financialSummary.payAsYouGoMonthlyEstimate;
+  const monthlyPaygDelta = Number((candPayg - basePayg).toFixed(2));
+  const monthlyPaygDeltaPercent =
+    basePayg === 0 ? "N/A" : `${(((candPayg - basePayg) / basePayg) * 100).toFixed(2)}%`;
+
+  const baseCurr = baseline.currency || baseline.inputs.currencyCode || "USD";
+  const candCurr = candidate.currency || candidate.inputs.currencyCode || "USD";
+  const currencyMatch = baseCurr === candCurr;
+  const warnings: string[] = [];
+  if (!currencyMatch) {
+    warnings.push(`Currency mismatch (${baseCurr} vs ${candCurr}); compare in a common currency.`);
+  }
+  if (baseCu === 0) {
+    warnings.push("Baseline CU demand is 0; percentage CU change is N/A.");
+  }
+
+  return {
+    baselineId: baseline.id,
+    candidateId: candidate.id,
+    currencyMatch,
+    warnings,
+    cuDelta,
+    cuDeltaPercent,
+    monthlyPaygDelta,
+    monthlyPaygDeltaPercent,
+  };
+}
+

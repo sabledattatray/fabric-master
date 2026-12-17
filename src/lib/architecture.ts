@@ -54,7 +54,9 @@ export interface ValidationIssue {
 
 export interface ArchitectureValidationResult {
   valid: boolean;
-  score: number; // 0 to 100
+  score: number; // Structural completeness score (0 to 100)
+  structuralCompletenessScore?: number;
+  engineeringReadiness?: "unverified_structural_only";
   issues: ValidationIssue[];
   flowContinuity: "complete" | "broken" | "isolated";
   recommendation: string;
@@ -366,9 +368,44 @@ export function validateArchitecture(
     };
   }
 
-  // 1. Check for Disconnected Nodes
+  // 0. Check for Duplicate Node IDs and Dangling / Self-Loop Edges (FR-015)
+  const nodeIdSet = new Set<string>();
+  nodes.forEach((node) => {
+    if (nodeIdSet.has(node.id)) {
+      issues.push({
+        id: `duplicate-node-${node.id}`,
+        severity: "error",
+        nodeId: node.id,
+        message: `Duplicate node ID "${node.id}" detected.`,
+        remediation: "Ensure every component node has a unique identifier.",
+      });
+      score -= 20;
+    }
+    nodeIdSet.add(node.id);
+  });
+
+  // 1. Check for Disconnected Nodes and Invalid Edges
   const connectedNodeIds = new Set<string>();
-  connections.forEach(c => {
+  connections.forEach((c, idx) => {
+    if (!nodeIdSet.has(c.from) || !nodeIdSet.has(c.to)) {
+      issues.push({
+        id: `dangling-edge-${idx}`,
+        severity: "error",
+        message: `Dangling connection from "${c.from}" to "${c.to}" references a missing node.`,
+        remediation: "Remove the invalid edge or restore the missing component node.",
+      });
+      score -= 20;
+    }
+    if (c.from === c.to) {
+      issues.push({
+        id: `self-loop-${idx}`,
+        severity: "warning",
+        nodeId: c.from,
+        message: `Self-loop edge on "${c.from}" should be replaced with explicit stage transitions.`,
+        remediation: "Connect distinct upstream and downstream stages.",
+      });
+      score -= 5;
+    }
     connectedNodeIds.add(c.from);
     connectedNodeIds.add(c.to);
   });
@@ -447,13 +484,15 @@ export function validateArchitecture(
   return {
     valid: issues.every(i => i.severity !== "error"),
     score,
+    structuralCompletenessScore: score,
+    engineeringReadiness: "unverified_structural_only",
     issues,
     flowContinuity,
     recommendation:
       score >= 90
-        ? "Enterprise-ready architecture compliant with Microsoft Fabric well-architected framework."
+        ? "Structurally complete diagram (source, storage, analytics, and governance nodes connected). Verify security, capacity, RPO/RTO, and cost readiness separately."
         : score >= 70
-        ? "Sound architecture with minor gaps. Review warnings to ensure end-to-end data lineage."
+        ? "Sound structural topology with minor gaps. Review warnings to ensure end-to-end data lineage."
         : "Critical architectural gaps detected. Connect sources through storage to consumption layers."
   };
 }

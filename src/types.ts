@@ -3,22 +3,24 @@ import { z } from 'zod';
 export const WorkloadCalculationSchema = z.object({
   regionId: z.string().min(2).max(32).regex(/^[a-z0-9-]+$/),
   currencyCode: z.string().length(3).toUpperCase(),
-  currentSkuCu: z.number().optional().nullable(),
+  currentSkuCu: z.number().finite().positive().optional().nullable(),
+  evidenceLevel: z.enum(["guided_estimate", "calibrated_model", "measured_telemetry"]).optional(),
+  targetUtilizationFraction: z.number().finite().min(0.05).max(1).optional(),
   dataFactoryInput: z.object({
-    monthlyPipelines: z.number().nonnegative().max(10000000),
-    avgActivities: z.number().int().nonnegative().max(500),
-    dataVolumeGb: z.number().nonnegative().max(50000000)
+    monthlyPipelines: z.number().finite().nonnegative().max(10000000),
+    avgActivities: z.number().finite().int().nonnegative().max(500),
+    dataVolumeGb: z.number().finite().nonnegative().max(50000000)
   }),
   sparkComputeInput: z.object({
-    totalNodes: z.number().int().positive().max(2048),
-    vCoresPerNode: z.number().int().positive().refine(val => [2, 4, 8, 16, 32, 64].includes(val), {
+    totalNodes: z.number().finite().int().positive().max(2048),
+    vCoresPerNode: z.number().finite().int().positive().refine(val => [2, 4, 8, 16, 32, 64].includes(val), {
       message: "Must align to standard cloud vCore configurations."
     }),
-    dailyRuntimeHours: z.number().nonnegative().max(24)
+    dailyRuntimeHours: z.number().finite().nonnegative().max(24)
   }),
   powerBiInput: z.object({
-    peakConcurrentUsers: z.number().int().nonnegative().max(500000),
-    queryComplexityScale: z.number().int().min(1).max(5)
+    peakConcurrentUsers: z.number().finite().int().nonnegative().max(500000),
+    queryComplexityScale: z.number().finite().int().min(1).max(5)
   })
 });
 
@@ -29,6 +31,13 @@ export interface SkuRecommendation {
   safeSkuCu: number;
   costOptimizedSkuName: string;
   costOptimizedSkuCu: number;
+  feasibleSingleSku?: boolean;
+  multiCapacityRecommendation?: {
+    requiredTotalCu: number;
+    unitSkuName: string;
+    unitSkuCu: number;
+    unitCount: number;
+  } | null;
 }
 
 export interface FinancialSummary {
@@ -73,6 +82,31 @@ export interface EvaluationResponse {
   financialSummary: FinancialSummary;
   throttlingAnalysis: ThrottlingAnalysis;
   workloadBreakdown?: WorkloadBreakdown;
+  calculationId?: string;
+  engineVersion?: string;
+  scenarioId?: string;
+  inputHash?: string;
+  unit?: string;
+  formulaId?: string;
+  sourceIds?: string[];
+  warnings?: string[];
+  evidenceLevel?: "guided_estimate" | "calibrated_model" | "measured_telemetry" | "insufficient_evidence";
+  timestamp?: string;
+  datasetVersions?: {
+    pricingSnapshotDate: string;
+    skuCatalogVersion: string;
+  };
+  explainResult?: {
+    intermediateUnrounded: {
+      dataFactoryCu: number;
+      sparkCu: number;
+      powerBiCu: number;
+      rawDemandCu: number;
+      adjustedDemandCu: number;
+      dailyCuSecondsBudget: number;
+    };
+    formulas: Record<string, string>;
+  };
   error?: string;
 }
 

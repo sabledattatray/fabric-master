@@ -1,0 +1,10 @@
+feature,route,owner_module,inputs,outputs,sources,persistence,tests,evidence,severity,status
+Capacity Wizard,/wizard,src/lib/calculator.ts,WorkloadCalculationInput,EvaluationResponse,ms-fabric-plan-capacity,localStorage,tests/readiness.test.ts + e2e,heuristic_formula,P0,partially_verified
+API Capacity Endpoint,/api/v1/capacity-evaluation,api/v1/capacity-evaluation.ts,WorkloadCalculationInput,EvaluationResponse,none,none,none,duplicated_from_calculator,P0,broken
+Regional Pricing & RI,/pricing + /cost-calculator,src/lib/pricing.ts,skuCu/regionId/currencyCode/hours,ReservationEconomics,ms-fabric-pricing,localStorage,tests/readiness.test.ts + e2e,snapshot_2026_10,P0,partially_verified
+Unified Workspace,/workspace,src/lib/scenarios.ts,Scenario[],Scenario comparisons & exports,ms-fabric-plan-capacity,localStorage,tests/readiness.test.ts + e2e,schema_4.0,P0,verified
+PDF & HTML Report,/results + /report,src/lib/reports.ts,Scenario + ReportOptions,ReconciledReportModel + PDF/CSV/MD/IaC,ms-fabric-pricing,localStorage,tests/readiness.test.ts + playwright_pdf,3_page_a4_verified,P0,verified
+Architecture Studio,/architecture/planner,src/lib/architecture.ts,ArchitectureDiagram,ArchitectureValidationResult + SVG/JSON,ms-fabric-plan-capacity,localStorage,tests/readiness.test.ts + e2e,structural_validation,P1,verified
+Observability Telemetry,/observability,src/lib/observability.ts,CSV/JSON metrics export,ObservabilitySummary,ms-fabric-throttling,in-memory,tests/readiness.test.ts,client_side_csv_json,P0,verified
+AI Advisor,/ai-advisor,src/lib/fabric/advisor/recommendations.ts,Scenario + AdvisorTaskType,ScenarioAdvisorReport,OFFICIAL_SOURCE_REGISTRY,none,tests/readiness.test.ts,deterministic_grounded,P1,verified
+Static Chatbot Widget,FabricAIAdvisor,src/components/FabricAIAdvisor.tsx,free_text_query,canned_responses,hardcoded_text,none,none,hardcoded_41_pct_claim,P1,partially_verified
