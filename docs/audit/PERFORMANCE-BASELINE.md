@@ -1,9 +1,7 @@
-# Performance Baseline (`docs/audit/PERFORMANCE-BASELINE.md`)
+# Performance Baseline — Phase 0
 
-**Date:** 2026-12-04
-
-- **Bundle Budget (`tests/performance-build.test.mjs`):**
-  - Main application entry chunk remains `< 500 KB` uncompressed (`index-*.js ~277 KB`, `react-vendor-*.js ~235 KB`, `blog-posts-*.js ~172 KB`).
-  - Heavy routes (`Landing`, `Workspace`, `ArchitecturePlanner`, `AIAdvisor`) are code-split via `React.lazy()`.
-- **Media Optimization:** All 15 blog featured banners use WebP format (`1672×941` / `1376×768`) with explicit `width`/`height` attributes to prevent CLS.
-- **Core Web Vitals Targets:** LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 (targets for live field monitoring, not claimed production measurements).
+- **Build Budget (`tests/performance-build.test.mjs`):**
+  - Entry bundle below 500 KB uncompressed budget: **pass** (`index-*.js` 279.16 KB / 75.13 KB gzip).
+  - Heavy routes code-split (`Landing`, `Workspace`, `ArchitecturePlanner`, `AIAdvisor`): **pass**.
+  - Prerendered static HTML routes: **92** routes emitted cleanly into `dist/`.
+- **Gaps:** Add deterministic calculation latency micro-benchmark (`small`/`medium`/`large` scenarios) in test suite to guard against regressions.

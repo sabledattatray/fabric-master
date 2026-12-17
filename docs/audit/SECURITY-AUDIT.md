@@ -1,11 +1,7 @@
-# Security Audit (`docs/audit/SECURITY-AUDIT.md`)
+# Security Audit — Phase 0
 
-**Date:** 2026-12-04
-
-| Area | Finding & Control | Status |
-| :--- | :--- | :--- |
-| **Client-Side Secrets** | No API keys stored in `src/` or `public/`. `.env*` ignored via `.gitignore` (`.env.example` contains placeholders only). | Verified |
-| **API Input & Body Limits** | Added `express.json({ limit: "64kb" })`, `app.disable("x-powered-by")`, and Zod validation on `POST /api/v1/capacity-evaluation`. | Hardened |
-| **Security Headers** | Express sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`. | Hardened |
-| **XSS & Import Safety** | `generatePrintableHTMLReport` escapes HTML; `importScenarioFromJSON` enforces 512 KB cap; `sanitizeAdvisorInput` strips scripts/prompt injection patterns. | Verified (`test:readiness`) |
-| **Crawler Boundaries** | `public/robots.txt` disallows `/api/` and utility routes (`robots.txt` is advisory; no private DB/auth endpoints exist). | Updated |
+- **Headers (`server.ts`):** Sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, disables `x-powered-by`, limits JSON body to `64kb`.
+- **Static Hosting (`.htaccess`):** Synchronized to `dist/.htaccess`.
+- **Client-Side Privacy:** Telemetry parsing (`src/lib/observability.ts`), scenarios (`src/lib/scenarios.ts`), and report generation (`src/lib/reports.ts`) execute 100% locally in-browser with HTML/XSS escaping and CSV formula-injection neutralization (`'`, `=`, `+`, `-`, `@`).
+- **Dependency Audit (`npm audit --omit=dev`):** `3` moderate vulnerabilities (`qs` 2.2.5–6.16.0 via `express`, `semver` 6.0.0–6.3.1); `0` high, `0` critical.
+- **Gaps:** `api/v1/capacity-evaluation.ts` lacks explicit payload size/NaN guard parity if invoked directly; `server.ts` lacks `Content-Security-Policy` header for Express mode.
