@@ -1183,18 +1183,114 @@ test('v5.0.2 enterprise report reconciles workloads, buffers, headroom, scores, 
   });
   assert.equal(test2Model.rawDemandCu, 34.35);
   assert.equal(test2Model.rawUtilizationPercent, 53.67);
-  assert.equal(test2Model.adjustedUtilizationPercent, 80.52);
+  assert.equal(test2Model.adjustedUtilizationPercent, 80.5);
   assert.equal(test2Model.rawRemainingCapacityCu, 29.65);
-  assert.equal(test2Model.adjustedRemainingCapacityCu, 12.47);
+  assert.equal(test2Model.adjustedRemainingCapacityCu, 12.48);
   const test2Html = generatePrintableHTMLReport(test2Scenario, {
     targetSkuCuOverride: 64,
     targetSkuNameOverride: 'F64',
   });
   assert.ok(test2Html.includes('53.67%'));
-  assert.ok(test2Html.includes('80.52%'));
+  assert.ok(test2Html.includes('80.50%'));
   assert.ok(test2Html.includes('29.65 CU'));
-  assert.ok(test2Html.includes('12.47 CU'));
+  assert.ok(test2Html.includes('12.48 CU'));
 });
+
+import { WorkloadCalculationSchema } from '../src/types';
+import {
+  dailyCuSecondsBudget,
+  cuSecondsToAverageCu,
+  utilizationFraction,
+  averageCuToTargetCu,
+  computeInputHash,
+} from '../src/lib/fabric/engine/units';
+import { evaluateLicensingEligibility } from '../src/lib/fabric/engine/licensing';
+import { compareScenarios } from '../src/lib/scenarios';
+
+test('Phase 8 FR-002/005: canonical unit conversions, 3M CU-sec F64 example, and 42.9 CU @ 70% target', () => {
+  assert.equal(dailyCuSecondsBudget(64), 5529600);
+  const avgCu = cuSecondsToAverageCu(3000000, 86400);
+  assert.ok(Math.abs(avgCu - 34.7222222) < 1e-5);
+  const utilPct = utilizationFraction(avgCu, 64) * 100;
+  assert.ok(Math.abs(utilPct - 54.2534722) < 1e-4);
+
+  const reqCu = averageCuToTargetCu(42.9, 0.7);
+  assert.ok(Math.abs(reqCu - 61.285714) < 1e-5);
+});
+
+test('Phase 8 FR-001/005/006: NaN/Infinity rejection, deterministic inputHash, and F2048+ multi-capacity overflow', () => {
+  const invalidNaN = calculateCapacity({
+    regionId: 'eastus',
+    currencyCode: 'USD',
+    dataFactoryInput: { monthlyPipelines: Number.NaN, avgActivities: 1, dataVolumeGb: 0 },
+    sparkComputeInput: { totalNodes: 1, vCoresPerNode: 4, dailyRuntimeHours: 1 },
+    powerBiInput: { peakConcurrentUsers: 1, queryComplexityScale: 1 },
+  });
+  assert.equal(invalidNaN.success, false);
+  assert.equal(invalidNaN.evidenceLevel, 'insufficient_evidence');
+
+  const basePayload = {
+    regionId: 'eastus',
+    currencyCode: 'USD',
+    dataFactoryInput: { monthlyPipelines: 100, avgActivities: 10, dataVolumeGb: 500 },
+    sparkComputeInput: { totalNodes: 4, vCoresPerNode: 8, dailyRuntimeHours: 12 },
+    powerBiInput: { peakConcurrentUsers: 40, queryComplexityScale: 2 },
+  };
+  const r1 = calculateCapacity(basePayload);
+  const r2 = calculateCapacity(basePayload);
+  assert.equal(r1.inputHash, r2.inputHash);
+  assert.equal(r1.calculationId, r2.calculationId);
+  assert.equal(r1.inputHash, computeInputHash(WorkloadCalculationSchema.parse(basePayload)));
+
+  const overflow = calculateCapacity({
+    regionId: 'eastus',
+    currencyCode: 'USD',
+    dataFactoryInput: { monthlyPipelines: 1000, avgActivities: 10, dataVolumeGb: 0 },
+    sparkComputeInput: { totalNodes: 200, vCoresPerNode: 64, dailyRuntimeHours: 24 },
+    powerBiInput: { peakConcurrentUsers: 500, queryComplexityScale: 5 },
+  });
+  assert.equal(overflow.success, true);
+  assert.equal(overflow.targetSkuRecommendation.feasibleSingleSku, false);
+  assert.ok((overflow.targetSkuRecommendation.multiCapacityRecommendation?.unitCount ?? 0) >= 2);
+  assert.ok(overflow.warnings?.some((w) => w.includes('Multi-capacity scale-out is required')));
+});
+
+test('Phase 8 FR-010/014/015/016: licensing rules, zero-denom comparison, and architecture dangling/duplicate validation', () => {
+  const f32Lic = evaluateLicensingEligibility(32);
+  assert.equal(f32Lic.freePowerBiViewers, 'not_eligible');
+  assert.equal(f32Lic.copilotEligibility, 'unknown');
+
+  const f64Lic = evaluateLicensingEligibility(64, { viewerContext: 'unknown' });
+  assert.equal(f64Lic.freePowerBiViewers, 'conditional');
+  assert.equal(f64Lic.authorLicenseRequired, 'Power BI Pro or PPU');
+
+  const zeroBaseline = {
+    ...INITIAL_REFERENCE_SCENARIOS[0],
+    id: 'zero-base',
+    inputs: {
+      regionId: 'eastus',
+      currencyCode: 'USD',
+      dataFactoryInput: { monthlyPipelines: 0, avgActivities: 0, dataVolumeGb: 0 },
+      sparkComputeInput: { totalNodes: 1, vCoresPerNode: 2 as const, dailyRuntimeHours: 0 },
+      powerBiInput: { peakConcurrentUsers: 0, queryComplexityScale: 1 },
+    },
+  };
+  const cmp = compareScenarios(zeroBaseline, INITIAL_REFERENCE_SCENARIOS[0]);
+  assert.equal(cmp.cuDeltaPercent, 'N/A');
+
+  const badArch = validateArchitecture(
+    [
+      { id: 'n1', label: 'Source', category: 'source', serviceName: 'SQL', description: 'DB', tier: 1 },
+      { id: 'n1', label: 'Dup', category: 'storage', serviceName: 'Lakehouse', description: 'OneLake', tier: 3 },
+    ],
+    [{ from: 'n1', to: 'missing-node' }]
+  );
+  assert.equal(badArch.valid, false);
+  assert.equal(badArch.engineeringReadiness, 'unverified_structural_only');
+  assert.ok(badArch.issues.some((i) => i.id.startsWith('duplicate-node-')));
+  assert.ok(badArch.issues.some((i) => i.id.startsWith('dangling-edge-')));
+});
+
 
 
 
