@@ -3,6 +3,7 @@ import path from "path";
 import { existsSync } from "node:fs";
 import { access } from "node:fs/promises";
 import { calculateCapacity } from "./src/lib/calculator";
+import { BUILD_INFO } from "./src/lib/buildInfo";
 
 async function startServer() {
   const app = express();
@@ -13,6 +14,10 @@ async function startServer() {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader(
+      "Content-Security-Policy",
+      "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://prices.azure.com;"
+    );
     next();
   });
   app.use(express.json({ limit: "64kb" }));
@@ -24,7 +29,12 @@ async function startServer() {
   });
 
   app.get("/api/v1/health", (_req, res) => {
-    res.json({ status: "ok", service: "fabric-master", version: "5.0.0" });
+    res.json({
+      status: "ok",
+      service: "fabric-master",
+      version: BUILD_INFO.appVersion,
+      engineVersion: BUILD_INFO.calculationEngineVersion,
+    });
   });
 
   // API Route: Calculate Capacity
