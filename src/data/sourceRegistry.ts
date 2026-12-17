@@ -14,6 +14,12 @@ export interface OfficialSourceEntry {
   applicableFeature: string;
   lastVerifiedDate: string;
   effectiveDate?: string;
+  retrievalDate?: string;
+  region?: string;
+  meter?: string;
+  currency?: string;
+  unit?: string;
+  snapshotHash?: string;
   assumptions: string[];
   status: SourceStatus;
 }
@@ -27,6 +33,12 @@ export const OFFICIAL_SOURCE_REGISTRY: OfficialSourceEntry[] = [
     applicableFeature: "Cost Calculator, Regional Pricing, Reserved Savings",
     lastVerifiedDate: "2026-10-26",
     effectiveDate: "2024-06-01",
+    retrievalDate: "2026-10-26",
+    region: "eastus",
+    meter: "Fabric Capacity - Compute Units (CU)",
+    currency: "USD",
+    unit: "1 CU-Hour",
+    snapshotHash: "snap-2026-10-eastus-v1",
     assumptions: [
       "US East baseline PAYG rate is $0.1800 per CU-hour.",
       "1-Year Reserved Capacity provides ~41% discount vs continuous 730-hour PAYG.",
@@ -119,6 +131,12 @@ export const OFFICIAL_SOURCE_REGISTRY: OfficialSourceEntry[] = [
     url: "https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices",
     applicableFeature: "Pricing Provenance & Snapshot Validation",
     lastVerifiedDate: "2026-10-26",
+    retrievalDate: "2026-10-26",
+    region: "global",
+    meter: "Azure Retail Prices v2023-01-01-preview",
+    currency: "USD",
+    unit: "1 Hour",
+    snapshotHash: "snap-retail-api-2026-10",
     assumptions: [
       "Used as reference schema for meter names, currencies, and reservation terms.",
     ],
