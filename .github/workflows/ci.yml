@@ -45,8 +45,8 @@ jobs:
       - name: Run performance & bundle budget checks
         run: npm run test:performance
 
-      - name: Install Playwright Chromium for E2E & accessibility
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright browsers (Chromium, Firefox, WebKit) for E2E & accessibility
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run Playwright functional & accessibility tests
         run: npm run test:e2e
