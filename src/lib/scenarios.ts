@@ -404,3 +404,104 @@ export function compareScenarios(baseline: Scenario, candidate: Scenario): Scena
   };
 }
 
+const BACKUP_STORAGE_KEY = "fabric_master_scenarios_backup_v1";
+
+/** Migrates historical v1/v2/v3 scenario payloads to canonical Schema v4.0 without data loss. */
+export function migrateScenarioRecord(raw: unknown): {
+  success: boolean;
+  migratedFromVersion: string;
+  scenario?: Scenario;
+  error?: string;
+} {
+  if (!raw || typeof raw !== "object") {
+    return { success: false, migratedFromVersion: "unknown", error: "Invalid scenario record." };
+  }
+  const obj = raw as Record<string, unknown>;
+  const sourceVersion = typeof obj.schemaVersion === "string" ? obj.schemaVersion : "2.0";
+  const rawInputs = (obj.inputs && typeof obj.inputs === "object" ? obj.inputs : obj) as Record<string, unknown>;
+
+  const candidate = {
+    id: typeof obj.id === "string" && /^[a-zA-Z0-9_-]+$/.test(obj.id) ? obj.id : `migrated-${Date.now()}`,
+    schemaVersion: "4.0" as const,
+    name: typeof obj.name === "string" && obj.name.trim() ? obj.name.trim() : "Migrated Scenario",
+    description: typeof obj.description === "string" ? obj.description : `Migrated from schema v${sourceVersion}.`,
+    createdAt: typeof obj.createdAt === "string" ? obj.createdAt : new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    region: typeof obj.region === "string" ? obj.region : "eastus",
+    currency: typeof obj.currency === "string" ? obj.currency : "USD",
+    inputs: {
+      regionId: typeof rawInputs.regionId === "string" ? rawInputs.regionId : "eastus",
+      currencyCode: typeof rawInputs.currencyCode === "string" ? rawInputs.currencyCode : "USD",
+      dataFactoryInput:
+        (rawInputs.dataFactoryInput as WorkloadCalculationInput["dataFactoryInput"]) ||
+        DEFAULT_WORKLOAD_INPUT.dataFactoryInput,
+      sparkComputeInput:
+        (rawInputs.sparkComputeInput as WorkloadCalculationInput["sparkComputeInput"]) ||
+        DEFAULT_WORKLOAD_INPUT.sparkComputeInput,
+      powerBiInput:
+        (rawInputs.powerBiInput as WorkloadCalculationInput["powerBiInput"]) ||
+        DEFAULT_WORKLOAD_INPUT.powerBiInput,
+    },
+    notes: typeof obj.notes === "string" ? obj.notes : undefined,
+    tags: Array.isArray(obj.tags) ? obj.tags.map(String) : [`migrated-v${sourceVersion}`],
+    evidenceLevel: "model_based" as const,
+  };
+
+  const parsed = ScenarioSchema.safeParse(candidate);
+  if (!parsed.success) {
+    return {
+      success: false,
+      migratedFromVersion: sourceVersion,
+      error: parsed.error.issues.map((i) => i.message).join("; "),
+    };
+  }
+  return {
+    success: true,
+    migratedFromVersion: sourceVersion,
+    scenario: { ...parsed.data, evaluation: calculateCapacity(parsed.data.inputs, parsed.data.id) },
+  };
+}
+
+export function createScenarioBackupSnapshot(): string {
+  const scenarios = getScenarios();
+  const payload = JSON.stringify({ backedUpAt: new Date().toISOString(), scenarios });
+  if (typeof window !== "undefined") {
+    try {
+      localStorage.setItem(BACKUP_STORAGE_KEY, payload);
+    } catch {
+      // Return serialized backup even if quota is full so caller can download it
+    }
+  }
+  return payload;
+}
+
+export function restoreScenarioBackupSnapshot(backupJson: string): {
+  success: boolean;
+  restoredCount: number;
+  error?: string;
+} {
+  try {
+    const parsed = JSON.parse(backupJson) as { scenarios?: unknown[] };
+    if (!parsed || !Array.isArray(parsed.scenarios)) {
+      return { success: false, restoredCount: 0, error: "Backup payload missing scenarios array." };
+    }
+    const restored: Scenario[] = [];
+    for (const item of parsed.scenarios) {
+      const m = migrateScenarioRecord(item);
+      if (m.success && m.scenario) restored.push(m.scenario);
+    }
+    if (restored.length === 0) {
+      return { success: false, restoredCount: 0, error: "No valid scenarios found in backup." };
+    }
+    saveAllScenarios(restored);
+    setActiveScenarioId(restored[0].id);
+    return { success: true, restoredCount: restored.length };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      restoredCount: 0,
+      error: err instanceof Error ? err.message : "Corrupt backup JSON.",
+    };
+  }
+}
+

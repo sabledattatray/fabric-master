@@ -28,7 +28,7 @@ export interface ReportOptions {
   targetSkuNameOverride?: string;
 }
 
-export const REPORT_METHODOLOGY_VERSION = "5.0.2";
+export const REPORT_METHODOLOGY_VERSION = "6.0.0";
 export const PRICING_DATASET_VERSION = "2026-10";
 export const REPORT_DISCLAIMER_TEXT =
   "Fabric Master is an independent, open-source engineering tool and is not affiliated with or endorsed by Microsoft. Capacity recommendations and pricing estimates are based on supplied inputs and documented assumptions. Validate recommendations against actual workload telemetry, official Microsoft documentation and applicable commercial pricing before making purchasing decisions.";

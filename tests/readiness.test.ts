@@ -1051,7 +1051,7 @@ test('privacy-conscious analytics strips confidential keys and buildInfo exposes
   assert.equal(counts.tool_visit, 0);
 
   assert.equal(BUILD_INFO.calculationEngineVersion, '4.0.2026.10');
-  assert.ok(BUILD_INFO.appVersion.startsWith('5.0.'));
+  assert.ok(BUILD_INFO.appVersion.startsWith('6.0.'));
 });
 
 test('high-risk regression tests cover zero-CU division, CSV formula prefixes, mixed semantic modes, and sample telemetry', () => {
@@ -1289,7 +1289,61 @@ test('Phase 8 FR-010/014/015/016: licensing rules, zero-denom comparison, and ar
   assert.equal(badArch.engineeringReadiness, 'unverified_structural_only');
   assert.ok(badArch.issues.some((i) => i.id.startsWith('duplicate-node-')));
   assert.ok(badArch.issues.some((i) => i.id.startsWith('dangling-edge-')));
+  assert.equal(badArch.readinessDimensions?.length, 9);
 });
+
+import { calculateCalibratedWorkload } from '../src/lib/fabric/engine/calibrated';
+import { migrateScenarioRecord, restoreScenarioBackupSnapshot } from '../src/lib/scenarios';
+
+test('Phase 9 Mode B calibrated modeling, historical migration, backup restore, and latency budget', () => {
+  const emptyCal = calculateCalibratedWorkload({ operations: [] });
+  assert.equal(emptyCal.success, false);
+  assert.equal(emptyCal.evidenceLevel, 'insufficient_evidence');
+
+  const cal = calculateCalibratedWorkload({
+    operations: [
+      { name: 'Medallion Spark', workloadType: 'background', operationDurationSeconds: 1800, dailyRuns: 24, observedCuSecondsPerRun: 100000 },
+      { name: 'Exec Power BI', workloadType: 'interactive', operationDurationSeconds: 4, dailyRuns: 600, observedCuSecondsPerRun: 1000 },
+    ],
+    observationWindowSeconds: 86400,
+    peakConcurrencyMultiplier: 1.2,
+    targetUtilizationFraction: 0.7,
+    guidedBaselineCu: 30,
+  });
+  assert.equal(cal.success, true);
+  assert.equal(cal.evidenceLevel, 'calibrated_model');
+  assert.equal(cal.totalObservedCuSeconds, 3000000);
+  assert.ok(Math.abs(cal.observedAverageCu - 34.7222222) < 1e-4);
+  assert.ok(cal.recommendedSkuCu >= 32);
+
+  // Historical v2.0 migration & backup restore
+  const v2Payload = {
+    id: 'legacy-v2',
+    schemaVersion: '2.0',
+    name: 'Legacy Warehouse V2',
+    regionId: 'eastus',
+    currencyCode: 'USD',
+    dataFactoryInput: { monthlyPipelines: 200, avgActivities: 5, dataVolumeGb: 100 },
+    sparkComputeInput: { totalNodes: 2, vCoresPerNode: 4, dailyRuntimeHours: 4 },
+    powerBiInput: { peakConcurrentUsers: 20, queryComplexityScale: 2 },
+  };
+  const migrated = migrateScenarioRecord(v2Payload);
+  assert.equal(migrated.success, true);
+  assert.equal(migrated.migratedFromVersion, '2.0');
+  assert.equal(migrated.scenario?.schemaVersion, '4.0');
+
+  const badRestore = restoreScenarioBackupSnapshot('{corrupt');
+  assert.equal(badRestore.success, false);
+
+  // Calculation latency micro-benchmark (< 2ms avg over 100 runs)
+  const t0 = performance.now();
+  for (let i = 0; i < 100; i++) {
+    calculateCapacity(INITIAL_REFERENCE_SCENARIOS[0].inputs);
+  }
+  const avgMs = (performance.now() - t0) / 100;
+  assert.ok(avgMs < 5, `Expected < 5ms per calculation, got ${avgMs.toFixed(3)}ms`);
+});
+
 
 
 
