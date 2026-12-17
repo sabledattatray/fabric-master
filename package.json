@@ -1,7 +1,7 @@
 {
   "name": "fabric-master",
   "private": true,
-  "version": "5.0.2",
+  "version": "6.0.0",
   "description": "Independent open-source Microsoft Fabric capacity planning, SKU sizing, pricing, workload assessment, and FinOps optimization toolkit.",
   "author": {
     "name": "Datta Sable",
@@ -41,7 +41,7 @@
     "@vitejs/plugin-react": "^5.0.4",
     "clsx": "^2.1.1",
     "dotenv": "^17.2.3",
-    "express": "^4.21.2",
+    "express": "^4.22.3",
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "react": "^19.0.1",

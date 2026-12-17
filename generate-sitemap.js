@@ -1,7 +1,14 @@
 import fs from 'fs';
+import { execSync } from 'child_process';
 
 const BASE_URL = 'https://fabric.dattasable.com';
-const TODAY = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+let TODAY = '2026-12-17';
+try {
+  const gitDate = execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(gitDate)) TODAY = gitDate;
+} catch {
+  // Fallback to pinned release date if git metadata is unavailable
+}
 
 const articlesFile = fs.readFileSync('src/data/articles.ts', 'utf8');
 const referenceIds = new Set(["what-is-microsoft-fabric-capacity","what-is-a-capacity-unit","what-is-throttling","how-reserved-capacity-works","enterprise-sizing-guide","common-mistakes","f2-vs-f4","f8-vs-f16","f32-vs-f64","f64-vs-f128","f128-vs-f256","power-bi-premium-vs-fabric","f2-vs-f64"]);

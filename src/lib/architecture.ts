@@ -52,11 +52,27 @@ export interface ValidationIssue {
   remediation: string;
 }
 
+export interface ReadinessDimensionResult {
+  dimension:
+    | "security"
+    | "governance"
+    | "data_quality"
+    | "capacity"
+    | "performance"
+    | "recovery"
+    | "monitoring"
+    | "cost"
+    | "licensing";
+  status: "verified_structural" | "gap_detected" | "unverified";
+  note: string;
+}
+
 export interface ArchitectureValidationResult {
   valid: boolean;
   score: number; // Structural completeness score (0 to 100)
   structuralCompletenessScore?: number;
   engineeringReadiness?: "unverified_structural_only";
+  readinessDimensions?: ReadinessDimensionResult[];
   issues: ValidationIssue[];
   flowContinuity: "complete" | "broken" | "isolated";
   recommendation: string;
@@ -481,11 +497,24 @@ export function validateArchitecture(
 
   score = Math.max(0, Math.min(100, score));
 
+  const readinessDimensions: ReadinessDimensionResult[] = [
+    { dimension: "security", status: "unverified", note: "Entra ID RBAC, RLS/CLS, and Private Link require tenant verification." },
+    { dimension: "governance", status: hasGovernance ? "verified_structural" : "gap_detected", note: hasGovernance ? "Governance node present; verify Purview policies." : "No governance node in diagram." },
+    { dimension: "data_quality", status: "unverified", note: "Schema contracts and Bronze-Silver-Gold validation rules require pipeline checks." },
+    { dimension: "capacity", status: "unverified", note: "Bind diagram workloads to Capacity Calculator or Telemetry Metrics." },
+    { dimension: "performance", status: "unverified", note: "Direct Lake framing and Spark partitioning require benchmark telemetry." },
+    { dimension: "recovery", status: "unverified", note: "BCDR / OneLake geo-redundancy and RPO/RTO targets are not verified by graph topology." },
+    { dimension: "monitoring", status: "unverified", note: "Fabric Capacity Metrics App alerts and workspace monitoring require configuration." },
+    { dimension: "cost", status: "unverified", note: "PAYG vs 1-Yr RI economics require Cost Calculator regional evaluation." },
+    { dimension: "licensing", status: "unverified", note: "Pro/PPU author and conditional F64+ viewer rules require tenant verification." },
+  ];
+
   return {
     valid: issues.every(i => i.severity !== "error"),
     score,
     structuralCompletenessScore: score,
     engineeringReadiness: "unverified_structural_only",
+    readinessDimensions,
     issues,
     flowContinuity,
     recommendation:

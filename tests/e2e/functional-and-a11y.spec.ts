@@ -13,7 +13,7 @@ test.describe("Fabric Master v5.0.1 Functional & Accessibility Suite", () => {
 
     await page.goto("/");
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.getByTestId("build-info-badge")).toContainText(/v5\.0\.\d+/);
+    await expect(page.getByTestId("build-info-badge")).toContainText(/v6\.0\.\d+/);
     await expect(page.getByTestId("build-info-badge")).toContainText("Engine 4.0.2026.10");
 
     // Local-first privacy: no third-party telemetry/analytics requests on load
@@ -166,6 +166,21 @@ test.describe("Fabric Master v5.0.1 Functional & Accessibility Suite", () => {
         criticalOrSerious,
         `Accessibility violations on ${route}: ${JSON.stringify(criticalOrSerious.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length })), null, 2)}`,
       ).toEqual([]);
+    });
+  }
+
+  const viewports = [320, 375, 390, 768, 1024, 1440, 1920];
+  for (const width of viewports) {
+    test(`Responsive layout has no horizontal overflow at ${width}px on / and /wizard`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      for (const route of ["/", "/wizard"]) {
+        await page.goto(route);
+        await page.waitForLoadState("networkidle");
+        const overflow = await page.evaluate(() => {
+          return document.documentElement.scrollWidth > document.documentElement.clientWidth + 2;
+        });
+        expect(overflow, `Horizontal overflow detected on ${route} at ${width}px`).toBe(false);
+      }
     });
   }
 });
